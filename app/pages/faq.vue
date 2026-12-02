@@ -20,12 +20,17 @@ useJsonLd('faq', faqData(groups.flatMap(g => g.items)))
 <template>
   <div>
     <section class="bg-mist">
-      <div class="wrap py-12 sm:py-16">
-        <p class="eyebrow">Questions</p>
-        <h1 class="mt-2 text-4xl sm:text-5xl">Good to know</h1>
-        <p class="mt-4 max-w-2xl text-lg text-ink-soft">Short answers to the things people ask us most. If yours is not here, send us a message.</p>
-        <div class="mt-6 flex flex-wrap gap-2">
-          <a v-for="g in groups" :key="g.id" :href="`#${g.id}`" class="rounded-full border border-line bg-white px-4 py-2 font-semibold text-deep hover:border-soft">{{ g.title }}</a>
+      <div class="wrap grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.1fr_0.9fr]">
+        <div>
+          <p class="eyebrow">Questions</p>
+          <h1 class="mt-2 text-4xl sm:text-5xl">Good to know</h1>
+          <p class="mt-4 max-w-2xl text-lg text-ink-soft">Short answers to the things people ask us most. If yours is not here, send us a message.</p>
+          <div class="mt-6 flex flex-wrap gap-2">
+            <a v-for="g in groups" :key="g.id" :href="`#${g.id}`" class="rounded-full border border-line bg-white px-4 py-2 font-semibold text-deep hover:border-soft">{{ g.title }}</a>
+          </div>
+        </div>
+        <div class="relative aspect-[16/10] overflow-hidden rounded-[2rem] shadow-xl shadow-deep/15">
+          <Photo name="laundry-3" priority sizes="(min-width: 1024px) 40vw, 100vw" />
         </div>
       </div>
     </section>

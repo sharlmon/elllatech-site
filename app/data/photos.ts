@@ -8,6 +8,8 @@ export type PhotoName =
   | 'fintech-1' | 'fintech-2'
   | 'ict-1' | 'ict-2'
   | 'digital-1' | 'digital-2'
+  | 'step-message' | 'step-confirm' | 'step-deliver'
+  | 'notes-1' | 'home-1' | 'laundry-3'
 
 export interface PhotoInfo {
   w: number
@@ -29,5 +31,11 @@ export const PHOTOS: Record<PhotoName, PhotoInfo> = {
   'ict-1': { w: 1400, h: 1866, alt: 'Hands repairing the inside of a laptop with a small screwdriver', credit: 'Samsung Memory', source: 'https://unsplash.com/photos/6RcDLyy0s1I', position: '60% 35%' },
   'ict-2': { w: 1400, h: 934, alt: 'An open laptop on a repair mat with its internal parts exposed', credit: 'Ritupon Baishya', source: 'https://unsplash.com/photos/qzS0Xso98L0', position: '50% 50%' },
   'digital-1': { w: 1400, h: 932, alt: 'A laptop showing code on a tidy desk', credit: 'Christopher Gower', source: 'https://unsplash.com/photos/m_HRfLhgABo', position: '45% 50%' },
-  'digital-2': { w: 1400, h: 1750, alt: 'A monitor and tablet showing website designs', credit: 'Daniel Korpai', source: 'https://unsplash.com/photos/pKRNxEguRgM', position: '50% 30%' }
+  'digital-2': { w: 1400, h: 1750, alt: 'A monitor and tablet showing website designs', credit: 'Daniel Korpai', source: 'https://unsplash.com/photos/pKRNxEguRgM', position: '50% 30%' },
+  'step-message': { w: 1400, h: 934, alt: 'Hands typing a message on a phone', credit: 'freestocks', source: 'https://unsplash.com/photos/mw6Onwg4frY', position: '50% 50%' },
+  'step-confirm': { w: 1400, h: 934, alt: 'Two people shaking hands over a signed piece of paper', credit: 'Amina Atar', source: 'https://unsplash.com/photos/4mEyvORkbN0', position: '55% 45%' },
+  'step-deliver': { w: 1400, h: 934, alt: 'A stack of folded, freshly washed clothes', credit: 'Dan LeFebvre', source: 'https://unsplash.com/photos/APUvZYCjPJ0', position: '65% 50%' },
+  'notes-1': { w: 1400, h: 1866, alt: 'A hand writing a plan in a notebook on a white desk', credit: 'Marissa Grootes', source: 'https://unsplash.com/photos/flRm0z3MEoA', position: '50% 55%' },
+  'home-1': { w: 1400, h: 1750, alt: 'A bright living room with a grey sofa and a colourful rug', credit: 'Good Days Digital', source: 'https://unsplash.com/photos/Vra_DPrrBlE', position: '50% 70%' },
+  'laundry-3': { w: 1400, h: 934, alt: 'A light blue laundry basket with a cloth in it', credit: 'Annie Spratt', source: 'https://unsplash.com/photos/5TfCI4nj6B4', position: '70% 70%' }
 }

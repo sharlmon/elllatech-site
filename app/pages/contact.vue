@@ -8,10 +8,15 @@ usePageSeo('Contact', 'Contact ELLLATECH Horizon Limited about laundry and carpe
 <template>
   <div>
     <section class="bg-mist">
-      <div class="wrap py-12 sm:py-16">
-        <p class="eyebrow">Contact</p>
-        <h1 class="mt-2 text-4xl sm:text-5xl">Tell us what you need</h1>
-        <p class="mt-4 max-w-2xl text-lg text-ink-soft">Message or call us and we will reply with the details and a clear price.</p>
+      <div class="wrap grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-2">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h1 class="mt-2 text-4xl sm:text-5xl">Tell us what you need</h1>
+          <p class="mt-4 max-w-xl text-lg text-ink-soft">Message or call us and we will reply with the details and a clear price.</p>
+        </div>
+        <div class="relative aspect-[16/10] overflow-hidden rounded-[2rem] shadow-xl shadow-deep/15">
+          <Photo name="step-message" priority sizes="(min-width: 1024px) 50vw, 100vw" />
+        </div>
       </div>
     </section>
 

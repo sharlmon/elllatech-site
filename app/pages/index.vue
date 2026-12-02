@@ -20,9 +20,9 @@ const promises = [
   { title: 'Warm', text: 'Friendly service, never pushy. We greet you by name.' }
 ]
 const steps = [
-  { title: 'Message us', text: 'Tell us which service you need and what it involves.' },
-  { title: 'We confirm', text: 'You get the details and a clear price before we start.' },
-  { title: 'We deliver', text: 'We do the work and let you know when it is done.' }
+  { title: 'Message us', text: 'Tell us which service you need and what it involves.', photo: 'step-message' as const },
+  { title: 'We confirm', text: 'You get the details and a clear price before we start.', photo: 'step-confirm' as const },
+  { title: 'We deliver', text: 'We do the work and let you know when it is done.', photo: 'step-deliver' as const }
 ]
 </script>
 
@@ -66,7 +66,7 @@ const steps = [
           class="card group flex flex-col overflow-hidden transition hover:-translate-y-1 hover:border-soft hover:shadow-xl hover:shadow-deep/10"
         >
           <div class="relative aspect-[16/10] overflow-hidden bg-mist">
-            <Photo :name="s.photo" sizes="(min-width: 640px) 50vw, 100vw" class="transition duration-500 group-hover:scale-105" />
+            <Photo :name="s.photo2" sizes="(min-width: 640px) 50vw, 100vw" class="transition duration-500 group-hover:scale-105" />
             <span class="absolute bottom-3 left-3 flex h-11 w-11 items-center justify-center rounded-2xl shadow-md" :class="s.tile === 'tr' ? 'bg-horizon text-night' : s.tile === 'bl' ? 'bg-deep text-white' : 'bg-soft text-night'">
               <Icon :name="s.icon" :size="24" />
             </span>
@@ -99,16 +99,23 @@ const steps = [
 
     <!-- How we work -->
     <section class="bg-mist">
-      <div class="wrap py-14 sm:py-20">
-        <p class="eyebrow">How we work</p>
-        <h2 class="mt-2 max-w-2xl text-3xl sm:text-4xl">Simple, honest and friendly</h2>
-        <ul class="mt-9 grid gap-5 md:grid-cols-3">
-          <li v-for="(p, i) in promises" :key="p.title" v-reveal="i * 90" class="rounded-3xl bg-white p-6 shadow-sm shadow-deep/5">
-            <span class="flex h-10 w-10 items-center justify-center rounded-full bg-lavender text-night"><Icon name="check" :size="22" /></span>
-            <h3 class="mt-4 text-xl">{{ p.title }}</h3>
-            <p class="mt-2 text-ink-soft">{{ p.text }}</p>
-          </li>
-        </ul>
+      <div class="wrap grid items-center gap-10 py-14 sm:py-20 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <div v-reveal class="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-[2rem] rounded-tr-[8rem] shadow-xl shadow-deep/10">
+          <Photo name="notes-1" sizes="(min-width: 1024px) 35vw, 100vw" />
+        </div>
+        <div>
+          <p class="eyebrow">How we work</p>
+          <h2 class="mt-2 max-w-2xl text-3xl sm:text-4xl">Simple, honest and friendly</h2>
+          <ul class="mt-8 space-y-4">
+            <li v-for="(p, i) in promises" :key="p.title" v-reveal="i * 90" class="flex gap-4 rounded-3xl bg-white p-5 shadow-sm shadow-deep/5 sm:p-6">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-lavender text-night"><Icon name="check" :size="22" /></span>
+              <div>
+                <h3 class="text-xl">{{ p.title }}</h3>
+                <p class="mt-1 text-ink-soft">{{ p.text }}</p>
+              </div>
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -117,20 +124,28 @@ const steps = [
       <p class="eyebrow">Getting started</p>
       <h2 class="mt-2 max-w-2xl text-3xl sm:text-4xl">Three steps from message to done</h2>
       <ol class="mt-9 grid gap-5 md:grid-cols-3">
-        <li v-for="(s, i) in steps" :key="s.title" v-reveal="i * 90" class="card p-6">
-          <span class="flex h-11 w-11 items-center justify-center rounded-full bg-deep text-lg font-bold text-white">{{ i + 1 }}</span>
-          <h3 class="mt-4 text-xl">{{ s.title }}</h3>
-          <p class="mt-2 text-ink-soft">{{ s.text }}</p>
+        <li v-for="(s, i) in steps" :key="s.title" v-reveal="i * 90" class="card overflow-hidden">
+          <div class="aspect-[16/10] overflow-hidden"><Photo :name="s.photo" sizes="(min-width: 768px) 33vw, 100vw" /></div>
+          <div class="p-6">
+            <span class="flex h-11 w-11 items-center justify-center rounded-full bg-deep text-lg font-bold text-white">{{ i + 1 }}</span>
+            <h3 class="mt-4 text-xl">{{ s.title }}</h3>
+            <p class="mt-2 text-ink-soft">{{ s.text }}</p>
+          </div>
         </li>
       </ol>
     </section>
 
     <!-- FAQ -->
-    <section v-reveal class="wrap pb-6">
-      <p class="eyebrow">Questions</p>
-      <h2 class="mt-2 text-3xl sm:text-4xl">Good to know</h2>
-      <div class="mt-8 max-w-3xl"><FaqList :items="faq" /></div>
-      <NuxtLink to="/faq/" class="mt-5 inline-flex items-center gap-2 font-bold text-deep">All questions <Icon name="arrow" :size="18" /></NuxtLink>
+    <section v-reveal class="wrap grid items-start gap-10 pb-6 lg:grid-cols-[1.2fr_0.8fr] lg:gap-14">
+      <div>
+        <p class="eyebrow">Questions</p>
+        <h2 class="mt-2 text-3xl sm:text-4xl">Good to know</h2>
+        <div class="mt-8"><FaqList :items="faq" /></div>
+        <NuxtLink to="/faq/" class="mt-5 inline-flex items-center gap-2 font-bold text-deep">All questions <Icon name="arrow" :size="18" /></NuxtLink>
+      </div>
+      <div class="relative hidden aspect-[4/5] overflow-hidden rounded-[2rem] rounded-bl-[8rem] shadow-xl shadow-deep/10 lg:block">
+        <Photo name="home-1" sizes="30vw" />
+      </div>
     </section>
 
     <CtaBand />

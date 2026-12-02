@@ -81,7 +81,7 @@ async function copy() {
 
       <aside class="lg:sticky lg:top-24 lg:self-start">
         <div class="card overflow-hidden">
-          <ServiceArt :name="service.icon" class="bg-mist" />
+          <div class="aspect-[16/9] overflow-hidden bg-mist"><Photo :name="service.photo" sizes="(min-width: 1024px) 40vw, 100vw" /></div>
           <div class="p-6">
             <p class="eyebrow">Your message</p>
             <p class="mt-3 whitespace-pre-line rounded-2xl bg-mist p-4 text-ink" data-test="message">{{ message }}</p>

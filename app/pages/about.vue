@@ -43,6 +43,18 @@ const values = [
       </ul>
     </section>
 
+    <section class="wrap grid items-center gap-10 pb-14 sm:pb-16 lg:grid-cols-2">
+      <div v-reveal class="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-xl shadow-deep/10">
+        <Photo name="step-confirm" />
+      </div>
+      <div>
+        <p class="eyebrow">What we stand for</p>
+        <h2 class="mt-2 text-3xl sm:text-4xl">Say what we do, say what it costs</h2>
+        <p class="mt-4 text-lg text-ink-soft">We would rather be clear than clever. You get the details and the price before we start, and we only promise what we can deliver.</p>
+        <NuxtLink to="/how-it-works/" class="mt-6 inline-flex items-center gap-2 font-bold text-deep">How it works <Icon name="arrow" :size="18" /></NuxtLink>
+      </div>
+    </section>
+
     <section class="bg-mist">
       <div class="wrap py-14 sm:py-16">
         <h2 class="text-3xl">How we do business</h2>

@@ -1,5 +1,7 @@
 <script setup lang="ts">
-const props = defineProps<{ title?: string; text?: string; message?: string }>()
+import type { PhotoName } from '~/data/photos'
+
+const props = defineProps<{ title?: string; text?: string; message?: string; photo?: PhotoName }>()
 const contact = useContact()
 const link = computed(() => contact.whatsapp(props.message ?? 'Hello ELLLATECH,'))
 </script>
@@ -7,6 +9,10 @@ const link = computed(() => contact.whatsapp(props.message ?? 'Hello ELLLATECH,'
 <template>
   <section class="wrap py-12 sm:py-16">
     <div class="relative overflow-hidden rounded-[2rem] bg-night px-6 py-12 text-center sm:px-12">
+      <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+        <Photo :name="props.photo ?? 'step-message'" sizes="100vw" class="opacity-30" />
+        <div class="absolute inset-0 bg-night/75" />
+      </div>
       <span class="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-bl-full bg-horizon/90" aria-hidden="true" />
       <span class="pointer-events-none absolute -bottom-12 -left-12 h-44 w-44 rounded-tr-full bg-deep" aria-hidden="true" />
       <div class="relative">

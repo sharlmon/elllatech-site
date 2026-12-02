@@ -4,9 +4,9 @@ import { SERVICES } from '~/data/services'
 usePageSeo('How it works', 'How ELLLATECH works: message us, get a clear price, and we do the work. The steps for each of our four services.')
 
 const general = [
-  { title: 'Message us', text: 'Tell us which service you need and what it involves. The quote page can write the message for you.' },
-  { title: 'We confirm', text: 'You get the details and a clear price before we start. You decide whether to go ahead.' },
-  { title: 'We deliver', text: 'We do the work and let you know when it is done. If something is not right, tell us and we will put it right.' }
+  { title: 'Message us', text: 'Tell us which service you need and what it involves. The quote page can write the message for you.', photo: 'step-message' as const },
+  { title: 'We confirm', text: 'You get the details and a clear price before we start. You decide whether to go ahead.', photo: 'step-confirm' as const },
+  { title: 'We deliver', text: 'We do the work and let you know when it is done. If something is not right, tell us and we will put it right.', photo: 'step-deliver' as const }
 ]
 </script>
 
@@ -29,10 +29,13 @@ const general = [
     <section class="wrap py-14 sm:py-20">
       <h2 class="text-3xl sm:text-4xl">Three steps, every time</h2>
       <ol class="mt-8 grid gap-5 md:grid-cols-3">
-        <li v-for="(s, i) in general" :key="s.title" v-reveal="i * 90" class="card p-6">
-          <span class="flex h-11 w-11 items-center justify-center rounded-full bg-deep text-lg font-bold text-white">{{ i + 1 }}</span>
-          <h3 class="mt-4 text-xl">{{ s.title }}</h3>
-          <p class="mt-2 text-ink-soft">{{ s.text }}</p>
+        <li v-for="(s, i) in general" :key="s.title" v-reveal="i * 90" class="card overflow-hidden">
+          <div class="aspect-[16/10] overflow-hidden"><Photo :name="s.photo" sizes="(min-width: 768px) 33vw, 100vw" /></div>
+          <div class="p-6">
+            <span class="flex h-11 w-11 items-center justify-center rounded-full bg-deep text-lg font-bold text-white">{{ i + 1 }}</span>
+            <h3 class="mt-4 text-xl">{{ s.title }}</h3>
+            <p class="mt-2 text-ink-soft">{{ s.text }}</p>
+          </div>
         </li>
       </ol>
     </section>
