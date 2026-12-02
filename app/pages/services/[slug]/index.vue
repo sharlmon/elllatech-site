@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { SERVICES, serviceBySlug } from '~/data/services'
+import { offeringsFor } from '~/data/offerings'
 
 const route = useRoute()
 const service = serviceBySlug(String(route.params.slug))
@@ -7,6 +8,7 @@ if (!service) throw createError({ statusCode: 404, statusMessage: 'Page not foun
 
 const contact = useContact()
 const others = SERVICES.filter(s => s.slug !== service.slug)
+const offerings = offeringsFor(service.slug)
 const accent = service.tile === 'tr' ? 'bg-horizon' : service.tile === 'bl' ? 'bg-deep' : 'bg-soft'
 
 usePageSeo(service.name, `${service.summary} ${service.intro}`)
@@ -27,11 +29,7 @@ useJsonLd('service', {
     <section class="hero">
       <div class="wrap grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1fr_1fr]">
         <div>
-          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-sm font-semibold text-purple">
-            <NuxtLink to="/services/" class="hover:text-deep">Services</NuxtLink>
-            <span aria-hidden="true">/</span>
-            <span class="text-night">{{ service.short }}</span>
-          </nav>
+          <Breadcrumbs :items="[{ label: 'Services', to: '/services/' }, { label: service.short }]" />
           <h1 class="mt-5 text-4xl sm:text-5xl">{{ service.name }}</h1>
           <p class="mt-4 max-w-xl text-lg text-ink-soft">{{ service.intro }}</p>
           <div class="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -48,6 +46,22 @@ useJsonLd('service', {
             <Photo :name="service.photo" priority sizes="(min-width: 1024px) 50vw, 100vw" />
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Detail pages -->
+    <section class="wrap pt-14 sm:pt-20">
+      <p class="eyebrow">Choose what you need</p>
+      <h2 class="mt-2 text-3xl sm:text-4xl">Two ways we can help</h2>
+      <div class="mt-8 grid gap-6 md:grid-cols-2">
+        <NuxtLink v-for="(o, i) in offerings" :key="o.slug" v-reveal="i * 90" :to="`/services/${service.slug}/${o.slug}/`" class="card group grid overflow-hidden transition hover:-translate-y-1 hover:border-soft hover:shadow-xl hover:shadow-deep/10 sm:grid-cols-[0.9fr_1.1fr]">
+          <div class="aspect-[16/10] overflow-hidden sm:aspect-auto sm:min-h-52"><Photo :name="o.photo" sizes="(min-width: 768px) 25vw, 100vw" class="transition duration-500 group-hover:scale-105" /></div>
+          <div class="flex flex-col justify-center p-6">
+            <h3 class="text-xl">{{ o.title }}</h3>
+            <p class="mt-2 text-ink-soft">{{ o.summary }}</p>
+            <span class="mt-4 inline-flex items-center gap-2 font-bold text-deep">See details <Icon name="arrow" :size="18" class="transition group-hover:translate-x-1" /></span>
+          </div>
+        </NuxtLink>
       </div>
     </section>
 

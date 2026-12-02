@@ -12,6 +12,7 @@ const [featured, ...rest] = GUIDES
         <p class="eyebrow">Guides</p>
         <h1 class="mt-2 max-w-3xl text-4xl sm:text-5xl">Helpful advice, in plain language</h1>
         <p class="mt-4 max-w-2xl text-lg text-ink-soft">Short, practical guides to help you look after your carpets, stay safe with mobile money, decide on repairs, and get your business online.</p>
+        <NuxtLink to="/glossary/" class="btn btn-outline mt-6">Look up a word in the glossary</NuxtLink>
       </div>
     </section>
 

@@ -1,5 +1,6 @@
 import { SERVICES } from '../../app/data/services'
 import { GUIDES } from '../../app/data/guides'
+import { OFFERINGS } from '../../app/data/offerings'
 
 export default defineEventHandler(event => {
   setHeader(event, 'content-type', 'application/xml; charset=utf-8')
@@ -17,6 +18,9 @@ export default defineEventHandler(event => {
     '/credits/',
     '/pricing/',
     '/guides/',
+    '/glossary/',
+    '/site-map/',
+    ...OFFERINGS.map(o => `/services/${o.service}/${o.slug}/`),
     '/gallery/',
     '/work-with-us/',
     ...SERVICES.map(s => `/services/${s.slug}/`),

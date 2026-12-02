@@ -15,6 +15,23 @@ const others = GUIDES.filter(g => g.slug !== guide.slug)
 const published = new Date(guide.published).toLocaleDateString('en-KE', { day: 'numeric', month: 'long', year: 'numeric' })
 
 usePageSeo(guide.title, guide.summary)
+
+// How far down the guide the reader is.
+const article = ref<HTMLElement | null>(null)
+const progress = ref(0)
+onMounted(() => {
+  const update = () => {
+    const el = article.value
+    if (!el) return
+    const r = el.getBoundingClientRect()
+    const total = r.height - window.innerHeight * 0.6
+    progress.value = Math.min(1, Math.max(0, (window.innerHeight * 0.3 - r.top) / Math.max(total, 1)))
+  }
+  update()
+  window.addEventListener('scroll', update, { passive: true })
+  onBeforeUnmount(() => window.removeEventListener('scroll', update))
+})
+const anchor = (i: number) => `step-${i + 1}`
 useJsonLd('article', {
   '@context': 'https://schema.org',
   '@type': 'Article',
@@ -29,14 +46,11 @@ useJsonLd('article', {
 
 <template>
   <div v-if="guide">
+    <div class="fixed inset-x-0 top-16 z-30 h-1" aria-hidden="true"><div class="h-full origin-left bg-horizon" :style="{ transform: `scaleX(${progress})` }" /></div>
     <section class="hero">
       <div class="wrap grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
-          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-sm font-semibold text-purple">
-            <NuxtLink to="/guides/" class="hover:text-deep">Guides</NuxtLink>
-            <span aria-hidden="true">/</span>
-            <span class="text-night">{{ service.short }}</span>
-          </nav>
+          <Breadcrumbs :items="[{ label: 'Guides', to: '/guides/' }, { label: service.short }]" />
           <h1 class="mt-5 text-4xl sm:text-5xl">{{ guide.title }}</h1>
           <p class="mt-4 max-w-xl text-lg text-ink-soft">{{ guide.intro }}</p>
           <p class="mt-5 text-sm font-semibold text-purple">{{ published }} · {{ guide.minutes }} min read</p>
@@ -48,8 +62,14 @@ useJsonLd('article', {
     </section>
 
     <section class="wrap grid gap-12 py-12 sm:py-16 lg:grid-cols-[1fr_20rem]">
-      <article class="max-w-2xl">
-        <div v-for="(s, i) in guide.sections" :key="s.heading" class="mb-10">
+      <article ref="article" class="max-w-2xl">
+        <nav aria-label="In this guide" class="mb-10 rounded-3xl bg-mist p-6">
+          <p class="eyebrow">In this guide</p>
+          <ol class="mt-3 space-y-2">
+            <li v-for="(s, i) in guide.sections" :key="s.heading"><a :href="`#${anchor(i)}`" class="font-semibold text-deep hover:underline">{{ i + 1 }}. {{ s.heading }}</a></li>
+          </ol>
+        </nav>
+        <div v-for="(s, i) in guide.sections" :id="anchor(i)" :key="s.heading" class="mb-10">
           <h2 class="flex items-start gap-3 text-2xl">
             <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-deep text-base font-bold text-white">{{ i + 1 }}</span>
             {{ s.heading }}

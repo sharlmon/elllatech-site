@@ -11,6 +11,7 @@ const company = [
   { to: '/how-it-works/', label: 'How it works' },
   { to: '/pricing/', label: 'Pricing' },
   { to: '/guides/', label: 'Guides' },
+  { to: '/glossary/', label: 'Glossary' },
   { to: '/gallery/', label: 'Gallery' },
   { to: '/work-with-us/', label: 'Work with us' },
   { to: '/faq/', label: 'Questions' },
@@ -60,6 +61,7 @@ const company = [
         <span class="flex gap-5">
           <NuxtLink to="/privacy/" class="hover:text-white">Privacy</NuxtLink>
           <NuxtLink to="/credits/" class="hover:text-white">Photo credits</NuxtLink>
+          <NuxtLink to="/site-map/" class="hover:text-white">All pages</NuxtLink>
         </span>
       </p>
     </div>

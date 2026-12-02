@@ -18,5 +18,6 @@ useJsonLd('organization', organizationData(site, { phone: contact.hasPhone ? con
     </main>
     <SiteFooter />
     <MobileActions />
+    <BackToTop />
   </div>
 </template>
