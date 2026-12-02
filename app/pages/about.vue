@@ -24,7 +24,7 @@ const values = [
             ELLLATECH HORIZON LIMITED brings services people use every day together with digital work for other businesses. The four tiles in our logo are the four lines of work, sitting together as one business. The amber quarter circle is the horizon in our name: the point we keep looking toward.
           </p>
         </div>
-        <img :src="`${base}brand/ELLLATECH-symbol-color.svg`" alt="The ELLLATECH mark: four tiles and an amber horizon" width="320" height="320" class="float-slow mx-auto w-56 sm:w-72" />
+        <img :src="`${base}brand/ELLLATECH-symbol-reverse.svg`" alt="The ELLLATECH mark: four tiles and an amber horizon" width="320" height="320" class="float-slow mx-auto w-56 sm:w-72" />
       </div>
     </section>
 

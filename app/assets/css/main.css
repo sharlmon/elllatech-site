@@ -131,7 +131,11 @@
   .hero {
     position: relative;
     overflow: hidden;
-    background: var(--color-mist);
+    background:
+      radial-gradient(60rem 30rem at 85% 0%, rgb(106 88 176 / 0.55), transparent 65%),
+      radial-gradient(45rem 28rem at 0% 100%, rgb(62 47 120 / 0.9), transparent 70%),
+      #1c1546;
+    color: #fff;
   }
   .hero::before,
   .hero::after {
@@ -145,13 +149,17 @@
     right: -6rem;
     top: -7rem;
     border-bottom-left-radius: 100%;
-    background: color-mix(in srgb, var(--color-horizon) 24%, transparent);
+    background: var(--color-horizon);
+    width: 11rem;
+    height: 11rem;
+    right: -3rem;
+    top: -4rem;
   }
   .hero::after {
     left: -8rem;
     bottom: -9rem;
     border-top-right-radius: 100%;
-    background: color-mix(in srgb, var(--color-lavender) 55%, transparent);
+    background: rgb(151 131 230 / 0.28);
   }
   .hero > * {
     position: relative;
@@ -225,5 +233,90 @@
     border: 1px solid var(--color-line);
     border-radius: 1.5rem;
     background: #fff;
+  }
+}
+
+/* Text and controls inside the dark headers. Written outside the layers so they take priority over
+   the utility classes the pages use. Contrast on the darkest and lightest header shades stays above
+   4.5:1 for these pairs. */
+.hero h1,
+.hero h2,
+.hero h3 {
+  color: #fff;
+}
+.hero .card h2,
+.hero .card h3 {
+  color: var(--color-night);
+}
+.hero .text-ink-soft,
+.hero .text-purple,
+.hero nav[aria-label='Breadcrumb'] a {
+  color: var(--color-lavender);
+}
+.hero .card .text-ink-soft {
+  color: var(--color-ink-soft);
+}
+.hero .eyebrow {
+  color: var(--color-horizon);
+}
+.hero nav[aria-label='Breadcrumb'] .text-night {
+  color: #fff;
+}
+.hero .btn-primary {
+  background: var(--color-horizon);
+  color: var(--color-night);
+  box-shadow: 0 10px 30px -12px rgb(244 178 107 / 0.7);
+}
+.hero .btn-primary:hover {
+  background: #f8c894;
+}
+.hero .btn-outline {
+  border-color: rgb(207 197 247 / 0.65);
+  color: #fff;
+}
+.hero .btn-outline:hover {
+  background: rgb(255 255 255 / 0.1);
+}
+.hero :focus-visible {
+  outline-color: var(--color-horizon);
+}
+
+.grad {
+  background: linear-gradient(92deg, #f4b26b 5%, #f8d2ac 35%, #cfc5f7 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 0.08em;
+}
+.glow {
+  filter: drop-shadow(0 30px 60px rgb(151 131 230 / 0.35));
+}
+
+.marquee {
+  overflow: hidden;
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none !important;
+  }
+}
+@media print {
+  .hero {
+    background: #fff;
+    color: var(--color-ink);
+  }
+  .hero h1,
+  .hero .text-ink-soft {
+    color: var(--color-night);
   }
 }

@@ -34,7 +34,7 @@ export default defineNuxtConfig({
       title: 'ELLLATECH Horizon Limited',
       meta: [
         { name: 'color-scheme', content: 'light' },
-        { name: 'theme-color', content: '#f5f2fe' },
+        { name: 'theme-color', content: '#1c1546' },
         { name: 'referrer', content: 'strict-origin-when-cross-origin' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' }
       ],

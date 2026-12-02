@@ -15,6 +15,8 @@ const faq = [
 ]
 useJsonLd('faq', faqData(faq))
 
+const band = ['Laundry', 'Carpet wash', 'M-Pesa', 'Banking agent', 'Repairs', 'Accessories', 'Websites', 'Business tools']
+
 const promises = [
   { title: 'Plain talk', text: 'We say what we do and what it costs, in words everyone understands.' },
   { title: 'Reliable', text: 'We only promise what we can deliver, and we tell you when.' },
@@ -30,33 +32,44 @@ const steps = [
 <template>
   <div>
     <!-- Hero -->
-    <section class="relative overflow-hidden bg-mist">
-      <span class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-bl-full bg-horizon/25" aria-hidden="true" />
-      <span class="pointer-events-none absolute -bottom-28 -left-24 h-72 w-72 rounded-tr-full bg-lavender/60" aria-hidden="true" />
-      <div class="wrap relative grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[0.9fr_1.1fr] lg:py-20">
+    <section class="hero hero-home">
+      <div class="wrap grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1fr_1fr] lg:py-24">
         <div>
-          <p class="eyebrow rise">ELLLATECH Horizon Limited · Kenya</p>
-          <h1 class="rise mt-3 text-[2.5rem] sm:text-6xl" style="--d: 80ms">
-            Four everyday services.
-            <span class="text-purple">One name you can rely on.</span>
+          <p class="rise inline-flex items-center gap-2 rounded-full border border-lavender/30 bg-white/5 px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] text-lavender">
+            <span class="h-2 w-2 rounded-full bg-horizon" aria-hidden="true" /> Based in Kenya
+          </p>
+          <h1 class="rise mt-6 text-[2.9rem] !font-extrabold !leading-[1.02] sm:text-7xl lg:text-[4.9rem]" style="--d: 80ms">
+            Four services.
+            <span class="grad block">One name you can rely on.</span>
           </h1>
-          <p class="rise mt-5 max-w-xl text-lg text-ink-soft" style="--d: 180ms">
+          <p class="rise mt-6 max-w-xl text-lg text-lavender sm:text-xl" style="--d: 180ms">
             Laundry and carpet wash, M-Pesa and banking agent services, ICT accessories and repair, and digital solutions for your business.
           </p>
-          <div class="rise mt-8 flex flex-col gap-3 sm:flex-row" style="--d: 280ms">
-            <NuxtLink to="/quote/" class="btn btn-primary">Get a quote <Icon name="arrow" :size="18" /></NuxtLink>
-            <a href="#services" class="btn btn-outline">See our services</a>
+          <div class="rise mt-9 flex flex-col gap-3 sm:flex-row" style="--d: 280ms">
+            <NuxtLink to="/quote/" class="btn btn-primary !px-7 !py-3.5 text-lg">Get a quote <Icon name="arrow" :size="20" /></NuxtLink>
+            <a href="#services" class="btn btn-outline !px-7 !py-3.5 text-lg">See our services</a>
           </div>
-          <NuxtLink to="/sw/" lang="sw" hreflang="sw" class="rise mt-5 inline-block font-semibold text-deep underline decoration-lavender underline-offset-4 hover:decoration-deep" style="--d: 340ms">Soma kwa Kiswahili</NuxtLink>
+          <NuxtLink to="/sw/" lang="sw" hreflang="sw" class="rise mt-6 inline-block font-semibold text-white underline decoration-horizon decoration-2 underline-offset-4" style="--d: 340ms">Soma kwa Kiswahili</NuxtLink>
         </div>
         <div class="rise flex justify-center lg:justify-end" style="--d: 200ms">
-          <div class="w-full max-w-xl lg:max-w-[38rem]"><TileMosaic /></div>
+          <div class="glow w-full max-w-xl lg:max-w-[38rem]"><TileMosaic /></div>
         </div>
       </div>
     </section>
 
+    <!-- Moving band of what we do -->
+    <div class="marquee bg-horizon py-4 text-night" aria-hidden="true">
+      <div class="marquee-track">
+        <ul v-for="n in 2" :key="n" class="flex shrink-0 items-center">
+          <li v-for="w in band" :key="w" class="flex items-center gap-8 pr-8 text-xl font-extrabold uppercase tracking-wide sm:text-2xl">
+            {{ w }} <span class="h-3 w-3 rounded-tr-full bg-night" />
+          </li>
+        </ul>
+      </div>
+    </div>
+
     <!-- Quick finder -->
-    <section class="wrap relative z-10 -mt-6 sm:-mt-9">
+    <section class="wrap pt-12 sm:pt-16">
       <div class="rounded-[2rem] border border-line bg-white p-5 shadow-xl shadow-deep/10 sm:p-7">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <h2 class="text-xl sm:text-2xl">What do you need today?</h2>
@@ -73,29 +86,26 @@ const steps = [
     </section>
 
     <!-- Services -->
-    <section id="services" class="wrap py-14 sm:py-20">
+    <section id="services" class="wrap py-16 sm:py-24">
       <p class="eyebrow">What we do</p>
-      <h2 class="mt-2 max-w-2xl text-3xl sm:text-4xl">One business, four lines of work</h2>
-      <div class="mt-9 grid gap-6 sm:grid-cols-2">
+      <h2 class="mt-3 max-w-3xl text-4xl !font-extrabold sm:text-6xl">One business, four lines of work</h2>
+      <div class="mt-10 grid gap-5 lg:grid-cols-12">
         <NuxtLink
           v-for="(s, i) in SERVICES"
           :key="s.slug"
           v-reveal="(i % 2) * 90"
           :to="`/services/${s.slug}/`"
-          class="card group flex flex-col overflow-hidden transition hover:-translate-y-1 hover:border-soft hover:shadow-xl hover:shadow-deep/10"
+          class="group relative isolate flex min-h-[22rem] flex-col justify-end overflow-hidden rounded-[2rem] bg-night sm:min-h-[26rem]"
+          :class="[i === 0 || i === 3 ? 'lg:col-span-7' : 'lg:col-span-5', i === 1 ? 'rounded-tr-[7rem]' : '', i === 2 ? 'rounded-bl-[7rem]' : '']"
         >
-          <div class="relative aspect-[16/10] overflow-hidden bg-mist">
-            <Photo :name="s.photo2" sizes="(min-width: 640px) 50vw, 100vw" class="transition duration-500 group-hover:scale-105" />
-            <span class="absolute bottom-3 left-3 flex h-11 w-11 items-center justify-center rounded-2xl shadow-md" :class="s.tile === 'tr' ? 'bg-horizon text-night' : s.tile === 'bl' ? 'bg-deep text-white' : 'bg-soft text-night'">
-              <Icon :name="s.icon" :size="24" />
-            </span>
-          </div>
-          <div class="flex flex-1 flex-col p-6 sm:p-7">
-            <h3 class="text-2xl">{{ s.name }}</h3>
-            <p class="mt-2 text-ink-soft">{{ s.summary }}</p>
-            <span class="mt-5 inline-flex items-center gap-2 font-bold text-deep">
-              Learn more <Icon name="arrow" :size="18" class="transition group-hover:translate-x-1" />
-            </span>
+          <Photo :name="s.photo2" sizes="(min-width: 1024px) 55vw, 100vw" class="absolute inset-0 -z-20 transition duration-700 group-hover:scale-105" />
+          <!-- The first photo has its subject on the left, so its words sit on the right. -->
+          <div class="absolute inset-0 -z-10 bg-gradient-to-t from-night via-night/45 to-transparent" :class="i === 0 ? 'lg:bg-gradient-to-l lg:via-night/55' : ''" />
+          <div class="flex flex-col items-start p-7 sm:p-9" :class="[i === 2 ? 'lg:pl-20' : '', i === 0 ? 'lg:ml-auto lg:max-w-[22rem] lg:items-end lg:text-right' : '']">
+            <span class="flex h-14 w-14 items-center justify-center rounded-2xl" :class="s.tile === 'tr' ? 'bg-horizon text-night' : s.tile === 'bl' ? 'bg-white text-night' : 'bg-soft text-night'"><Icon :name="s.icon" :size="28" /></span>
+            <h3 class="mt-4 !text-white text-3xl sm:text-4xl">{{ s.name }}</h3>
+            <p class="mt-2 max-w-md text-lavender">{{ s.summary }}</p>
+            <span class="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 font-bold text-night transition group-hover:bg-horizon">Learn more <Icon name="arrow" :size="18" class="transition group-hover:translate-x-1" /></span>
           </div>
         </NuxtLink>
       </div>
@@ -117,23 +127,23 @@ const steps = [
     </section>
 
     <!-- How we work -->
-    <section class="bg-mist">
-      <div class="wrap grid items-center gap-10 py-14 sm:py-20 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-        <div v-reveal class="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-[2rem] rounded-tr-[8rem] shadow-xl shadow-deep/10">
+    <section class="hero">
+      <div class="wrap grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <div v-reveal class="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-[2rem] rounded-tr-[9rem] ring-8 ring-white/5">
           <Photo name="notes-2" sizes="(min-width: 1024px) 35vw, 100vw" />
         </div>
         <div>
           <p class="eyebrow">How we work</p>
-          <h2 class="mt-2 max-w-2xl text-3xl sm:text-4xl">Simple, honest and friendly</h2>
-          <ul class="mt-8 space-y-4">
-            <li v-for="(p, i) in promises" :key="p.title" v-reveal="i * 90" class="flex gap-4 rounded-3xl bg-white p-5 shadow-sm shadow-deep/5 sm:p-6">
-              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-lavender text-night"><Icon name="check" :size="22" /></span>
+          <h2 class="mt-3 max-w-2xl text-4xl !font-extrabold sm:text-6xl">Simple, honest and friendly</h2>
+          <ol class="mt-10 divide-y divide-white/15 border-y border-white/15">
+            <li v-for="(p, i) in promises" :key="p.title" v-reveal="i * 90" class="flex gap-6 py-6">
+              <span class="text-4xl font-extrabold text-horizon sm:text-5xl">0{{ i + 1 }}</span>
               <div>
-                <h3 class="text-xl">{{ p.title }}</h3>
-                <p class="mt-1 text-ink-soft">{{ p.text }}</p>
+                <h3 class="!text-white text-2xl">{{ p.title }}</h3>
+                <p class="mt-1 text-lavender">{{ p.text }}</p>
               </div>
             </li>
-          </ul>
+          </ol>
         </div>
       </div>
     </section>
@@ -141,7 +151,7 @@ const steps = [
     <!-- Steps -->
     <section class="wrap py-14 sm:py-20">
       <p class="eyebrow">Getting started</p>
-      <h2 class="mt-2 max-w-2xl text-3xl sm:text-4xl">Three steps from message to done</h2>
+      <h2 class="mt-3 max-w-3xl text-4xl !font-extrabold sm:text-6xl">Three steps from message to done</h2>
       <ol class="mt-9 grid gap-5 md:grid-cols-3">
         <li v-for="(s, i) in steps" :key="s.title" v-reveal="i * 90" class="card overflow-hidden">
           <div class="aspect-[16/10] overflow-hidden"><Photo :name="s.photo" sizes="(min-width: 768px) 33vw, 100vw" /></div>
@@ -194,7 +204,7 @@ const steps = [
     <section v-reveal class="wrap grid items-start gap-10 pb-6 lg:grid-cols-[1.2fr_0.8fr] lg:gap-14">
       <div>
         <p class="eyebrow">Questions</p>
-        <h2 class="mt-2 text-3xl sm:text-4xl">Good to know</h2>
+        <h2 class="mt-3 text-4xl !font-extrabold sm:text-6xl">Good to know</h2>
         <div class="mt-8"><FaqList :items="faq" /></div>
         <NuxtLink to="/faq/" class="mt-5 inline-flex items-center gap-2 font-bold text-deep">All questions <Icon name="arrow" :size="18" /></NuxtLink>
       </div>
