@@ -1,6 +1,8 @@
 // The four lines of work, as set out in the ELLLATECH brand guide. The wording stays general on
 // purpose: prices, turnaround times and service areas are not stated until the owners confirm them.
 
+import type { PhotoName } from './photos'
+
 export type IconName = 'laundry' | 'fintech' | 'ict' | 'digital'
 
 export interface Service {
@@ -9,6 +11,11 @@ export interface Service {
   short: string
   summary: string
   icon: IconName
+  /** Main photo (page top) and a second photo for the middle of the page. */
+  photo: PhotoName
+  photo2: PhotoName
+  /** Optional third photo. */
+  photo3?: PhotoName
   /** Which brand tile the service sits on: tl, tr, bl or br (matches the logo's four tiles). */
   tile: 'tl' | 'tr' | 'bl' | 'br'
   intro: string
@@ -26,6 +33,9 @@ export const SERVICES: Service[] = [
     short: 'Laundry',
     summary: 'Automatic carpet wash and general laundry.',
     icon: 'laundry',
+    photo: 'laundry-1',
+    photo2: 'laundry-2',
+    photo3: 'carpet-1',
     tile: 'tl',
     intro: 'Clean carpets and fresh laundry, done with automatic machines, so you can get on with your day.',
     offers: ['Automatic carpet washing', 'General laundry', 'Quotes by message, with no obligation'],
@@ -46,6 +56,8 @@ export const SERVICES: Service[] = [
     short: 'Fintech',
     summary: 'M-Pesa and mobile banking agent services.',
     icon: 'fintech',
+    photo: 'fintech-1',
+    photo2: 'fintech-2',
     tile: 'tr',
     intro: 'Everyday money services close to where you are: M-Pesa and banking agent services.',
     offers: ['M-Pesa services', 'Mobile banking agent services', 'Friendly help if you are not sure how something works'],
@@ -66,6 +78,8 @@ export const SERVICES: Service[] = [
     short: 'ICT and repair',
     summary: 'ICT accessories, and repair when something stops working.',
     icon: 'ict',
+    photo: 'ict-1',
+    photo2: 'ict-2',
     tile: 'bl',
     intro: 'The accessories you need, and a place to take your equipment when it stops working.',
     offers: ['ICT accessories', 'Repairs for ICT equipment', 'Honest advice on whether a repair is worth it'],
@@ -86,6 +100,8 @@ export const SERVICES: Service[] = [
     short: 'Digital',
     summary: 'Digital transformation for other businesses.',
     icon: 'digital',
+    photo: 'digital-1',
+    photo2: 'digital-2',
     tile: 'br',
     intro: 'We help other businesses move their work online and run it with simple, reliable digital tools.',
     offers: ['Websites and online presence', 'Business tools and systems', 'Moving paper and spreadsheet work to digital'],

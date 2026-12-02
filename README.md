@@ -1,8 +1,9 @@
 # ELLLATECH Horizon Limited: website
 
 Static company website (Nuxt 4, Tailwind 4), built from the ELLLATECH brand pack
-(`~/Desktop/work/ELLLATECH-Branding`). Pages: home, one page for each of the four services
-(`/services/laundry/`, `/fintech/`, `/ict/`, `/digital/`), about and contact.
+(`~/Desktop/work/ELLLATECH-Branding`). Pages: home, services overview and one page for each of the four services
+(`/services/laundry/`, `/fintech/`, `/ict/`, `/digital/`), for business, how it works, quote, questions,
+about, contact, privacy and photo credits.
 
 ## Work on it
 
@@ -19,8 +20,9 @@ pnpm generate     # static site in .output/public
 
 - `app/data/services.ts`: the wording for each service (offers, steps, questions). Edit here.
 - `app/assets/css/main.css`: brand colours and the Figtree font.
-- `app/components/QuadTiles.vue`: the logo's four tiles as the home page navigation.
+- `app/components/TileMosaic.vue`: four photos cut into the logo's four shapes, as the home page navigation.
 - `public/brand/`: logo files from the brand pack.
+- `public/photos/` and `app/data/photos.ts`: the photographs (free Unsplash photos, credited on `/credits/`). To use the owners' own photos, save a 1400 px wide file as `NAME.jpg` and an 800 px wide one as `NAME-800.jpg` with the same name, and update the description in `photos.ts`.
 
 ## Settings (no code change needed)
 

@@ -47,8 +47,8 @@ const steps = [
             <a href="#services" class="btn btn-outline">See our services</a>
           </div>
         </div>
-        <div class="float-slow flex justify-center lg:justify-end">
-          <QuadTiles />
+        <div class="flex justify-center lg:justify-end">
+          <div class="w-full max-w-md"><TileMosaic /></div>
         </div>
       </div>
     </section>
@@ -65,7 +65,12 @@ const steps = [
           :to="`/services/${s.slug}/`"
           class="card group flex flex-col overflow-hidden transition hover:-translate-y-1 hover:border-soft hover:shadow-xl hover:shadow-deep/10"
         >
-          <ServiceArt :name="s.icon" class="bg-mist" />
+          <div class="relative aspect-[16/10] overflow-hidden bg-mist">
+            <Photo :name="s.photo" sizes="(min-width: 640px) 50vw, 100vw" class="transition duration-500 group-hover:scale-105" />
+            <span class="absolute bottom-3 left-3 flex h-11 w-11 items-center justify-center rounded-2xl shadow-md" :class="s.tile === 'tr' ? 'bg-horizon text-night' : s.tile === 'bl' ? 'bg-deep text-white' : 'bg-soft text-night'">
+              <Icon :name="s.icon" :size="24" />
+            </span>
+          </div>
           <div class="flex flex-1 flex-col p-6 sm:p-7">
             <h3 class="text-2xl">{{ s.name }}</h3>
             <p class="mt-2 text-ink-soft">{{ s.summary }}</p>
@@ -74,6 +79,21 @@ const steps = [
             </span>
           </div>
         </NuxtLink>
+      </div>
+    </section>
+
+    <!-- For business -->
+    <section class="wrap pb-14 sm:pb-20">
+      <div v-reveal class="grid overflow-hidden rounded-[2rem] bg-night text-white lg:grid-cols-2">
+        <div class="relative min-h-64 lg:min-h-96">
+          <Photo name="digital-2" class="absolute inset-0" sizes="(min-width: 1024px) 50vw, 100vw" />
+        </div>
+        <div class="p-8 sm:p-12">
+          <p class="eyebrow !text-horizon">For businesses</p>
+          <h2 class="mt-2 !text-white text-3xl sm:text-4xl">Move your business online, step by step</h2>
+          <p class="mt-4 text-lavender">Websites, simple business tools, and moving paper and spreadsheet work to digital, explained in plain language and delivered in steps you can see.</p>
+          <NuxtLink to="/for-business/" class="btn btn-light mt-7">See how we help <Icon name="arrow" :size="18" /></NuxtLink>
+        </div>
       </div>
     </section>
 
