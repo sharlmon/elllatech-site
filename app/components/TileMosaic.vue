@@ -23,7 +23,7 @@ const tint: Record<string, string> = { tl: 'bg-soft', tr: 'bg-horizon', bl: 'bg-
       <Photo :name="s.photo" priority sizes="(min-width: 1024px) 25vw, 50vw" class="transition duration-500 group-hover:scale-105" />
       <!-- The deep quarter circle is cut away at the bottom left, so its label sits at the top right. -->
       <span
-        class="absolute inset-x-0 p-4 text-lg font-bold leading-tight text-white sm:p-5"
+        class="absolute inset-x-0 p-4 text-lg font-bold leading-tight text-white sm:p-6 sm:text-xl"
         :class="s.tile === 'bl' ? 'top-0 bg-gradient-to-b from-night/85 to-transparent pb-10 text-right' : 'bottom-0 bg-gradient-to-t from-night/85 to-transparent pt-10'"
       >
         {{ s.short }}

@@ -32,7 +32,7 @@ const steps = [
     <section class="relative overflow-hidden bg-mist">
       <span class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-bl-full bg-horizon/25" aria-hidden="true" />
       <span class="pointer-events-none absolute -bottom-28 -left-24 h-72 w-72 rounded-tr-full bg-lavender/60" aria-hidden="true" />
-      <div class="wrap relative grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.1fr_0.9fr] lg:py-24">
+      <div class="wrap relative grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[0.9fr_1.1fr] lg:py-20">
         <div>
           <p class="eyebrow">ELLLATECH Horizon Limited</p>
           <h1 class="mt-3 text-[2.5rem] sm:text-6xl">
@@ -48,7 +48,7 @@ const steps = [
           </div>
         </div>
         <div class="flex justify-center lg:justify-end">
-          <div class="w-full max-w-md"><TileMosaic /></div>
+          <div class="w-full max-w-xl lg:max-w-[38rem]"><TileMosaic /></div>
         </div>
       </div>
     </section>
