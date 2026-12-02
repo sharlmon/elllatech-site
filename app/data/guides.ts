@@ -91,7 +91,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'repair-or-replace',
-    title: 'Repair or replace? A simple guide for laptops and phones',
+    title: 'Repair or replace? A guide for laptops and phones',
     summary: 'How to decide whether a repair is worth it, and what to do before you hand a device in.',
     service: 'ict',
     photo: 'ict-2',

@@ -7,7 +7,7 @@ usePageSeo('All pages', 'Every page on the ELLLATECH website in one list.')
 
 const company = [
   ['/', 'Home'], ['/about/', 'About us'], ['/for-business/', 'For business'], ['/how-it-works/', 'How it works'],
-  ['/pricing/', 'Pricing'], ['/gallery/', 'Gallery'], ['/work-with-us/', 'Work with us']
+  ['/pricing/', 'Pricing'], ['/gallery/', 'Gallery'], ['/work-with-us/', 'Work with us'], ['/sw/', 'Kiswahili']
 ]
 const help = [
   ['/quote/', 'Get a quote'], ['/contact/', 'Contact'], ['/faq/', 'Questions'], ['/guides/', 'Guides'],

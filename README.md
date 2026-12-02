@@ -24,7 +24,7 @@ pnpm generate     # static site in .output/public
 - `app/assets/css/main.css`: brand colours and the Figtree font.
 - `app/components/TileMosaic.vue`: four photos cut into the logo's four shapes, as the home page navigation.
 - `public/brand/`: logo files from the brand pack.
-- `public/photos/` and `app/data/photos.ts`: the photographs (free Unsplash photos, credited on `/credits/`). To use the owners' own photos, save a 1400 px wide file as `NAME.jpg` and an 800 px wide one as `NAME-800.jpg` with the same name, and update the description in `photos.ts`.
+- `public/photos/` and `app/data/photos.ts`: the photographs (free Unsplash photos, credited on `/credits/`). To use the owners' own photos, save a 1400 px wide `NAME.webp`, an 800 px wide `NAME-800.webp` and a `NAME.jpg` (for sharing previews) under the same name, and update the description in `photos.ts`.
 
 ## Settings (no code change needed)
 

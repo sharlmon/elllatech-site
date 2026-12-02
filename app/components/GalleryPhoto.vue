@@ -9,7 +9,7 @@ const info = computed(() => PHOTOS[props.name])
 
 <template>
   <img
-    :src="`${base}photos/${name}-800.jpg`"
+    :src="`${base}photos/${name}-800.webp`"
     :alt="info.alt"
     :width="info.w"
     :height="info.h"

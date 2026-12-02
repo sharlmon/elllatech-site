@@ -19,7 +19,7 @@ const base = useRuntimeConfig().app.baseURL
     <section class="wrap py-12 sm:py-16">
       <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         <li v-for="[name, p] in entries" :key="name" class="card overflow-hidden">
-          <img :src="`${base}photos/${name}-800.jpg`" :alt="p.alt" loading="lazy" class="aspect-[16/10] w-full object-cover" :style="{ objectPosition: p.position }" />
+          <img :src="`${base}photos/${name}-800.webp`" :alt="p.alt" loading="lazy" class="aspect-[16/10] w-full object-cover" :style="{ objectPosition: p.position }" />
           <div class="p-4">
             <p class="font-bold text-night">{{ p.credit }}</p>
             <a :href="p.source" target="_blank" rel="noopener" class="text-deep underline">View on Unsplash</a>

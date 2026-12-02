@@ -1,7 +1,7 @@
 // Photographs used on the site. All are free to use under the Unsplash licence (commercial use,
 // no permission or attribution needed); the photographers are credited on /credits/ anyway.
-// Replace any of them with the owners' own photos by dropping a file of the same name into
-// public/photos/ (a 1400 px wide version, plus an 800 px wide one named NAME-800.jpg).
+// Replace any of them with the owners' own photos: save a 1400 px wide NAME.webp and an 800 px wide
+// NAME-800.webp in public/photos/ (plus NAME.jpg, which sharing previews use).
 
 export type PhotoName =
   | 'laundry-1' | 'laundry-2' | 'laundry-3' | 'laundry-4' | 'laundry-5'

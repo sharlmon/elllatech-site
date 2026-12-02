@@ -30,6 +30,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
   page('/for-business/', 'For business', 'Digital solutions and equipment for businesses.', 'website systems office'),
   page('/work-with-us/', 'Work with us', 'Partners, suppliers and people who want to join.', 'jobs careers supplier partner'),
   page('/gallery/', 'Gallery', 'Pictures that illustrate our services.', 'photos images'),
+  page('/sw/', 'Kiswahili', 'Huduma zetu kwa Kiswahili.', 'swahili nguo mazulia bei huduma ukarabati'),
   page('/privacy/', 'Privacy', 'How your information is handled.', 'data cookies')
 ]
 

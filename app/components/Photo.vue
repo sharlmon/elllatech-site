@@ -12,8 +12,8 @@ const props = defineProps<{
 
 const base = useRuntimeConfig().app.baseURL
 const info = computed(() => PHOTOS[props.name])
-const src = computed(() => `${base}photos/${props.name}.jpg`)
-const srcset = computed(() => `${base}photos/${props.name}-800.jpg 800w, ${base}photos/${props.name}.jpg 1400w`)
+const src = computed(() => `${base}photos/${props.name}.webp`)
+const srcset = computed(() => `${base}photos/${props.name}-800.webp 800w, ${base}photos/${props.name}.webp 1400w`)
 </script>
 
 <template>

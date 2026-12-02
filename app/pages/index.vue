@@ -15,13 +15,6 @@ const faq = [
 ]
 useJsonLd('faq', faqData(faq))
 
-const strip = [
-  { icon: 'check', title: 'A clear price first', text: 'You know the cost before we start.' },
-  { icon: 'whatsapp', title: 'Easy to reach', text: 'Message us or call, whichever you prefer.' },
-  { icon: 'digital', title: 'Plain language', text: 'No jargon, and we explain what we do.' },
-  { icon: 'laundry', title: 'Four services', text: 'Laundry, fintech, ICT and digital.' }
-]
-
 const promises = [
   { title: 'Plain talk', text: 'We say what we do and what it costs, in words everyone understands.' },
   { title: 'Reliable', text: 'We only promise what we can deliver, and we tell you when.' },
@@ -54,6 +47,7 @@ const steps = [
             <NuxtLink to="/quote/" class="btn btn-primary">Get a quote <Icon name="arrow" :size="18" /></NuxtLink>
             <a href="#services" class="btn btn-outline">See our services</a>
           </div>
+          <NuxtLink to="/sw/" lang="sw" hreflang="sw" class="rise mt-5 inline-block font-semibold text-deep underline decoration-lavender underline-offset-4 hover:decoration-deep" style="--d: 340ms">Soma kwa Kiswahili</NuxtLink>
         </div>
         <div class="rise flex justify-center lg:justify-end" style="--d: 200ms">
           <div class="w-full max-w-xl lg:max-w-[38rem]"><TileMosaic /></div>
@@ -76,16 +70,6 @@ const steps = [
           </NuxtLink>
         </div>
       </div>
-    </section>
-
-    <!-- Reasons to choose us (from the brand voice: plain, reliable, warm, modern) -->
-    <section class="wrap -mt-2 pt-10 sm:pt-14">
-      <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <li v-for="(s, i) in strip" :key="s.title" v-reveal="i * 70" class="flex items-start gap-3 rounded-3xl border border-line bg-white p-5">
-          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-lavender text-night"><Icon :name="s.icon" :size="22" /></span>
-          <span><span class="block font-bold text-night">{{ s.title }}</span><span class="block text-sm text-ink-soft">{{ s.text }}</span></span>
-        </li>
-      </ul>
     </section>
 
     <!-- Services -->

@@ -7,7 +7,15 @@ export function useSiteUrl() {
   return String(useRuntimeConfig().public.siteUrl || '').replace(/\/$/, '')
 }
 
-export function usePageSeo(title: string, description: string, path?: string) {
+// Search results cut descriptions off at about 160 characters, so cut at a word instead.
+function fit(text: string, max = 160) {
+  if (text.length <= max) return text
+  const cut = text.slice(0, max - 1)
+  return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:.]$/, '')}…`
+}
+
+export function usePageSeo(title: string, summary: string, path?: string) {
+  const description = fit(summary)
   const route = useRoute()
   const site = useSiteUrl()
   const full = title.includes('ELLLATECH') ? title : `${title} | ELLLATECH`

@@ -47,7 +47,8 @@ const mobileLinks = [
   { to: '/gallery/', label: 'Gallery' },
   { to: '/work-with-us/', label: 'Work with us' },
   { to: '/glossary/', label: 'Glossary' },
-  { to: '/checklists/', label: 'Checklists' }
+  { to: '/checklists/', label: 'Checklists' },
+  { to: '/sw/', label: 'Kiswahili' }
 ]
 </script>
 
