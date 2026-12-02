@@ -31,12 +31,17 @@ const year = new Date().getFullYear()
           <li v-if="contact.hasEmail"><a :href="contact.emailHref" class="hover:text-white">{{ contact.email }}</a></li>
           <li v-if="contact.hasAddress">{{ contact.address }}</li>
           <li v-if="!contact.hasAny">Contact details coming soon.</li>
+          <li><NuxtLink to="/quote/" class="hover:text-white">Get a quote</NuxtLink></li>
+          <li><NuxtLink to="/faq/" class="hover:text-white">Questions</NuxtLink></li>
           <li><NuxtLink to="/about/" class="hover:text-white">About us</NuxtLink></li>
         </ul>
       </div>
     </div>
     <div class="border-t border-deep">
-      <p class="wrap py-5 text-sm text-lavender">&copy; {{ year }} ELLLATECH HORIZON LIMITED. All rights reserved.</p>
+      <p class="wrap flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-5 pb-24 text-sm text-lavender md:pb-5">
+        <span>&copy; {{ year }} ELLLATECH HORIZON LIMITED. All rights reserved.</span>
+        <NuxtLink to="/privacy/" class="hover:text-white">Privacy</NuxtLink>
+      </p>
     </div>
   </footer>
 </template>

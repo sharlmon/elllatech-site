@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { SERVICES } from '~/data/services'
 
+const base = useRuntimeConfig().app.baseURL
+
 usePageSeo('About us', 'ELLLATECH HORIZON LIMITED brings everyday services and digital work under one name: laundry and carpet wash, fintech services, ICT accessories and repair, and digital solutions.')
 
 const values = [
@@ -14,12 +16,15 @@ const values = [
 <template>
   <div>
     <section class="bg-mist">
-      <div class="wrap py-12 sm:py-16">
-        <p class="eyebrow">About us</p>
-        <h1 class="mt-2 max-w-3xl text-4xl sm:text-5xl">Everyday services and digital work, under one name</h1>
-        <p class="mt-5 max-w-2xl text-lg text-ink-soft">
-          ELLLATECH HORIZON LIMITED brings services people use every day together with digital work for other businesses. The four tiles in our logo are the four lines of work, sitting together as one business. The amber quarter circle is the horizon in our name: the point we keep looking toward.
-        </p>
+      <div class="wrap grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.2fr_0.8fr]">
+        <div>
+          <p class="eyebrow">About us</p>
+          <h1 class="mt-2 max-w-3xl text-4xl sm:text-5xl">Everyday services and digital work, under one name</h1>
+          <p class="mt-5 max-w-2xl text-lg text-ink-soft">
+            ELLLATECH HORIZON LIMITED brings services people use every day together with digital work for other businesses. The four tiles in our logo are the four lines of work, sitting together as one business. The amber quarter circle is the horizon in our name: the point we keep looking toward.
+          </p>
+        </div>
+        <img :src="`${base}brand/ELLLATECH-symbol-color.svg`" alt="The ELLLATECH mark: four tiles and an amber horizon" width="320" height="320" class="float-slow mx-auto w-56 sm:w-72" />
       </div>
     </section>
 

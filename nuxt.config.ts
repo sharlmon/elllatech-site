@@ -28,6 +28,7 @@ export default defineNuxtConfig({
   },
   app: {
     baseURL,
+    pageTransition: { name: 'page', mode: 'out-in' },
     head: {
       htmlAttrs: { lang: 'en-KE' },
       title: 'ELLLATECH Horizon Limited',
@@ -47,7 +48,7 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       crawlLinks: true,
-      routes: ['/', '/about', '/contact', '/sitemap.xml', '/robots.txt'],
+      routes: ['/', '/about', '/contact', '/quote', '/faq', '/privacy', '/sitemap.xml', '/robots.txt'],
       failOnError: true
     }
   },

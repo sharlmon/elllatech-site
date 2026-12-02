@@ -22,28 +22,21 @@ useJsonLd('service', {
 
 <template>
   <div v-if="service">
-    <section class="bg-mist">
-      <div class="wrap py-12 sm:py-16">
-        <NuxtLink to="/#services" class="inline-flex items-center gap-1 font-semibold text-purple hover:text-deep">&larr; All services</NuxtLink>
-        <div class="mt-5 flex items-start gap-4">
-          <span
-            class="hidden h-16 w-16 shrink-0 items-center justify-center rounded-2xl sm:flex"
-            :class="service.tile === 'tr' ? 'bg-horizon text-night' : service.tile === 'bl' ? 'bg-deep text-white' : 'bg-soft text-night'"
-          >
-            <Icon :name="service.icon" :size="32" />
-          </span>
-          <div>
-            <h1 class="text-4xl sm:text-5xl">{{ service.name }}</h1>
-            <p class="mt-4 max-w-2xl text-lg text-ink-soft">{{ service.intro }}</p>
+    <section class="relative overflow-hidden bg-mist">
+      <div class="wrap grid items-center gap-8 py-12 sm:py-16 lg:grid-cols-[1.05fr_0.95fr]">
+        <div>
+          <NuxtLink to="/#services" class="inline-flex items-center gap-1 font-semibold text-purple hover:text-deep">&larr; All services</NuxtLink>
+          <h1 class="mt-5 text-4xl sm:text-5xl">{{ service.name }}</h1>
+          <p class="mt-4 max-w-xl text-lg text-ink-soft">{{ service.intro }}</p>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <NuxtLink :to="`/quote/?service=${service.slug}`" class="btn btn-primary">Get a quote <Icon name="arrow" :size="18" /></NuxtLink>
+            <a v-if="contact.hasWhatsapp" :href="contact.whatsapp(service.message)" class="btn btn-outline" target="_blank" rel="noopener">
+              <Icon name="whatsapp" :size="20" /> Ask on WhatsApp
+            </a>
+            <a v-else-if="contact.hasPhone" :href="contact.phoneHref" class="btn btn-outline"><Icon name="phone" :size="20" /> Call us</a>
           </div>
         </div>
-        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-          <a v-if="contact.hasWhatsapp" :href="contact.whatsapp(service.message)" class="btn btn-primary" target="_blank" rel="noopener">
-            <Icon name="whatsapp" :size="20" /> Ask on WhatsApp
-          </a>
-          <a v-if="contact.hasPhone" :href="contact.phoneHref" class="btn btn-outline"><Icon name="phone" :size="20" /> Call us</a>
-          <NuxtLink v-if="!contact.hasWhatsapp && !contact.hasPhone" to="/contact/" class="btn btn-primary">Get in touch <Icon name="arrow" :size="18" /></NuxtLink>
-        </div>
+        <div class="float-slow mx-auto w-full max-w-lg"><ServiceArt :name="service.icon" /></div>
       </div>
     </section>
 

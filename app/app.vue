@@ -17,5 +17,6 @@ useJsonLd('organization', organizationData(site, { phone: contact.hasPhone ? con
       <NuxtPage />
     </main>
     <SiteFooter />
+    <MobileActions />
   </div>
 </template>
