@@ -28,8 +28,8 @@ const promises = [
   { title: 'Warm', text: 'Friendly service, never pushy. We greet you by name.' }
 ]
 const steps = [
-  { title: 'Message us', text: 'Tell us which service you need and what it involves.', photo: 'step-message' as const },
-  { title: 'We confirm', text: 'You get the details and a clear price before we start.', photo: 'step-confirm' as const },
+  { title: 'Message us', text: 'Tell us which service you need and what it involves.', photo: 'step-message-2' as const },
+  { title: 'We confirm', text: 'You get the details and a clear price before we start.', photo: 'fintech-4' as const },
   { title: 'We deliver', text: 'We do the work and let you know when it is done.', photo: 'step-deliver' as const }
 ]
 </script>
@@ -42,7 +42,7 @@ const steps = [
       <span class="pointer-events-none absolute -bottom-28 -left-24 h-72 w-72 rounded-tr-full bg-lavender/60" aria-hidden="true" />
       <div class="wrap relative grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[0.9fr_1.1fr] lg:py-20">
         <div>
-          <p class="eyebrow rise">ELLLATECH Horizon Limited</p>
+          <p class="eyebrow rise">ELLLATECH Horizon Limited · Kenya</p>
           <h1 class="rise mt-3 text-[2.5rem] sm:text-6xl" style="--d: 80ms">
             Four everyday services.
             <span class="text-purple">One name you can rely on.</span>
@@ -119,7 +119,7 @@ const steps = [
     <section class="bg-mist">
       <div class="wrap grid items-center gap-10 py-14 sm:py-20 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div v-reveal class="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-[2rem] rounded-tr-[8rem] shadow-xl shadow-deep/10">
-          <Photo name="notes-1" sizes="(min-width: 1024px) 35vw, 100vw" />
+          <Photo name="notes-2" sizes="(min-width: 1024px) 35vw, 100vw" />
         </div>
         <div>
           <p class="eyebrow">How we work</p>
@@ -153,6 +153,20 @@ const steps = [
       </ol>
     </section>
 
+    <!-- People band -->
+    <section class="wrap py-14 sm:py-20">
+      <div v-reveal class="relative isolate overflow-hidden rounded-[2rem] rounded-tr-[7rem]">
+        <div class="aspect-[4/5] sm:aspect-[16/7]"><Photo name="team-1" sizes="100vw" /></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-night/90 via-night/45 to-transparent sm:bg-gradient-to-r" />
+        <div class="absolute inset-x-0 bottom-0 p-7 sm:inset-y-0 sm:flex sm:max-w-lg sm:flex-col sm:justify-center sm:p-12">
+          <p class="eyebrow !text-horizon">Based in Kenya</p>
+          <h2 class="mt-2 !text-white text-3xl sm:text-4xl">Friendly service for homes and businesses</h2>
+          <p class="mt-3 text-lavender">Tell us what you need and we will explain it in plain words, with a clear price before we start.</p>
+          <div class="mt-6"><NuxtLink to="/about/" class="btn btn-light">About us <Icon name="arrow" :size="18" /></NuxtLink></div>
+        </div>
+      </div>
+    </section>
+
     <!-- Guides -->
     <section class="bg-mist">
       <div class="wrap py-14 sm:py-20">
@@ -164,7 +178,7 @@ const steps = [
           <NuxtLink to="/guides/" class="inline-flex items-center gap-2 font-bold text-deep">All guides <Icon name="arrow" :size="18" /></NuxtLink>
         </div>
         <div class="mt-9 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-          <NuxtLink v-for="(g, i) in GUIDES" :key="g.slug" v-reveal="i * 70" :to="`/guides/${g.slug}/`" class="card group flex flex-col overflow-hidden transition hover:-translate-y-1 hover:border-soft hover:shadow-xl hover:shadow-deep/10">
+          <NuxtLink v-for="(g, i) in GUIDES.slice(0, 4)" :key="g.slug" v-reveal="i * 70" :to="`/guides/${g.slug}/`" class="card group flex flex-col overflow-hidden transition hover:-translate-y-1 hover:border-soft hover:shadow-xl hover:shadow-deep/10">
             <div class="aspect-[16/10] overflow-hidden"><Photo :name="g.photo" sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw" class="transition duration-500 group-hover:scale-105" /></div>
             <div class="flex flex-1 flex-col p-5">
               <p class="text-sm font-semibold text-purple">{{ g.minutes }} min read</p>

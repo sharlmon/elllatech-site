@@ -29,7 +29,9 @@ const mobileLinks = [
   ...links.slice(0, 3),
   { to: '/how-it-works/', label: 'How it works' },
   ...links.slice(3),
-  { to: '/faq/', label: 'Questions' }
+  { to: '/faq/', label: 'Questions' },
+  { to: '/gallery/', label: 'Gallery' },
+  { to: '/work-with-us/', label: 'Work with us' }
 ]
 </script>
 

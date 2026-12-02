@@ -11,6 +11,8 @@ const company = [
   { to: '/how-it-works/', label: 'How it works' },
   { to: '/pricing/', label: 'Pricing' },
   { to: '/guides/', label: 'Guides' },
+  { to: '/gallery/', label: 'Gallery' },
+  { to: '/work-with-us/', label: 'Work with us' },
   { to: '/faq/', label: 'Questions' },
   { to: '/quote/', label: 'Get a quote' }
 ]
@@ -21,7 +23,7 @@ const company = [
     <div class="wrap grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
       <div>
         <img :src="`${base}brand/ELLLATECH-lockup-horizontal-reverse.svg`" alt="ELLLATECH Horizon Limited" width="170" height="46" class="h-10 w-auto" />
-        <p class="mt-4 max-w-sm text-lavender">Laundry and carpet wash, fintech services, ICT accessories and repair, and digital solutions, under one name.</p>
+        <p class="mt-4 max-w-sm text-lavender">Laundry and carpet wash, fintech services, ICT accessories and repair, and digital solutions, under one name. Based in Kenya.</p>
       </div>
 
       <div>

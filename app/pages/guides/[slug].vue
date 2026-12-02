@@ -8,7 +8,10 @@ if (!guide) throw createError({ statusCode: 404, statusMessage: 'Page not found'
 
 const service = serviceBySlug(guide.service)!
 const site = useSiteUrl()
-const others = GUIDES.filter(g => g.slug !== guide.slug).slice(0, 3)
+// Guides about the same service come first.
+const others = GUIDES.filter(g => g.slug !== guide.slug)
+  .sort((x, y) => Number(y.service === guide.service) - Number(x.service === guide.service))
+  .slice(0, 3)
 const published = new Date(guide.published).toLocaleDateString('en-KE', { day: 'numeric', month: 'long', year: 'numeric' })
 
 usePageSeo(guide.title, guide.summary)

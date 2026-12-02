@@ -47,7 +47,8 @@ export function organizationData(site: string, contact: { phone?: string; email?
     ...(site ? { url: site, logo: `${site}/brand/ELLLATECH-symbol-color.svg` } : {}),
     ...(contact.phone ? { telephone: contact.phone } : {}),
     ...(contact.email ? { email: contact.email } : {}),
-    areaServed: 'KE'
+    areaServed: 'KE',
+    address: { '@type': 'PostalAddress', addressCountry: 'KE' }
   }
 }
 

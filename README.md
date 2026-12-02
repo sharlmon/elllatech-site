@@ -3,7 +3,8 @@
 Static company website (Nuxt 4, Tailwind 4), built from the ELLLATECH brand pack
 (`~/Desktop/work/ELLLATECH-Branding`). Pages: home, services overview and one page for each of the four services
 (`/services/laundry/`, `/fintech/`, `/ict/`, `/digital/`), for business, how it works, quote, questions,
-about, contact, privacy and photo credits.
+pricing, guides (`app/data/guides.ts`), gallery, work with us, about, contact, privacy and photo
+credits.
 
 ## Work on it
 

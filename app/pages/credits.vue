@@ -12,7 +12,7 @@ const base = useRuntimeConfig().app.baseURL
       <div class="wrap py-12 sm:py-16">
         <p class="eyebrow">Photo credits</p>
         <h1 class="mt-2 text-4xl sm:text-5xl">Thank you to the photographers</h1>
-        <p class="mt-4 max-w-2xl text-lg text-ink-soft">The photographs on this website are free to use under the Unsplash licence. We credit the photographers here with thanks. The logo is ELLLATECH's own.</p>
+        <p class="mt-4 max-w-2xl text-lg text-ink-soft">The photographs on this website are free to use under the Unsplash licence. We credit the photographers here with thanks. The logo is ELLLATECH's own. Some photos have been cropped or lightly edited.</p>
       </div>
     </section>
 

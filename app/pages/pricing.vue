@@ -29,7 +29,7 @@ useJsonLd('faq', faqData(faq))
           <NuxtLink to="/quote/" class="btn btn-primary mt-8">Ask for a price <Icon name="arrow" :size="18" /></NuxtLink>
         </div>
         <div class="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-xl shadow-deep/15">
-          <Photo name="step-confirm" priority sizes="(min-width: 1024px) 50vw, 100vw" />
+          <Photo name="fintech-4" priority sizes="(min-width: 1024px) 50vw, 100vw" />
         </div>
       </div>
     </section>

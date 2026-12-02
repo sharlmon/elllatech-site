@@ -4,8 +4,8 @@ import { SERVICES } from '~/data/services'
 usePageSeo('How it works', 'How ELLLATECH works: message us, get a clear price, and we do the work. The steps for each of our four services.')
 
 const general = [
-  { title: 'Message us', text: 'Tell us which service you need and what it involves. The quote page can write the message for you.', photo: 'step-message' as const },
-  { title: 'We confirm', text: 'You get the details and a clear price before we start. You decide whether to go ahead.', photo: 'step-confirm' as const },
+  { title: 'Message us', text: 'Tell us which service you need and what it involves. The quote page can write the message for you.', photo: 'step-message-2' as const },
+  { title: 'We confirm', text: 'You get the details and a clear price before we start. You decide whether to go ahead.', photo: 'fintech-4' as const },
   { title: 'We deliver', text: 'We do the work and let you know when it is done. If something is not right, tell us and we will put it right.', photo: 'step-deliver' as const }
 ]
 </script>
@@ -21,7 +21,7 @@ const general = [
           <NuxtLink to="/quote/" class="btn btn-primary mt-8">Get a quote <Icon name="arrow" :size="18" /></NuxtLink>
         </div>
         <div class="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-xl shadow-deep/15">
-          <Photo name="fintech-2" priority sizes="(min-width: 1024px) 50vw, 100vw" />
+          <Photo name="team-1" priority sizes="(min-width: 1024px) 50vw, 100vw" />
         </div>
       </div>
     </section>

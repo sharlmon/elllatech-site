@@ -45,7 +45,7 @@ const values = [
 
     <section class="wrap grid items-center gap-10 pb-14 sm:pb-16 lg:grid-cols-2">
       <div v-reveal class="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-xl shadow-deep/10">
-        <Photo name="step-confirm" />
+        <Photo name="people-1" />
       </div>
       <div>
         <p class="eyebrow">What we stand for</p>

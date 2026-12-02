@@ -15,7 +15,7 @@ usePageSeo('Contact', 'Contact ELLLATECH Horizon Limited about laundry and carpe
           <p class="mt-4 max-w-xl text-lg text-ink-soft">Message or call us and we will reply with the details and a clear price.</p>
         </div>
         <div class="relative aspect-[16/10] overflow-hidden rounded-[2rem] shadow-xl shadow-deep/15">
-          <Photo name="step-message" priority sizes="(min-width: 1024px) 50vw, 100vw" />
+          <Photo name="step-message-2" priority sizes="(min-width: 1024px) 50vw, 100vw" />
         </div>
       </div>
     </section>

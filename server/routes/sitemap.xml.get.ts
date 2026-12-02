@@ -17,6 +17,8 @@ export default defineEventHandler(event => {
     '/credits/',
     '/pricing/',
     '/guides/',
+    '/gallery/',
+    '/work-with-us/',
     ...SERVICES.map(s => `/services/${s.slug}/`),
     ...GUIDES.map(g => `/guides/${g.slug}/`)
   ]

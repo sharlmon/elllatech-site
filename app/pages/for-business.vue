@@ -35,7 +35,7 @@ useJsonLd('service', {
           </div>
         </div>
         <div class="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-xl shadow-deep/15">
-          <Photo name="digital-1" priority sizes="(min-width: 1024px) 50vw, 100vw" />
+          <Photo name="team-1" priority sizes="(min-width: 1024px) 50vw, 100vw" />
         </div>
       </div>
     </section>
@@ -54,7 +54,7 @@ useJsonLd('service', {
 
     <section class="bg-mist">
       <div class="wrap grid items-center gap-10 py-14 sm:py-20 lg:grid-cols-2">
-        <div v-reveal class="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-[2rem] rounded-tr-[8rem]"><Photo name="notes-1" sizes="(min-width: 1024px) 35vw, 100vw" /></div>
+        <div v-reveal class="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-[2rem] rounded-tr-[8rem]"><Photo name="notes-2" sizes="(min-width: 1024px) 35vw, 100vw" /></div>
         <div>
           <p class="eyebrow">Our approach</p>
           <h2 class="mt-2 text-3xl sm:text-4xl">Plain language, clear steps</h2>

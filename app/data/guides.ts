@@ -29,7 +29,7 @@ export const GUIDES: Guide[] = [
     title: 'Looking after your carpets between washes',
     summary: 'Simple habits that keep carpets and rugs fresh for longer, and how to tell when it is time for a proper wash.',
     service: 'laundry',
-    photo: 'carpet-1',
+    photo: 'home-1',
     minutes: 3,
     published: '2026-12-02',
     intro: 'A carpet works hard: it catches dust, spills and muddy shoes every day. A few simple habits make a big difference to how long it stays fresh.',
@@ -62,7 +62,7 @@ export const GUIDES: Guide[] = [
     title: 'Staying safe with mobile money',
     summary: 'Five habits that protect your money from the most common mobile money tricks.',
     service: 'fintech',
-    photo: 'fintech-1',
+    photo: 'fintech-3',
     minutes: 3,
     published: '2026-12-02',
     intro: 'M-Pesa and mobile banking are quick and convenient, which is why scammers target them. These habits protect you whether you use an agent or your own phone.',
@@ -127,7 +127,7 @@ export const GUIDES: Guide[] = [
     title: 'Getting your business online: where to start',
     summary: 'A plain-language checklist for a first website or online presence.',
     service: 'digital',
-    photo: 'digital-1',
+    photo: 'digital-4',
     minutes: 4,
     published: '2026-12-02',
     intro: 'You do not need a big budget or a long project to get your business online. Start small, make it clear, and improve it over time.',
@@ -152,6 +152,72 @@ export const GUIDES: Guide[] = [
         heading: 'Start small and keep it fresh',
         text: ['A handful of clear pages is better than a big site that is out of date. Update your prices, hours and photos when they change.']
       }
+    ]
+  },
+  {
+    slug: 'reading-care-labels',
+    title: 'How to read a care label',
+    summary: 'What the symbols on your clothes and fabrics mean, so you do not shrink or damage them.',
+    service: 'laundry',
+    photo: 'laundry-2',
+    minutes: 3,
+    published: '2026-12-02',
+    intro: 'The small symbols on a label tell you how a fabric wants to be treated. Once you know the five basic shapes, most labels make sense.',
+    sections: [
+      { heading: 'The tub: washing', text: ['A tub of water is about washing. A number inside is the highest temperature in degrees Celsius. A hand in the tub means wash by hand, and lines under the tub mean use a gentler cycle.'] },
+      { heading: 'The triangle: bleach', text: ['A triangle is about bleach. An empty triangle means bleach is allowed. A triangle with a cross through it means do not bleach.'] },
+      { heading: 'The square: drying', text: ['A square is about drying. A circle inside the square refers to a tumble dryer. A cross through it means do not tumble dry.'] },
+      { heading: 'The iron and the circle', points: ['An iron shows ironing. More dots mean a hotter iron; a cross means do not iron.', 'A circle on its own is about professional cleaning. A cross through it means do not dry clean.'] },
+      { heading: 'When in doubt', text: ['Wash cooler and gentler, or ask before you wash. It is much easier to wash an item again than to undo shrinking or colour run.'] }
+    ]
+  },
+  {
+    slug: 'keeping-track-of-your-money',
+    title: 'Keeping track of your mobile money',
+    summary: 'Easy habits that help you see where your money goes and spot mistakes early.',
+    service: 'fintech',
+    photo: 'fintech-4',
+    minutes: 3,
+    published: '2026-12-02',
+    intro: 'Small payments add up quickly. A few minutes each week helps you stay in control and notice anything unusual.',
+    sections: [
+      { heading: 'Keep your confirmation messages', text: ['Confirmation messages are your record of each transaction. Do not delete them until you have checked your statement.'] },
+      { heading: 'Check your statement regularly', text: ['Look through your statement once a week or once a month. Question anything you do not recognise with your provider through its official channels.'] },
+      { heading: 'Give money a job', points: ['Set aside bills first', 'Decide on a weekly amount for daily spending', 'Move savings away from your spending wallet as soon as money arrives'] },
+      { heading: 'Know the charges', text: ['Transactions can carry charges. Check them before you confirm, especially for withdrawals and transfers.'] }
+    ]
+  },
+  {
+    slug: 'keeping-your-laptop-healthy',
+    title: 'Keeping your laptop healthy',
+    summary: 'Simple care that helps your computer last longer and protects your files.',
+    service: 'ict',
+    photo: 'ict-1',
+    minutes: 3,
+    published: '2026-12-02',
+    intro: 'Most problems are easier to prevent than to fix. These habits take very little time.',
+    sections: [
+      { heading: 'Install updates', text: ['Updates fix faults and close security holes. Let your computer and main programs update, ideally when you are not in the middle of work.'] },
+      { heading: 'Let it breathe', text: ['Use your laptop on a hard, flat surface so air can get in and out. Blocked vents make a computer run hot.'] },
+      { heading: 'Keep drinks away', text: ['A spill can destroy a laptop in seconds. If it happens, switch the computer off, unplug it and get it checked before turning it on again.'] },
+      { heading: 'Protect it from power problems', text: ['A good charger and a surge protector help protect your computer from sudden changes in power.'] },
+      { heading: 'Back up your files', text: ['Keep a copy of important files somewhere other than the laptop, and check now and then that you can open it.'] }
+    ]
+  },
+  {
+    slug: 'backing-up-business-records',
+    title: 'Backing up your business records',
+    summary: 'A simple rule that protects your customer lists, accounts and photos.',
+    service: 'digital',
+    photo: 'notes-2',
+    minutes: 3,
+    published: '2026-12-02',
+    intro: 'Phones get lost and computers fail. A simple backup routine means a bad day does not become a lost business.',
+    sections: [
+      { heading: 'Know what matters', points: ['Customer contacts and orders', 'Sales, expenses and invoices', 'Photos of products and work', 'Logins for your website and business accounts, kept safely'] },
+      { heading: 'Use the 3-2-1 rule', text: ['Keep three copies of important data, on two different kinds of storage, with one copy somewhere else, for example in a trusted online service.'] },
+      { heading: 'Make it automatic', text: ['Backups that depend on memory get forgotten. Turn on automatic backup wherever you can.'] },
+      { heading: 'Test it', text: ['Now and then, restore a file from your backup. A backup you cannot open is not a backup.'] }
     ]
   }
 ]

@@ -10,7 +10,7 @@ const link = computed(() => contact.whatsapp(props.message ?? 'Hello ELLLATECH,'
   <section class="wrap py-12 sm:py-16">
     <div class="relative overflow-hidden rounded-[2rem] bg-night px-6 py-12 text-center sm:px-12">
       <div class="pointer-events-none absolute inset-0" aria-hidden="true">
-        <Photo :name="props.photo ?? 'step-message'" sizes="100vw" class="opacity-30" />
+        <Photo :name="props.photo ?? 'step-message-2'" sizes="100vw" class="opacity-30" />
         <div class="absolute inset-0 bg-night/75" />
       </div>
       <span class="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-bl-full bg-horizon/90" aria-hidden="true" />
