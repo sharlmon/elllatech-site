@@ -19,6 +19,8 @@ export default defineEventHandler(event => {
     '/pricing/',
     '/guides/',
     '/glossary/',
+    '/checklists/',
+    '/help-me-choose/',
     '/site-map/',
     ...OFFERINGS.map(o => `/services/${o.service}/${o.slug}/`),
     '/gallery/',

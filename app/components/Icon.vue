@@ -72,6 +72,10 @@ defineProps<{ name: string; size?: number; label?: string }>()
     <template v-else-if="name === 'close'">
       <path d="M6 6l12 12M18 6L6 18" />
     </template>
+    <template v-else-if="name === 'search'">
+      <circle cx="11" cy="11" r="6.5" />
+      <path d="M16 16l4.5 4.5" />
+    </template>
     <template v-else-if="name === 'chevron'">
       <path d="M6 9l6 6 6-6" />
     </template>

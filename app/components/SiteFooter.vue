@@ -12,6 +12,8 @@ const company = [
   { to: '/pricing/', label: 'Pricing' },
   { to: '/guides/', label: 'Guides' },
   { to: '/glossary/', label: 'Glossary' },
+  { to: '/checklists/', label: 'Checklists' },
+  { to: '/help-me-choose/', label: 'Help me choose' },
   { to: '/gallery/', label: 'Gallery' },
   { to: '/work-with-us/', label: 'Work with us' },
   { to: '/faq/', label: 'Questions' },

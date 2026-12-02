@@ -2,12 +2,14 @@
 import { SERVICES } from '~/data/services'
 
 const contact = useContact()
-const route = useRoute()
 usePageSeo('Get a quote', 'Tell ELLLATECH what you need, pick a service and send us a ready-made message. We reply with the details and a clear price.')
 
 // Nothing is sent from this page. It only writes the message; the visitor chooses to send it.
-const fromQuery = SERVICES.find(s => s.slug === String(route.query.service || ''))
-const slug = ref(fromQuery?.slug ?? SERVICES[0]!.slug)
+const slug = ref(SERVICES[0]!.slug)
+// A link such as /quote/?service=ict starts with that service chosen.
+useAddressValue('service', value => {
+  if (SERVICES.some(s => s.slug === value)) slug.value = value
+})
 const name = ref('')
 const details = ref('')
 const copied = ref(false)

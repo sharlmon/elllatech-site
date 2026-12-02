@@ -11,7 +11,7 @@ const company = [
 ]
 const help = [
   ['/quote/', 'Get a quote'], ['/contact/', 'Contact'], ['/faq/', 'Questions'], ['/guides/', 'Guides'],
-  ['/glossary/', 'Glossary'], ['/privacy/', 'Privacy'], ['/credits/', 'Photo credits']
+  ['/glossary/', 'Glossary'], ['/checklists/', 'Checklists'], ['/help-me-choose/', 'Help me choose'], ['/search/', 'Search'], ['/privacy/', 'Privacy'], ['/credits/', 'Photo credits']
 ]
 </script>
 

@@ -10,6 +10,19 @@ watch(() => route.fullPath, () => (open.value = false))
 
 // A soft shadow appears once the page has been scrolled.
 const scrolled = ref(false)
+// Pressing "/" anywhere (outside a text box) opens the search page.
+const router = useRouter()
+onMounted(() => {
+  const key = (e: KeyboardEvent) => {
+    const t = e.target as HTMLElement | null
+    if (e.key !== '/' || e.metaKey || e.ctrlKey || t?.closest('input, textarea, select, [contenteditable]')) return
+    e.preventDefault()
+    router.push('/search/')
+  }
+  window.addEventListener('keydown', key)
+  onBeforeUnmount(() => window.removeEventListener('keydown', key))
+})
+
 onMounted(() => {
   const update = () => (scrolled.value = window.scrollY > 8)
   update()
@@ -25,6 +38,7 @@ const links = [
   { to: '/contact/', label: 'Contact' }
 ]
 const mobileLinks = [
+  { to: '/help-me-choose/', label: 'Help me choose' },
   { to: '/services/', label: 'Services' },
   ...links.slice(0, 3),
   { to: '/how-it-works/', label: 'How it works' },
@@ -32,7 +46,8 @@ const mobileLinks = [
   { to: '/faq/', label: 'Questions' },
   { to: '/gallery/', label: 'Gallery' },
   { to: '/work-with-us/', label: 'Work with us' },
-  { to: '/glossary/', label: 'Glossary' }
+  { to: '/glossary/', label: 'Glossary' },
+  { to: '/checklists/', label: 'Checklists' }
 ]
 </script>
 
@@ -43,7 +58,7 @@ const mobileLinks = [
         <img :src="`${base}brand/ELLLATECH-lockup-horizontal-color.svg`" alt="ELLLATECH Horizon Limited" width="170" height="46" class="h-9 w-auto sm:h-10" />
       </NuxtLink>
 
-      <nav class="hidden items-center gap-1 lg:flex" aria-label="Main">
+      <nav class="hidden items-center gap-0.5 lg:flex" aria-label="Main">
         <div class="group relative">
           <NuxtLink to="/services/" class="flex items-center gap-1 rounded-full px-4 py-2 font-semibold text-deep hover:bg-mist">
             Services <Icon name="chevron" :size="16" class="transition group-hover:rotate-180 group-focus-within:rotate-180" />
@@ -59,12 +74,14 @@ const mobileLinks = [
           </div>
         </div>
         <NuxtLink v-for="l in links" :key="l.to" :to="l.to" class="rounded-full px-4 py-2 font-semibold text-deep hover:bg-mist">{{ l.label }}</NuxtLink>
-        <NuxtLink to="/quote/" class="btn btn-primary ml-2 !min-h-0 !py-2">Get a quote</NuxtLink>
+        <NuxtLink to="/search/" class="ml-1 flex h-10 w-10 items-center justify-center rounded-full text-deep hover:bg-mist" aria-label="Search" title="Search (press /)"><Icon name="search" :size="21" /></NuxtLink>
+        <NuxtLink to="/quote/" class="btn btn-primary ml-1 !min-h-0 !py-2">Get a quote</NuxtLink>
       </nav>
 
+      <NuxtLink to="/search/" class="ml-auto flex h-11 w-11 items-center justify-center rounded-full text-deep hover:bg-mist lg:hidden" aria-label="Search"><Icon name="search" :size="23" /></NuxtLink>
       <button
         type="button"
-        class="flex h-11 w-11 items-center justify-center rounded-full text-deep hover:bg-mist lg:hidden"
+        class="-ml-3 flex h-11 w-11 items-center justify-center rounded-full text-deep hover:bg-mist lg:hidden"
         :aria-expanded="open"
         aria-controls="mobile-menu"
         :aria-label="open ? 'Close menu' : 'Open menu'"

@@ -118,6 +118,14 @@
   animation-delay: var(--d, 0ms);
 }
 
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+}
+
 @layer components {
   /* Page headers: mist background with the logo's two quarter circles as quiet decoration. */
   .hero {

@@ -61,6 +61,23 @@ const steps = [
       </div>
     </section>
 
+    <!-- Quick finder -->
+    <section class="wrap relative z-10 -mt-6 sm:-mt-9">
+      <div class="rounded-[2rem] border border-line bg-white p-5 shadow-xl shadow-deep/10 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 class="text-xl sm:text-2xl">What do you need today?</h2>
+          <NuxtLink to="/search/" class="inline-flex items-center gap-2 font-bold text-deep"><Icon name="search" :size="18" /> Search the site</NuxtLink>
+        </div>
+        <div class="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <NuxtLink v-for="s in SERVICES" :key="s.slug" :to="`/help-me-choose/?need=${s.slug}`" class="group flex flex-col items-start gap-3 rounded-2xl bg-mist p-4 transition hover:-translate-y-0.5 hover:bg-lavender/50 sm:flex-row sm:items-center">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl" :class="s.tile === 'tr' ? 'bg-horizon text-night' : s.tile === 'bl' ? 'bg-deep text-white' : 'bg-soft text-night'"><Icon :name="s.icon" :size="23" /></span>
+            <span class="font-bold leading-tight text-night">{{ s.short }}</span>
+            <Icon name="arrow" :size="18" class="ml-auto hidden text-purple transition group-hover:translate-x-1 sm:block" />
+          </NuxtLink>
+        </div>
+      </div>
+    </section>
+
     <!-- Reasons to choose us (from the brand voice: plain, reliable, warm, modern) -->
     <section class="wrap -mt-2 pt-10 sm:pt-14">
       <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
