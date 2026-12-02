@@ -9,6 +9,8 @@ const company = [
   { to: '/about/', label: 'About us' },
   { to: '/for-business/', label: 'For business' },
   { to: '/how-it-works/', label: 'How it works' },
+  { to: '/pricing/', label: 'Pricing' },
+  { to: '/guides/', label: 'Guides' },
   { to: '/faq/', label: 'Questions' },
   { to: '/quote/', label: 'Get a quote' }
 ]

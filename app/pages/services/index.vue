@@ -6,7 +6,7 @@ usePageSeo('Our services', 'Laundry and carpet wash, M-Pesa and banking agent se
 
 <template>
   <div>
-    <section class="bg-mist">
+    <section class="hero">
       <div class="wrap py-12 sm:py-16">
         <p class="eyebrow">Our services</p>
         <h1 class="mt-2 max-w-3xl text-4xl sm:text-5xl">Four lines of work, one friendly team</h1>

@@ -15,7 +15,7 @@ const values = [
 
 <template>
   <div>
-    <section class="bg-mist">
+    <section class="hero">
       <div class="wrap grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.2fr_0.8fr]">
         <div>
           <p class="eyebrow">About us</p>

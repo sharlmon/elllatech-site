@@ -36,7 +36,7 @@ async function copy() {
 
 <template>
   <div>
-    <section class="bg-mist">
+    <section class="hero">
       <div class="wrap py-12 sm:py-16">
         <p class="eyebrow">Get a quote</p>
         <h1 class="mt-2 text-4xl sm:text-5xl">Tell us what you need</h1>

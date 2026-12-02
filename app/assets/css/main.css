@@ -36,6 +36,7 @@
   h1,
   h2,
   h3 {
+    text-wrap: balance;
     color: var(--color-night);
     font-weight: 750;
     letter-spacing: -0.02em;
@@ -101,7 +102,54 @@
   animation: float-y 7s ease-in-out infinite;
 }
 
+/* Entrance motion for the top of a page: parts rise into place one after another. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
 @layer components {
+  /* Page headers: mist background with the logo's two quarter circles as quiet decoration. */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-mist);
+  }
+  .hero::before,
+  .hero::after {
+    content: '';
+    position: absolute;
+    width: 18rem;
+    height: 18rem;
+    pointer-events: none;
+  }
+  .hero::before {
+    right: -6rem;
+    top: -7rem;
+    border-bottom-left-radius: 100%;
+    background: color-mix(in srgb, var(--color-horizon) 24%, transparent);
+  }
+  .hero::after {
+    left: -8rem;
+    bottom: -9rem;
+    border-top-right-radius: 100%;
+    background: color-mix(in srgb, var(--color-lavender) 55%, transparent);
+  }
+  .hero > * {
+    position: relative;
+    z-index: 1;
+  }
+
   /* The page the visitor is on is marked in the menu. */
   nav a[aria-current='page'] {
     background: var(--color-mist);

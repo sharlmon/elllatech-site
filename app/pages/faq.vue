@@ -19,7 +19,7 @@ useJsonLd('faq', faqData(groups.flatMap(g => g.items)))
 
 <template>
   <div>
-    <section class="bg-mist">
+    <section class="hero">
       <div class="wrap grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
           <p class="eyebrow">Questions</p>

@@ -7,7 +7,7 @@ usePageSeo('Contact', 'Contact ELLLATECH Horizon Limited about laundry and carpe
 
 <template>
   <div>
-    <section class="bg-mist">
+    <section class="hero">
       <div class="wrap grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-2">
         <div>
           <p class="eyebrow">Contact</p>

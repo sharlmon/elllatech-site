@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { SERVICES } from '~/data/services'
+import { GUIDES } from '~/data/guides'
 
 usePageSeo(
   'ELLLATECH Horizon Limited',
@@ -13,6 +14,13 @@ const faq = [
   { question: 'Will you ever ask for my PIN?', answer: 'No. Never share your M-Pesa or bank PIN with anyone, including us.' }
 ]
 useJsonLd('faq', faqData(faq))
+
+const strip = [
+  { icon: 'check', title: 'A clear price first', text: 'You know the cost before we start.' },
+  { icon: 'whatsapp', title: 'Easy to reach', text: 'Message us or call, whichever you prefer.' },
+  { icon: 'digital', title: 'Plain language', text: 'No jargon, and we explain what we do.' },
+  { icon: 'laundry', title: 'Four services', text: 'Laundry, fintech, ICT and digital.' }
+]
 
 const promises = [
   { title: 'Plain talk', text: 'We say what we do and what it costs, in words everyone understands.' },
@@ -34,23 +42,33 @@ const steps = [
       <span class="pointer-events-none absolute -bottom-28 -left-24 h-72 w-72 rounded-tr-full bg-lavender/60" aria-hidden="true" />
       <div class="wrap relative grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[0.9fr_1.1fr] lg:py-20">
         <div>
-          <p class="eyebrow">ELLLATECH Horizon Limited</p>
-          <h1 class="mt-3 text-[2.5rem] sm:text-6xl">
+          <p class="eyebrow rise">ELLLATECH Horizon Limited</p>
+          <h1 class="rise mt-3 text-[2.5rem] sm:text-6xl" style="--d: 80ms">
             Four everyday services.
             <span class="text-purple">One name you can rely on.</span>
           </h1>
-          <p class="mt-5 max-w-xl text-lg text-ink-soft">
+          <p class="rise mt-5 max-w-xl text-lg text-ink-soft" style="--d: 180ms">
             Laundry and carpet wash, M-Pesa and banking agent services, ICT accessories and repair, and digital solutions for your business.
           </p>
-          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div class="rise mt-8 flex flex-col gap-3 sm:flex-row" style="--d: 280ms">
             <NuxtLink to="/quote/" class="btn btn-primary">Get a quote <Icon name="arrow" :size="18" /></NuxtLink>
             <a href="#services" class="btn btn-outline">See our services</a>
           </div>
         </div>
-        <div class="flex justify-center lg:justify-end">
+        <div class="rise flex justify-center lg:justify-end" style="--d: 200ms">
           <div class="w-full max-w-xl lg:max-w-[38rem]"><TileMosaic /></div>
         </div>
       </div>
+    </section>
+
+    <!-- Reasons to choose us (from the brand voice: plain, reliable, warm, modern) -->
+    <section class="wrap -mt-2 pt-10 sm:pt-14">
+      <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <li v-for="(s, i) in strip" :key="s.title" v-reveal="i * 70" class="flex items-start gap-3 rounded-3xl border border-line bg-white p-5">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-lavender text-night"><Icon :name="s.icon" :size="22" /></span>
+          <span><span class="block font-bold text-night">{{ s.title }}</span><span class="block text-sm text-ink-soft">{{ s.text }}</span></span>
+        </li>
+      </ul>
     </section>
 
     <!-- Services -->
@@ -133,6 +151,28 @@ const steps = [
           </div>
         </li>
       </ol>
+    </section>
+
+    <!-- Guides -->
+    <section class="bg-mist">
+      <div class="wrap py-14 sm:py-20">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p class="eyebrow">Guides</p>
+            <h2 class="mt-2 max-w-2xl text-3xl sm:text-4xl">Helpful advice, in plain language</h2>
+          </div>
+          <NuxtLink to="/guides/" class="inline-flex items-center gap-2 font-bold text-deep">All guides <Icon name="arrow" :size="18" /></NuxtLink>
+        </div>
+        <div class="mt-9 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          <NuxtLink v-for="(g, i) in GUIDES" :key="g.slug" v-reveal="i * 70" :to="`/guides/${g.slug}/`" class="card group flex flex-col overflow-hidden transition hover:-translate-y-1 hover:border-soft hover:shadow-xl hover:shadow-deep/10">
+            <div class="aspect-[16/10] overflow-hidden"><Photo :name="g.photo" sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw" class="transition duration-500 group-hover:scale-105" /></div>
+            <div class="flex flex-1 flex-col p-5">
+              <p class="text-sm font-semibold text-purple">{{ g.minutes }} min read</p>
+              <h3 class="mt-1 text-lg">{{ g.title }}</h3>
+            </div>
+          </NuxtLink>
+        </div>
+      </div>
     </section>
 
     <!-- FAQ -->

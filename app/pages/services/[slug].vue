@@ -24,7 +24,7 @@ useJsonLd('service', {
 <template>
   <div v-if="service">
     <!-- Hero -->
-    <section class="relative overflow-hidden bg-mist">
+    <section class="hero">
       <div class="wrap grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1fr_1fr]">
         <div>
           <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-sm font-semibold text-purple">

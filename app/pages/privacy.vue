@@ -5,7 +5,7 @@ const contact = useContact()
 
 <template>
   <div>
-    <section class="bg-mist">
+    <section class="hero">
       <div class="wrap py-12 sm:py-16">
         <p class="eyebrow">Privacy</p>
         <h1 class="mt-2 text-4xl sm:text-5xl">Your information</h1>
