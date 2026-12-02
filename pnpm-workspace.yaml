@@ -1,0 +1,10 @@
+packages:
+  - .
+allowBuilds:
+  esbuild: true
+  vue-demi: true
+  '@parcel/watcher': true
+# Same bundler versions as the Lensharz and Hodari sites (newer ones break Nuxt 4.5's server build).
+overrides:
+  vite: 8.2.4
+  rolldown: 1.2.5

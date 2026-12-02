@@ -1,0 +1,55 @@
+import tailwindcss from '@tailwindcss/vite'
+
+// ELLLATECH HORIZON LIMITED: company website, built as a static site (GitHub Pages).
+//
+// Contact details and the web address are set at build time (repository variables), so nothing
+// personal is stored in the code. Until NUXT_PUBLIC_SITE_URL is set (that is, until the .com domain
+// is live) every page asks search engines not to index it.
+const baseURL = process.env.NUXT_APP_BASE_URL ?? '/'
+const siteUrl = (process.env.NUXT_PUBLIC_SITE_URL ?? '').replace(/\/$/, '')
+
+export default defineNuxtConfig({
+  compatibilityDate: '2025-07-15',
+  devtools: { enabled: false },
+  css: ['~/assets/css/main.css'],
+  // Pages are served as folders: link straight to the slash address, with no redirect on the way.
+  experimental: { defaults: { nuxtLink: { trailingSlash: 'append' } } },
+  vite: { plugins: [tailwindcss()] },
+  runtimeConfig: {
+    public: {
+      siteUrl,
+      // Public contact details. Anything left empty is simply not shown.
+      whatsappNumber: process.env.NUXT_PUBLIC_WHATSAPP_NUMBER ?? '',
+      phone: process.env.NUXT_PUBLIC_PHONE ?? '',
+      email: process.env.NUXT_PUBLIC_EMAIL ?? '',
+      address: process.env.NUXT_PUBLIC_ADDRESS ?? '',
+      googleVerification: process.env.NUXT_PUBLIC_GOOGLE_VERIFICATION ?? ''
+    }
+  },
+  app: {
+    baseURL,
+    head: {
+      htmlAttrs: { lang: 'en-KE' },
+      title: 'ELLLATECH Horizon Limited',
+      meta: [
+        { name: 'color-scheme', content: 'light' },
+        { name: 'theme-color', content: '#f5f2fe' },
+        { name: 'referrer', content: 'strict-origin-when-cross-origin' },
+        { name: 'viewport', content: 'width=device-width, initial-scale=1' }
+      ],
+      link: [
+        { rel: 'icon', href: `${baseURL}brand/ELLLATECH-symbol-color.svg`, type: 'image/svg+xml' },
+        { rel: 'icon', href: `${baseURL}favicon-32.png`, type: 'image/png', sizes: '32x32' },
+        { rel: 'apple-touch-icon', href: `${baseURL}apple-touch-icon.png` }
+      ]
+    }
+  },
+  nitro: {
+    prerender: {
+      crawlLinks: true,
+      routes: ['/', '/about', '/contact', '/sitemap.xml', '/robots.txt'],
+      failOnError: true
+    }
+  },
+  typescript: { strict: true }
+})

@@ -1,0 +1,133 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/figtree';
+
+/* ELLLATECH brand colours (from the brand guide). Text pairs below are chosen for at least 4.5:1
+   contrast: night or deep on mist, lavender and white on night, night on soft purple and amber. */
+@theme {
+  --font-sans: 'Figtree Variable', Arial, ui-sans-serif, system-ui, sans-serif;
+
+  --color-night: #2a2060;
+  --color-deep: #3e2f78;
+  --color-purple: #6a58b0;
+  --color-soft: #9783e6;
+  --color-lavender: #cfc5f7;
+  --color-mist: #f5f2fe;
+  --color-horizon: #f4b26b;
+  --color-line: #e3ddf6;
+  --color-ink: #231a52;
+  --color-ink-soft: #55498f;
+}
+
+@layer base {
+  html {
+    background: #ffffff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: var(--color-night);
+    font-weight: 750;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  a,
+  button,
+  summary {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-soft);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 72rem;
+    padding-inline: 1.25rem;
+  }
+
+  .eyebrow {
+    color: var(--color-purple);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  /* Buttons are at least 44px tall for thumbs. */
+  .btn {
+    display: inline-flex;
+    min-height: 2.9rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    border-radius: 999px;
+    padding: 0.7rem 1.4rem;
+    font-weight: 700;
+    line-height: 1.2;
+    transition:
+      transform 0.15s ease,
+      background-color 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+  .btn-primary {
+    background: var(--color-deep);
+    color: #fff;
+    box-shadow: 0 6px 18px -8px rgb(62 47 120 / 0.7);
+  }
+  .btn-primary:hover {
+    background: var(--color-night);
+  }
+  .btn-light {
+    background: #fff;
+    color: var(--color-night);
+  }
+  .btn-light:hover {
+    background: var(--color-mist);
+  }
+  .btn-outline {
+    border: 2px solid var(--color-deep);
+    color: var(--color-deep);
+  }
+  .btn-outline:hover {
+    background: var(--color-mist);
+  }
+
+  .card {
+    border: 1px solid var(--color-line);
+    border-radius: 1.5rem;
+    background: #fff;
+  }
+}
