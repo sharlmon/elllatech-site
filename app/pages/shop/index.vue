@@ -126,7 +126,6 @@ onBeforeUnmount(() => observer?.disconnect())
     <section class="wrap pb-6 pt-8 sm:pt-12">
       <Breadcrumbs :items="[{ label: 'ICT accessories and repairs', to: '/services/ict/' }, { label: 'Shop' }]" />
       <h1 class="mt-4 text-4xl sm:text-5xl">Phone and computer accessories</h1>
-      <p lang="sw" class="mt-1 text-lg text-ink-soft">Vifaa vya simu na kompyuta</p>
       <p class="mt-3 max-w-2xl text-lg text-ink-soft">Order here and collect at the shop. Pay with M-Pesa on your phone, or with cash or M-Pesa at the counter.</p>
     </section>
 
@@ -165,7 +164,7 @@ onBeforeUnmount(() => observer?.disconnect())
           </div>
 
           <div v-for="g in groups" :key="g.key" class="mt-6">
-            <h2 class="text-xl">{{ g.label }} <span lang="sw" class="text-base font-normal text-ink-soft">· {{ g.sw }}</span></h2>
+            <h2 class="text-xl">{{ g.label }}</h2>
             <ul class="mt-3 overflow-hidden rounded-3xl bg-white ring-1 ring-line">
               <li v-for="(p, i) in g.items" :key="p.id" class="flex items-center gap-4 px-4 py-4 sm:px-5" :class="i > 0 ? 'border-t border-line' : ''">
                 <div class="min-w-0 flex-1">

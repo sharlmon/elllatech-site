@@ -39,7 +39,6 @@ const steps = [
         <div>
           <p class="eyebrow">ELLLATECH Horizon Limited</p>
           <h2 class="section-title">What do you need today?</h2>
-          <p lang="sw" class="mt-3 text-xl text-purple">Unahitaji nini leo?</p>
           <p class="mt-5 max-w-lg text-lg leading-relaxed text-ink-soft">
             M-Pesa and banking at our counter, phone accessories and repairs, carpet wash and laundry, and digital tools for your business. One shop, people you know.
           </p>
