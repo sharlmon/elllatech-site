@@ -78,4 +78,8 @@ Keep this file current when a decision changes.
    lockout is stored in the database and does survive restarts.
 7. **Real client address behind the proxy.** Set `TRUST_PROXY=1` only when a proxy on the same
    machine sets `X-Forwarded-For`; otherwise anyone could fake their address to dodge rate limits.
-8. **Dependencies.** Run `pnpm audit` before each release.
+8. **Dependencies.** Run `pnpm audit --prod` before each release. Nuxt was raised to 4.6.4 for
+   fixes that affect the server (route rules skipped for odd letter case, encoded slashes, error
+   text leaking). Still reported (7 December 2026): `tar` (high) and `minimatch` (moderate), both
+   used only while building (Nitro's file tracer), not shipped in `.output/server`; `esbuild` (low,
+   Windows dev server only). Clear them when Nuxt's dependencies update.
