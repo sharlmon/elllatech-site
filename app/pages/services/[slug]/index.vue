@@ -33,7 +33,8 @@ useJsonLd('service', {
           <h1 class="mt-5 text-4xl sm:text-5xl">{{ service.name }}</h1>
           <p class="mt-4 max-w-xl text-lg text-ink-soft">{{ service.intro }}</p>
           <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-            <NuxtLink :to="`/quote/?service=${service.slug}`" class="btn btn-primary">Get a quote <Icon name="arrow" :size="18" /></NuxtLink>
+            <NuxtLink v-if="service.slug === 'laundry'" to="/book/carpet/" class="btn btn-primary">Book a carpet wash <Icon name="arrow" :size="18" /></NuxtLink>
+            <NuxtLink v-else :to="`/quote/?service=${service.slug}`" class="btn btn-primary">Get a quote <Icon name="arrow" :size="18" /></NuxtLink>
             <a v-if="contact.hasWhatsapp" :href="contact.whatsapp(service.message)" class="btn btn-outline" target="_blank" rel="noopener">
               <Icon name="whatsapp" :size="20" /> Ask on WhatsApp
             </a>

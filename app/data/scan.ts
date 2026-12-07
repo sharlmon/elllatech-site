@@ -25,5 +25,5 @@ export const HUB_CHOICES = [
   { key: 'pay', icon: 'fintech', title: 'M-Pesa and banking', sw: 'M-Pesa na wakala wa benki', text: 'Agent services at our counter.', to: '/services/fintech/' },
   { key: 'shop', icon: 'bag', title: 'Phone and computer accessories', sw: 'Vifaa vya simu na kompyuta', text: 'Phone covers and other accessories.', to: '/services/ict/accessories/' },
   { key: 'repair', icon: 'wrench', title: 'Phone repairs', sw: 'Ukarabati wa simu', text: 'Battery replacement and other repairs.', to: '/services/ict/repairs/' },
-  { key: 'wash', icon: 'carpet', title: 'Carpet wash and laundry', sw: 'Kuosha mazulia na kufua nguo', text: 'Clean carpets and fresh laundry.', to: '/services/laundry/' }
+  { key: 'wash', icon: 'carpet', title: 'Carpet wash and laundry', sw: 'Kuosha mazulia na kufua nguo', text: 'Book a carpet wash online, or ask about laundry.', to: '/book/carpet/' }
 ] as const

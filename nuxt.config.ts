@@ -27,6 +27,9 @@ export default defineNuxtConfig({
       hours: process.env.NUXT_PUBLIC_HOURS ?? '',
       // The estate the shop serves, e.g. "Example Estate".
       estate: process.env.NUXT_PUBLIC_ESTATE ?? '',
+      // '1' on the Node server, where the booking API runs. On GitHub Pages (no server) the booking
+      // form sends the details by WhatsApp instead, and tracking and the staff pages are unavailable.
+      bookingApi: process.env.NUXT_PUBLIC_BOOKING_API === '1',
       googleVerification: process.env.NUXT_PUBLIC_GOOGLE_VERIFICATION ?? ''
     }
   },
@@ -49,10 +52,15 @@ export default defineNuxtConfig({
       ]
     }
   },
+  // Tracking and staff pages are built in the browser only: nothing private is ever prerendered.
+  routeRules: {
+    '/track/**': { ssr: false, headers: { 'x-robots-tag': 'noindex' } },
+    '/staff/**': { ssr: false, headers: { 'x-robots-tag': 'noindex' } }
+  },
   nitro: {
     prerender: {
       crawlLinks: true,
-      routes: ['/', '/karibu', '/posters', '/services', '/for-business', '/how-it-works', '/about', '/contact', '/quote', '/faq', '/privacy', '/credits', '/pricing', '/guides', '/glossary', '/checklists', '/sw', '/help-me-choose', '/search', '/site-map', '/gallery', '/work-with-us', '/sitemap.xml', '/robots.txt'],
+      routes: ['/', '/karibu', '/posters', '/book/carpet', '/track', '/services', '/for-business', '/how-it-works', '/about', '/contact', '/quote', '/faq', '/privacy', '/credits', '/pricing', '/guides', '/glossary', '/checklists', '/sw', '/help-me-choose', '/search', '/site-map', '/gallery', '/work-with-us', '/sitemap.xml', '/robots.txt'],
       failOnError: true
     }
   },

@@ -1,0 +1,262 @@
+<script setup lang="ts">
+// Carpet wash booking. On the Node server it saves the booking and gives a reference and a private
+// tracking link. On GitHub Pages (no server) it sends the same details by WhatsApp instead.
+import { estimateCents, formatKes, totalSqft, type CarpetRates } from '~~/server/utils/pricing'
+import { SLOT_TEXT } from '~/data/booking'
+
+const cfg = useRuntimeConfig().public
+const contact = useContact()
+const source = useState<string>('scan-source', () => '')
+const online = cfg.bookingApi
+
+usePageSeo('Book a carpet wash', 'Book a carpet wash with ELLLATECH: enter your carpet sizes, see the estimated price, and choose collection or drop-off.')
+
+interface Carpet { length: number | null; width: number | null; label: string }
+const carpets = ref<Carpet[]>([{ length: null, width: null, label: '' }])
+const handover = ref<'pickup' | 'dropoff'>('pickup')
+const location = ref('')
+const nairobiDate = (offsetDays = 0) => new Date(Date.now() + 3 * 3600_000 + offsetDays * 86400_000).toISOString().slice(0, 10)
+const preferredDate = ref(nairobiDate(1))
+const preferredSlot = ref<'morning' | 'afternoon' | 'evening'>('morning')
+const name = ref('')
+const phone = ref('')
+const notes = ref('')
+const website = ref('') // honeypot
+
+const rates = ref<CarpetRates | null>(null)
+onMounted(async () => {
+  if (!online) return
+  try {
+    rates.value = await $fetch<CarpetRates>('/api/carpet/pricing')
+  } catch {
+    rates.value = null
+  }
+})
+
+const sized = computed(() =>
+  carpets.value
+    .filter(c => c.length && c.width && c.length >= 0.5 && c.width >= 0.5 && c.length <= 40 && c.width <= 40)
+    .map(c => ({ lengthDft: Math.round(c.length! * 10), widthDft: Math.round(c.width! * 10) }))
+)
+const estimate = computed(() => (rates.value && sized.value.length === carpets.value.length ? estimateCents(sized.value, rates.value, handover.value) : null))
+const area = computed(() => totalSqft(sized.value))
+
+function addCarpet() {
+  if (carpets.value.length < 10) carpets.value.push({ length: null, width: null, label: '' })
+}
+function removeCarpet(i: number) {
+  carpets.value.splice(i, 1)
+}
+
+const sending = ref(false)
+const errors = ref<Record<string, string>>({})
+const formError = ref('')
+const done = ref<{ reference: string; token: string; estimateCents: number | null } | null>(null)
+
+function payload() {
+  return {
+    name: name.value.trim(),
+    phone: phone.value.trim(),
+    handover: handover.value,
+    location: location.value.trim(),
+    preferredDate: preferredDate.value,
+    preferredSlot: preferredSlot.value,
+    items: carpets.value.map(c => ({ length: Number(c.length), width: Number(c.width), ...(c.label.trim() ? { label: c.label.trim() } : {}) })),
+    ...(notes.value.trim() ? { notes: notes.value.trim() } : {}),
+    ...(source.value ? { source: source.value } : {}),
+    ...(website.value ? { website: website.value } : {})
+  }
+}
+
+function whatsappText() {
+  const p = payload()
+  const lines = [
+    'Hello ELLLATECH, I would like to book a carpet wash.',
+    '',
+    ...p.items.map((c, i) => `Carpet ${i + 1}: ${c.length} x ${c.width} ft${c.label ? ` (${c.label})` : ''}`),
+    `${p.handover === 'pickup' ? `Please collect from: ${p.location}` : 'I will drop them off.'}`,
+    `Preferred day: ${p.preferredDate}, ${SLOT_TEXT[p.preferredSlot]}`,
+    `Name: ${p.name}`,
+    `Phone: ${p.phone}`,
+    ...(p.notes ? [`Notes: ${p.notes}`] : [])
+  ]
+  return lines.join('\n')
+}
+
+function check() {
+  const e: Record<string, string> = {}
+  carpets.value.forEach((c, i) => {
+    if (!c.length || !c.width || c.length < 0.5 || c.width < 0.5 || c.length > 40 || c.width > 40) e[`items.${i}`] = 'Enter both sizes in feet, between 0.5 and 40.'
+  })
+  if (handover.value === 'pickup' && location.value.trim().length < 2) e.location = 'Tell us where to collect the carpets.'
+  if (name.value.trim().length < 2) e.name = 'Enter your name.'
+  if (!/^(?:\+?254|0)?[71]\d{8}$/.test(phone.value.replace(/[\s\-().]/g, ''))) e.phone = 'Enter a Kenyan mobile number, such as 0712 345 678.'
+  if (!preferredDate.value || preferredDate.value < nairobiDate(0) || preferredDate.value > nairobiDate(30)) e.preferredDate = 'Choose a day within the next 30 days.'
+  errors.value = e
+  return Object.keys(e).length === 0
+}
+
+async function submit() {
+  formError.value = ''
+  if (!check()) {
+    formError.value = 'Please check the highlighted fields.'
+    return
+  }
+  if (!online) {
+    if (contact.hasWhatsapp) window.open(contact.whatsapp(whatsappText()), '_blank', 'noopener')
+    else formError.value = 'Online booking is not open yet. Please call or visit us.'
+    return
+  }
+  sending.value = true
+  try {
+    done.value = await $fetch('/api/bookings', { method: 'POST', body: payload() })
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  } catch (err: unknown) {
+    const data = (err as { data?: { data?: { message?: string; fields?: Record<string, string> } } }).data?.data
+    errors.value = data?.fields ?? {}
+    formError.value = data?.message ?? 'Something went wrong. Please try again, or message us on WhatsApp.'
+  } finally {
+    sending.value = false
+  }
+}
+
+const trackPath = computed(() => (done.value ? `/track/${done.value.token}/` : ''))
+const trackUrl = computed(() => (import.meta.client && done.value ? new URL(`${useRuntimeConfig().app.baseURL}track/${done.value.token}/`, window.location.origin).toString() : ''))
+const field = 'mt-1 block w-full rounded-xl border border-line bg-white px-4 py-3 text-night outline-none focus:border-deep focus:ring-2 focus:ring-soft/40'
+</script>
+
+<template>
+  <div class="bg-mist">
+    <section class="wrap max-w-2xl pb-16 pt-8 sm:pt-12">
+      <!-- Done -->
+      <div v-if="done" class="rounded-3xl bg-white p-6 text-center shadow-sm sm:p-10">
+        <span class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-deep text-white"><Icon name="check" :size="34" /></span>
+        <h1 class="mt-5 text-3xl sm:text-4xl">Booking received</h1>
+        <p class="mt-3 text-lg text-ink-soft">Your booking number is</p>
+        <p class="mt-1 text-4xl font-extrabold tracking-wider text-night">{{ done.reference }}</p>
+        <p v-if="done.estimateCents !== null" class="mt-4 text-lg">Estimated price: <strong>{{ formatKes(done.estimateCents) }}</strong></p>
+        <p class="mt-2 text-sm text-ink-soft">We measure the carpets when we receive them and confirm the final price before washing.</p>
+        <p class="mt-6 text-ink-soft">We will call or message you soon to confirm the day and time.</p>
+        <div class="mt-7 flex flex-col gap-3">
+          <NuxtLink :to="trackPath" class="btn btn-primary !py-3.5 text-lg">Track your booking <Icon name="arrow" :size="20" /></NuxtLink>
+          <a v-if="contact.hasWhatsapp" :href="contact.whatsapp(`Hello ELLLATECH, I have just booked a carpet wash. My booking number is ${done.reference}.`)" target="_blank" rel="noopener" class="btn btn-outline">
+            <Icon name="whatsapp" :size="20" /> Send us your booking number
+          </a>
+        </div>
+        <p class="mt-6 rounded-2xl bg-mist p-4 text-left text-sm text-ink-soft">
+          Keep this link to check on your booking. Anyone with the link can see its progress, so share it only with people you trust:<br />
+          <span class="break-all font-semibold text-night">{{ trackUrl }}</span>
+        </p>
+      </div>
+
+      <!-- Form -->
+      <template v-else>
+        <Breadcrumbs :items="[{ label: 'Laundry and carpet wash', to: '/services/laundry/' }, { label: 'Book a carpet wash' }]" />
+        <h1 class="mt-4 text-4xl !font-extrabold sm:text-5xl">Book a carpet wash</h1>
+        <p class="mt-3 text-lg text-ink-soft">Tell us your carpet sizes and when suits you. It takes about a minute.</p>
+        <p lang="sw" class="mt-1 text-ink-soft">Weka saizi za zulia lako na siku unayopenda.</p>
+
+        <form class="mt-8 space-y-6" novalidate @submit.prevent="submit">
+          <!-- Carpets -->
+          <fieldset class="rounded-3xl bg-white p-5 shadow-sm sm:p-7">
+            <legend class="sr-only">Your carpets</legend>
+            <h2 class="text-xl">1. Your carpets</h2>
+            <p class="mt-1 text-sm text-ink-soft">Length and width in feet. A rough size is fine: we measure when we receive them.</p>
+            <div v-for="(c, i) in carpets" :key="i" class="mt-4 rounded-2xl border border-line p-4" :class="errors[`items.${i}`] ? 'border-red-400' : ''">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-night">Carpet {{ i + 1 }}</span>
+                <button v-if="carpets.length > 1" type="button" class="text-sm font-semibold text-deep underline" @click="removeCarpet(i)">Remove</button>
+              </div>
+              <div class="mt-2 grid grid-cols-2 gap-3">
+                <label class="text-sm font-semibold text-ink-soft">Length (ft)
+                  <input v-model.number="c.length" type="number" inputmode="decimal" min="0.5" max="40" step="0.5" :class="field" required />
+                </label>
+                <label class="text-sm font-semibold text-ink-soft">Width (ft)
+                  <input v-model.number="c.width" type="number" inputmode="decimal" min="0.5" max="40" step="0.5" :class="field" required />
+                </label>
+              </div>
+              <label class="mt-3 block text-sm font-semibold text-ink-soft">Which room or what kind? <span class="font-normal">(optional)</span>
+                <input v-model="c.label" type="text" maxlength="40" placeholder="Living room, shaggy" :class="field" />
+              </label>
+              <p v-if="errors[`items.${i}`]" class="mt-2 text-sm font-semibold text-red-700">{{ errors[`items.${i}`] }}</p>
+            </div>
+            <button v-if="carpets.length < 10" type="button" class="mt-4 inline-flex items-center gap-2 font-bold text-deep" @click="addCarpet"><Icon name="plus" :size="18" /> Add another carpet</button>
+          </fieldset>
+
+          <!-- Collection -->
+          <fieldset class="rounded-3xl bg-white p-5 shadow-sm sm:p-7">
+            <legend class="sr-only">Collection or drop-off</legend>
+            <h2 class="text-xl">2. Collection or drop-off</h2>
+            <div class="mt-4 grid gap-3 sm:grid-cols-2">
+              <label class="flex cursor-pointer items-start gap-3 rounded-2xl border-2 p-4" :class="handover === 'pickup' ? 'border-deep bg-mist' : 'border-line'">
+                <input v-model="handover" type="radio" value="pickup" class="mt-1 accent-[#1a5fc0]" />
+                <span><span class="block font-bold text-night">Collect from my house</span><span class="text-sm text-ink-soft">We pick up and bring them back<template v-if="rates?.pickupFeeCents"> ({{ formatKes(rates.pickupFeeCents) }})</template>.</span></span>
+              </label>
+              <label class="flex cursor-pointer items-start gap-3 rounded-2xl border-2 p-4" :class="handover === 'dropoff' ? 'border-deep bg-mist' : 'border-line'">
+                <input v-model="handover" type="radio" value="dropoff" class="mt-1 accent-[#1a5fc0]" />
+                <span><span class="block font-bold text-night">I will drop them off</span><span class="text-sm text-ink-soft">Bring them to our shop.</span></span>
+              </label>
+            </div>
+            <label v-if="handover === 'pickup'" class="mt-4 block text-sm font-semibold text-ink-soft">House, block or building
+              <input v-model="location" type="text" maxlength="160" autocomplete="street-address" :placeholder="contact.estate ? `In ${contact.estate}` : 'Block C, house 12'" :class="field" />
+              <span v-if="errors.location" class="mt-1 block font-semibold text-red-700">{{ errors.location }}</span>
+            </label>
+            <div class="mt-4 grid gap-3 sm:grid-cols-2">
+              <label class="text-sm font-semibold text-ink-soft">Preferred day
+                <input v-model="preferredDate" type="date" :min="nairobiDate(0)" :max="nairobiDate(30)" :class="field" />
+                <span v-if="errors.preferredDate" class="mt-1 block font-semibold text-red-700">{{ errors.preferredDate }}</span>
+              </label>
+              <label class="text-sm font-semibold text-ink-soft">Time
+                <select v-model="preferredSlot" :class="field">
+                  <option v-for="(t, k) in SLOT_TEXT" :key="k" :value="k">{{ t }}</option>
+                </select>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- Contact -->
+          <fieldset class="rounded-3xl bg-white p-5 shadow-sm sm:p-7">
+            <legend class="sr-only">Your details</legend>
+            <h2 class="text-xl">3. Your details</h2>
+            <div class="mt-4 grid gap-3 sm:grid-cols-2">
+              <label class="text-sm font-semibold text-ink-soft">Name
+                <input v-model="name" type="text" maxlength="80" autocomplete="name" :class="field" />
+                <span v-if="errors.name" class="mt-1 block font-semibold text-red-700">{{ errors.name }}</span>
+              </label>
+              <label class="text-sm font-semibold text-ink-soft">Phone (M-Pesa or WhatsApp)
+                <input v-model="phone" type="tel" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="0712 345 678" :class="field" />
+                <span v-if="errors.phone" class="mt-1 block font-semibold text-red-700">{{ errors.phone }}</span>
+              </label>
+            </div>
+            <label class="mt-3 block text-sm font-semibold text-ink-soft">Anything we should know? <span class="font-normal">(optional)</span>
+              <textarea v-model="notes" rows="3" maxlength="500" placeholder="Stains, gate code, best time to call" :class="field" />
+            </label>
+            <!-- Left empty by people; bots fill it in. -->
+            <label class="absolute -left-[9999px]" aria-hidden="true">Website <input v-model="website" type="text" tabindex="-1" autocomplete="off" /></label>
+          </fieldset>
+
+          <!-- Estimate and send -->
+          <div class="sticky bottom-[4.25rem] z-10 rounded-2xl bg-night px-4 py-3 text-white shadow-xl sm:bottom-4 sm:rounded-3xl sm:p-6">
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <p class="text-xs text-lavender sm:text-sm">Estimated price<template v-if="area"> · {{ area.toLocaleString('en-KE') }} sq ft</template></p>
+                <p class="text-lg font-extrabold leading-tight sm:text-3xl">
+                  <template v-if="estimate !== null">{{ formatKes(estimate) }}</template>
+                  <template v-else-if="online && rates && rates.rateCentsPerSqft === null">We confirm the price</template>
+                  <template v-else-if="!online">We confirm the price</template>
+                  <template v-else>Enter the sizes</template>
+                </p>
+              </div>
+              <button type="submit" class="btn shrink-0 bg-horizon text-night hover:bg-white disabled:opacity-60 sm:!py-3.5 sm:text-lg" :disabled="sending">
+                <template v-if="online">{{ sending ? 'Sending...' : 'Book now' }}</template>
+                <template v-else><Icon name="whatsapp" :size="22" /> Book on WhatsApp</template>
+              </button>
+            </div>
+            <p v-if="formError" role="alert" class="mt-2 rounded-xl bg-white/10 px-3 py-1.5 text-sm font-semibold">{{ formError }}</p>
+          </div>
+          <p class="text-center text-sm text-ink-soft">We use your details only for this booking. See our <NuxtLink to="/privacy/" class="font-semibold text-deep underline">privacy notice</NuxtLink>.</p>
+        </form>
+      </template>
+    </section>
+  </div>
+</template>
