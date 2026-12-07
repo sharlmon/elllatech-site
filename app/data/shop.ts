@@ -1,14 +1,14 @@
 // Words for the accessories shop, shared by the shop, the tracking page and the staff screens.
 export type OrderStatus = 'awaiting_payment' | 'placed' | 'paid' | 'ready' | 'collected' | 'cancelled'
 
-export const CATEGORY_TEXT: Record<string, { label: string; sw: string }> = {
-  chargers: { label: 'Chargers', sw: 'Chaja' },
-  cables: { label: 'Cables', sw: 'Nyaya' },
-  audio: { label: 'Earphones and speakers', sw: 'Earphones na spika' },
-  cases: { label: 'Covers and screen guards', sw: 'Kava na kioo cha kulinda' },
-  power: { label: 'Power banks', sw: 'Power bank' },
-  storage: { label: 'Memory cards and flash disks', sw: 'Memory card na flash' },
-  other: { label: 'Other accessories', sw: 'Vifaa vingine' }
+export const CATEGORY_TEXT: Record<string, { label: string }> = {
+  chargers: { label: 'Chargers' },
+  cables: { label: 'Cables' },
+  audio: { label: 'Earphones and speakers' },
+  cases: { label: 'Covers and screen guards' },
+  power: { label: 'Power banks' },
+  storage: { label: 'Memory cards and flash disks' },
+  other: { label: 'Other accessories' }
 }
 
 export function orderStatusText(status: OrderStatus, method: 'mpesa' | 'shop') {

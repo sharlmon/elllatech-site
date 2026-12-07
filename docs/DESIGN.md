@@ -70,7 +70,7 @@ booking numbers people read out over the phone, like an M-Pesa code.
   "in the middle or bottom area of the display").
 - Sentence case used consistently on buttons and headings (`writing.md › Best practices`: choose a
   rule "and apply them consistently"). Keep it.
-- Kiswahili lines under English headings. Keep them as a quiet second line.
+- English only: the Kiswahili lines and page were removed at the owners' request (December 2026).
 - Visible keyboard focus ring and reduced-motion handling.
 
 ### Platform notes

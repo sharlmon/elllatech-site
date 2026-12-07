@@ -154,7 +154,6 @@ const field = 'mt-1 block w-full rounded-xl border border-field bg-white px-4 py
         <Breadcrumbs :items="[{ label: 'Laundry and carpet wash', to: '/services/laundry/' }, { label: 'Book a carpet wash' }]" />
         <h1 class="mt-4 text-4xl sm:text-5xl">Book a carpet wash</h1>
         <p class="mt-3 text-lg text-ink-soft">Tell us your carpet sizes and when suits you. It takes about a minute.</p>
-        <p lang="sw" class="mt-1 text-ink-soft">Weka saizi za zulia lako na siku unayopenda.</p>
 
         <form class="mt-8 space-y-6" novalidate @submit.prevent="submit">
           <!-- Carpets -->

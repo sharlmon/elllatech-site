@@ -6,7 +6,7 @@
 const contact = useContact()
 
 usePageSeo(
-  'Karibu: what do you need today?',
+  'Welcome: what do you need today?',
   'M-Pesa and banking agent, phone and computer accessories, phone repairs, and carpet wash and laundry, all at ELLLATECH.'
 )
 </script>
@@ -16,17 +16,15 @@ usePageSeo(
     <section class="wrap max-w-xl pb-12 pt-8 sm:pt-12">
       <div>
         <p class="text-lg font-bold text-deep">
-          Karibu!<span v-if="contact.estate"> Your neighbours in {{ contact.estate }}.</span>
+          Welcome!<span v-if="contact.estate"> Your neighbours in {{ contact.estate }}.</span>
         </p>
         <h1 class="mt-2 text-4xl sm:text-5xl">What do you need today?</h1>
-        <p lang="sw" class="mt-2 text-lg text-ink-soft">Unahitaji nini leo?</p>
       </div>
 
       <HubChoices class="mt-7" />
 
       <div class="mt-8 rounded-3xl bg-night p-6 text-center text-white">
         <h2 class="!text-white text-2xl">Not sure? Just ask us.</h2>
-        <p lang="sw" class="mt-1 text-lavender">Una swali? Tuulize.</p>
         <div class="mt-5 flex flex-col gap-3">
           <a v-if="contact.hasWhatsapp" :href="contact.whatsapp('Hello ELLLATECH, I have a question.')" target="_blank" rel="noopener" class="btn bg-horizon !py-3.5 text-lg text-night hover:bg-white">
             <Icon name="whatsapp" :size="22" /> Chat on WhatsApp
