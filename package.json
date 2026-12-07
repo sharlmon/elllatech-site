@@ -5,25 +5,32 @@
   "type": "module",
   "scripts": {
     "dev": "nuxt dev --port 3400",
+    "build": "nuxt build",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
     "typecheck": "vue-tsc --noEmit",
     "qr": "node tools/qr.mjs",
-    "brand": "python3 tools/brand_assets.py"
+    "brand": "python3 tools/brand_assets.py",
+    "test": "vitest run",
+    "staff": "tsx tools/staff.ts"
   },
   "dependencies": {
     "@fontsource-variable/figtree": "5.3.0",
     "@tailwindcss/vite": "4.3.3",
-    "nuxt": "4.5.2",
+    "h3": "1.15.11",
+    "nuxt": "4.6.4",
     "tailwindcss": "4.3.3",
-    "vue": "3.5.43"
+    "vue": "3.5.43",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@types/node": "^24.10.13",
     "@types/qrcode": "^1.5.6",
     "qrcode": "1.5.4",
+    "tsx": "4.21.0",
     "typescript": "5.9.3",
+    "vitest": "3.2.7",
     "vue-tsc": "3.3.11"
   },
   "packageManager": "pnpm@11.23.0"

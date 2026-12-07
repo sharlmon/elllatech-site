@@ -8,6 +8,18 @@ import tailwindcss from '@tailwindcss/vite'
 const baseURL = process.env.NUXT_APP_BASE_URL ?? '/'
 const siteUrl = (process.env.NUXT_PUBLIC_SITE_URL ?? '').replace(/\/$/, '')
 
+// Security headers for every response from the Node server, pages built ahead of time included
+// (those are served as static files and skip server middleware). GitHub Pages cannot set headers.
+// Strict-Transport-Security is added by the reverse proxy once the domain has HTTPS. Script sources
+// are not locked down yet because Nuxt adds inline scripts: an open item in docs/SECURITY.md.
+const securityHeaders = {
+  'x-content-type-options': 'nosniff',
+  'referrer-policy': 'strict-origin-when-cross-origin',
+  'x-frame-options': 'DENY',
+  'permissions-policy': 'camera=(), microphone=(), geolocation=(), payment=()',
+  'content-security-policy': "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'"
+}
+
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: false },
@@ -27,6 +39,9 @@ export default defineNuxtConfig({
       hours: process.env.NUXT_PUBLIC_HOURS ?? '',
       // The estate the shop serves, e.g. "Example Estate".
       estate: process.env.NUXT_PUBLIC_ESTATE ?? '',
+      // '1' on the Node server, where the booking API runs. On GitHub Pages (no server) the booking
+      // form sends the details by WhatsApp instead, and tracking and the staff pages are unavailable.
+      bookingApi: process.env.NUXT_PUBLIC_BOOKING_API === '1',
       googleVerification: process.env.NUXT_PUBLIC_GOOGLE_VERIFICATION ?? ''
     }
   },
@@ -49,10 +64,17 @@ export default defineNuxtConfig({
       ]
     }
   },
+  // Tracking and staff pages are built in the browser only: nothing private is ever prerendered.
+  routeRules: {
+    '/**': { headers: securityHeaders },
+    '/api/**': { headers: { 'cache-control': 'no-store' } },
+    '/track/**': { ssr: false, headers: { 'x-robots-tag': 'noindex' } },
+    '/staff/**': { ssr: false, headers: { 'x-robots-tag': 'noindex' } }
+  },
   nitro: {
     prerender: {
       crawlLinks: true,
-      routes: ['/', '/karibu', '/posters', '/services', '/for-business', '/how-it-works', '/about', '/contact', '/quote', '/faq', '/privacy', '/credits', '/pricing', '/guides', '/glossary', '/checklists', '/sw', '/help-me-choose', '/search', '/site-map', '/gallery', '/work-with-us', '/sitemap.xml', '/robots.txt'],
+      routes: ['/', '/karibu', '/posters', '/book/carpet', '/track', '/services', '/for-business', '/how-it-works', '/about', '/contact', '/quote', '/faq', '/privacy', '/credits', '/pricing', '/guides', '/glossary', '/checklists', '/sw', '/help-me-choose', '/search', '/site-map', '/gallery', '/work-with-us', '/sitemap.xml', '/robots.txt'],
       failOnError: true
     }
   },

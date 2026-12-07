@@ -1,0 +1,19 @@
+// Staff change a booking's status, set the final price, or add a note. All recorded with who did it.
+import { defineEventHandler, getRouterParam } from 'h3'
+import { useDb } from '../../../utils/db'
+import { requireStaff } from '../../../utils/auth'
+import { updateBooking, updateSchema } from '../../../utils/bookings'
+import { notFound, rateLimit, readValid, securityLog } from '../../../utils/http'
+
+export default defineEventHandler(async event => {
+  const db = useDb()
+  const staff = requireStaff(db, event)
+  rateLimit(event, 'staff-update', 120, 10 * 60_000, String(staff.id))
+  const id = Number(getRouterParam(event, 'id'))
+  if (!Number.isSafeInteger(id) || id <= 0) throw notFound()
+  const change = await readValid(event, updateSchema)
+  const booking = updateBooking(db, id, change, staff.id)
+  if (!booking) throw notFound()
+  securityLog('booking_updated', { staff: staff.id, booking: id, status: change.status, price: change.finalPriceCents !== undefined })
+  return booking
+})
