@@ -8,6 +8,18 @@ import tailwindcss from '@tailwindcss/vite'
 const baseURL = process.env.NUXT_APP_BASE_URL ?? '/'
 const siteUrl = (process.env.NUXT_PUBLIC_SITE_URL ?? '').replace(/\/$/, '')
 
+// Security headers for every response from the Node server, pages built ahead of time included
+// (those are served as static files and skip server middleware). GitHub Pages cannot set headers.
+// Strict-Transport-Security is added by the reverse proxy once the domain has HTTPS. Script sources
+// are not locked down yet because Nuxt adds inline scripts: an open item in docs/SECURITY.md.
+const securityHeaders = {
+  'x-content-type-options': 'nosniff',
+  'referrer-policy': 'strict-origin-when-cross-origin',
+  'x-frame-options': 'DENY',
+  'permissions-policy': 'camera=(), microphone=(), geolocation=(), payment=()',
+  'content-security-policy': "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'"
+}
+
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: false },
@@ -54,6 +66,8 @@ export default defineNuxtConfig({
   },
   // Tracking and staff pages are built in the browser only: nothing private is ever prerendered.
   routeRules: {
+    '/**': { headers: securityHeaders },
+    '/api/**': { headers: { 'cache-control': 'no-store' } },
     '/track/**': { ssr: false, headers: { 'x-robots-tag': 'noindex' } },
     '/staff/**': { ssr: false, headers: { 'x-robots-tag': 'noindex' } }
   },
