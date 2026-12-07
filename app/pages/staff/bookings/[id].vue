@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { JobPayment } from '~/components/JobPayments.vue'
 // Staff: one booking. Move it along, set the measured price, add notes, and contact the customer.
 import { formatKes, totalSqft } from '~~/server/utils/pricing'
 import { STATUS_FLOW, STAFF_STATUS, SLOT_TEXT, formatDate, formatWhen, statusText, type BookingStatus } from '~/data/booking'
@@ -12,6 +13,7 @@ const base = useRuntimeConfig().app.baseURL
 interface Booking {
   id: number; reference: string; status: BookingStatus; customerName: string; phone: string; handover: 'pickup' | 'dropoff'; location: string
   preferredDate: string; preferredSlot: string; notes: string; source: string; estimateCents: number | null; finalPriceCents: number | null
+  paidCents: number; payments: JobPayment[]
   createdAt: number; items: { lengthFt: number; widthFt: number; label: string }[]
   events: { kind: string; status: string | null; priceCents: number | null; at: number; note?: string; by?: string | null }[]
 }
@@ -135,6 +137,13 @@ const field = 'mt-1 block w-full rounded-xl border border-field bg-white px-3 py
               <button type="button" class="btn btn-primary mt-6 !min-h-0 !py-2.5" :disabled="saving" @click="savePrice">Save</button>
             </div>
           </div>
+
+          <JobPayments
+            path="bookings" :id="b.id" :price-cents="b.finalPriceCents ?? b.estimateCents"
+            :price-label="b.finalPriceCents !== null ? 'Final price' : 'Estimate (no final price yet)'"
+            :paid-cents="b.paidCents" :payments="b.payments" :cancelled="b.status === 'cancelled'"
+            @updated="b = $event as Booking"
+          />
 
           <div class="rounded-2xl border border-line bg-white p-5">
             <h2 class="text-lg">Note</h2>

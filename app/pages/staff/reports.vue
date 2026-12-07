@@ -12,9 +12,9 @@ const base = useRuntimeConfig().app.baseURL
 
 interface Report {
   range: { from: string; to: string }
+  takings: { byMethod: { method: string; count: number; cents: number }[]; byLine: { shop: number; carpet: number; repair: number }; totalCents: number }
+  perDay: { day: string; cents: number }[]
   shop: {
-    takings: { byMethod: { method: string; count: number; cents: number }[]; totalCents: number }
-    perDay: { day: string; cents: number }[]
     ordersPlaced: number; ordersCollected: number
     topProducts: { productId: number; name: string; quantity: number; cents: number }[]
   }
@@ -60,7 +60,7 @@ function pick(p: { from: string; to: string }) {
 }
 
 const csvUrl = computed(() => `${base}api/staff/reports/payments.csv?${new URLSearchParams({ from: from.value, to: to.value })}`)
-const maxDay = computed(() => Math.max(1, ...(report.value?.shop.perDay.map(d => d.cents) ?? [0])))
+const maxDay = computed(() => Math.max(1, ...(report.value?.perDay.map(d => d.cents) ?? [0])))
 const METHOD_TEXT: Record<string, string> = { mpesa_prompt: 'M-Pesa prompts', mpesa_counter: 'M-Pesa at counter', cash: 'Cash', refund: 'Refunds' }
 const sourceName = (s: string) => (s ? `QR: ${scanLabel(s)}` : 'Not from a QR code')
 const field = 'mt-1 block w-full rounded-xl border border-field bg-white px-3 py-2 text-night'
@@ -91,19 +91,24 @@ const field = 'mt-1 block w-full rounded-xl border border-field bg-white px-3 py
         <!-- Shop money -->
         <div class="mt-3 grid gap-4 md:grid-cols-[1fr_1.2fr]">
           <div class="rounded-3xl bg-night p-5 text-white sm:p-6">
-            <h2 class="text-lg !text-white">Shop takings</h2>
-            <p class="mt-1 text-4xl font-extrabold">{{ formatKes(report.shop.takings.totalCents) }}</p>
+            <h2 class="text-lg !text-white">Takings</h2>
+            <p class="mt-1 text-4xl font-extrabold">{{ formatKes(report.takings.totalCents) }}</p>
             <dl class="mt-3 space-y-1 text-sm">
-              <div v-for="m in report.shop.takings.byMethod" :key="m.method" class="flex justify-between"><dt class="text-lavender">{{ METHOD_TEXT[m.method] ?? m.method }} ({{ m.count }})</dt><dd class="font-semibold">{{ formatKes(m.cents) }}</dd></div>
+              <div class="flex justify-between"><dt class="text-lavender">Shop</dt><dd class="font-semibold">{{ formatKes(report.takings.byLine.shop) }}</dd></div>
+              <div class="flex justify-between"><dt class="text-lavender">Carpet wash</dt><dd class="font-semibold">{{ formatKes(report.takings.byLine.carpet) }}</dd></div>
+              <div class="flex justify-between"><dt class="text-lavender">Repairs</dt><dd class="font-semibold">{{ formatKes(report.takings.byLine.repair) }}</dd></div>
+            </dl>
+            <dl class="mt-3 space-y-1 border-t border-white/20 pt-3 text-sm">
+              <div v-for="m in report.takings.byMethod" :key="m.method" class="flex justify-between"><dt class="text-lavender">{{ METHOD_TEXT[m.method] ?? m.method }} ({{ m.count }})</dt><dd class="font-semibold">{{ formatKes(m.cents) }}</dd></div>
             </dl>
             <p class="mt-3 text-sm text-lavender">{{ report.shop.ordersPlaced }} orders placed · {{ report.shop.ordersCollected }} collected</p>
             <a :href="csvUrl" class="btn mt-4 w-full bg-white !py-2.5 text-night hover:bg-mist" download>Download payments (CSV)</a>
           </div>
 
-          <div v-if="report.shop.perDay.length > 1" class="rounded-3xl bg-white p-5 ring-1 ring-line sm:p-6">
+          <div v-if="report.perDay.length > 1" class="rounded-3xl bg-white p-5 ring-1 ring-line sm:p-6">
             <h2 class="text-lg">Takings by day</h2>
             <ul class="mt-3 max-h-72 space-y-1.5 overflow-y-auto pr-1">
-              <li v-for="d in report.shop.perDay" :key="d.day" class="grid grid-cols-[5.5rem_1fr_6.5rem] items-center gap-2 text-sm">
+              <li v-for="d in report.perDay" :key="d.day" class="grid grid-cols-[5.5rem_1fr_6.5rem] items-center gap-2 text-sm">
                 <span class="text-ink-soft">{{ formatDate(d.day) }}</span>
                 <span class="h-3 rounded-full bg-grouped"><span class="block h-3 rounded-full bg-deep" :style="{ width: `${Math.max(0, d.cents) / maxDay * 100}%` }" /></span>
                 <span class="text-right font-semibold text-night">{{ formatKes(d.cents) }}</span>
@@ -134,7 +139,7 @@ const field = 'mt-1 block w-full rounded-xl border border-field bg-white px-3 py
             <p v-if="report.repairs.collected.withoutPrice" class="mt-2 text-sm font-semibold text-amber-900">{{ report.repairs.collected.withoutPrice }} collected without a final price, so not counted.</p>
           </div>
         </div>
-        <p class="mt-2 text-sm text-ink-soft">Carpet and repair values are final prices set by staff, not money received: that money is taken at the counter and not recorded in the system yet.</p>
+        <p class="mt-2 text-sm text-ink-soft">Value of work is the final price of jobs finished in the period. The money for them is in takings, on the day it was paid.</p>
 
         <!-- What sells, and where people come from -->
         <div class="mt-4 grid gap-4 md:grid-cols-2">

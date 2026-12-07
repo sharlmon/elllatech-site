@@ -5,7 +5,7 @@ import { STATUS_FLOW, SLOT_TEXT, formatDate, formatWhen, statusText, type Bookin
 
 export interface TrackedCarpet {
   kind: 'carpet'; reference: string; status: BookingStatus; firstName: string; handover: Handover; preferredDate: string; preferredSlot: string
-  estimateCents: number | null; finalPriceCents: number | null; items: { lengthFt: number; widthFt: number; label: string }[]
+  estimateCents: number | null; finalPriceCents: number | null; paidCents: number; items: { lengthFt: number; widthFt: number; label: string }[]
   events: { kind: string; status: string | null; priceCents: number | null; at: number }[]
 }
 
@@ -52,6 +52,10 @@ const when = (status: string) => props.booking.events.find(e => e.kind === 'stat
           <template v-else-if="booking.estimateCents !== null">{{ formatKes(booking.estimateCents) }}</template>
           <template v-else>We will confirm the price</template>
         </dd>
+      </div>
+      <div v-if="booking.paidCents > 0" class="sm:col-span-2">
+        <dt class="text-sm text-ink-soft">Paid</dt>
+        <dd class="font-semibold text-night">{{ formatKes(booking.paidCents) }}<template v-if="booking.finalPriceCents !== null && booking.paidCents >= booking.finalPriceCents"> · fully paid</template></dd>
       </div>
     </dl>
 

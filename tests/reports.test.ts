@@ -4,6 +4,7 @@ import { openDb } from '../server/utils/db'
 import { bookingInputSchema, createBooking, nairobiToday, updateBooking, updateSchema } from '../server/utils/bookings'
 import { createRepair, repairInputSchema, respondToQuote, repairUpdateSchema, updateRepair } from '../server/utils/repairs'
 import { createOrder, createProduct, orderInputSchema, orderUpdateSchema, updateOrder } from '../server/utils/shop'
+import { jobPaymentSchema, recordJobPayment } from '../server/utils/payments'
 import { businessReport, csvCell, nairobiDay, nairobiDayStart, paymentsCsv, reportRangeSchema, todayOverview } from '../server/utils/reports'
 
 let db: DatabaseSync
@@ -60,7 +61,7 @@ describe('the Today screen', () => {
     expect(t.repairs).toMatchObject({ dueToday: 0, waitingForCustomer: 1, approved: 0 })
     expect(t.shop).toMatchObject({ moneyToCheck: 1, toPack: 1, payAtShop: 1, lowStock: [{ id: charger, stock: 1 }] })
     expect(t.newToday).toEqual({ carpets: 1, repairs: 1, orders: 2 })
-    expect(t.takingsToday).toEqual({ byMethod: [{ method: 'cash', count: 1, cents: 120000 }], totalCents: 120000 })
+    expect(t.takingsToday).toEqual({ byMethod: [{ method: 'cash', count: 1, cents: 120000 }], byLine: { shop: 120000, carpet: 0, repair: 0 }, totalCents: 120000 })
   })
 
   it('does not count yesterday\'s money as today\'s', () => {
@@ -79,13 +80,13 @@ describe('reports', () => {
     updateOrder(db, b.id, orderUpdateSchema.parse({ refund: { cents: 120000 } }), staffId)
 
     const r = businessReport(db, range)
-    expect(r.shop.takings.totalCents).toBe(120000)
-    expect(r.shop.takings.byMethod).toEqual([
+    expect(r.takings.totalCents).toBe(120000)
+    expect(r.takings.byMethod).toEqual([
       { method: 'cash', count: 1, cents: 120000 },
       { method: 'mpesa_counter', count: 1, cents: 120000 },
       { method: 'refund', count: 1, cents: -120000 }
     ])
-    expect(r.shop.perDay).toEqual([{ day: today, cents: 120000 }])
+    expect(r.perDay).toEqual([{ day: today, cents: 120000 }])
     expect(r.shop.ordersPlaced).toBe(2)
     expect(r.shop.topProducts).toEqual([{ productId: charger, name: 'Fast charger', quantity: 2, cents: 240000 }])
   })
@@ -117,13 +118,35 @@ describe('reports', () => {
   })
 })
 
+describe('takings across the business', () => {
+  it('adds carpet and repair money taken at the counter to the shop\'s, by line and by method', () => {
+    const o = order('shop')
+    updateOrder(db, o.id, orderUpdateSchema.parse({ payment: { method: 'cash', cents: 120000 } }), staffId)
+    const c = carpet()
+    recordJobPayment(db, { kind: 'carpet', id: c.id }, jobPaymentSchema.parse({ method: 'mpesa_counter', cents: 150000, receipt: 'SKA0000009' }), staffId)
+    const r = repair()
+    recordJobPayment(db, { kind: 'repair', id: r.id }, jobPaymentSchema.parse({ method: 'cash', cents: 250000 }), staffId)
+
+    const rep = businessReport(db, range)
+    expect(rep.takings).toEqual({
+      byMethod: [{ method: 'cash', count: 2, cents: 370000 }, { method: 'mpesa_counter', count: 1, cents: 150000 }],
+      byLine: { shop: 120000, carpet: 150000, repair: 250000 },
+      totalCents: 520000
+    })
+    expect(todayOverview(db).takingsToday.totalCents).toBe(520000)
+    const csv = paymentsCsv(db, range)
+    expect(csv).toContain(`"Carpet wash","${c.reference}","mpesa_counter","1500.00","SKA0000009","wanjiru"`)
+    expect(csv).toContain(`"Repair","${r.reference}","cash","2500.00","","wanjiru"`)
+  })
+})
+
 describe('payments CSV', () => {
   it('lists every payment, quoted, with formula-looking text defused', () => {
     const o = order('shop')
     updateOrder(db, o.id, orderUpdateSchema.parse({ payment: { method: 'cash', cents: 120000 } }), staffId)
     const lines = paymentsCsv(db, range).trim().split('\r\n')
-    expect(lines[0]).toBe('"Date and time (Nairobi)","Order","Method","Amount (KES)","Receipt","Recorded by"')
-    expect(lines[1]).toMatch(new RegExp(`^"${today} \\d\\d:\\d\\d","${o.reference}","cash","1200.00","","wanjiru"$`))
+    expect(lines[0]).toBe('"Date and time (Nairobi)","For","Reference","Method","Amount (KES)","Receipt","Recorded by"')
+    expect(lines[1]).toMatch(new RegExp(`^"${today} \\d\\d:\\d\\d","Shop","${o.reference}","cash","1200.00","","wanjiru"$`))
     expect(csvCell('=HYPERLINK("x")')).toBe('"\'=HYPERLINK(""x"")"')
     expect(csvCell('-1200.00')).toBe('"-1200.00"')
     expect(csvCell('@SUM(A1)')).toBe('"\'@SUM(A1)"')

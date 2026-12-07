@@ -4,6 +4,7 @@
 import type { DatabaseSync } from 'node:sqlite'
 import { z } from 'zod'
 import { transaction } from './db'
+import { MoneyHeld, jobPayments } from './payments'
 import { SLOTS, nairobiToday, text } from './bookings'
 import { bookingReference, normaliseKenyanPhone, randomToken, sha256 } from './tokens'
 
@@ -65,11 +66,11 @@ export function createRepair(db: DatabaseSync, input: RepairInput) {
 interface RepairRow {
   id: number; reference: string; status: RepairStatus; customer_name: string; phone: string; device_type: string; brand: string; model: string
   problem: string; description: string; preferred_date: string; preferred_slot: string; source: string; quote_cents: number | null; quote_text: string
-  quote_response: QuoteResponse | null; final_price_cents: number | null; created_at: number; updated_at: number
+  quote_response: QuoteResponse | null; final_price_cents: number | null; paid_cents: number; created_at: number; updated_at: number
 }
 
 const COLUMNS = `id, reference, status, customer_name, phone, device_type, brand, model, problem, description, preferred_date, preferred_slot, source,
-  quote_cents, quote_text, quote_response, final_price_cents, created_at, updated_at`
+  quote_cents, quote_text, quote_response, final_price_cents, paid_cents, created_at, updated_at`
 
 function events(db: DatabaseSync, id: number, forStaff: boolean) {
   const rows = db
@@ -90,7 +91,7 @@ export function repairForCustomer(db: DatabaseSync, token: string) {
   return {
     reference: r.reference, status: r.status, firstName: r.customer_name.split(' ')[0], ...device(r),
     preferredDate: r.preferred_date, preferredSlot: r.preferred_slot,
-    quoteCents: r.quote_cents, quoteText: r.quote_text, quoteResponse: r.quote_response, finalPriceCents: r.final_price_cents,
+    quoteCents: r.quote_cents, quoteText: r.quote_text, quoteResponse: r.quote_response, finalPriceCents: r.final_price_cents, paidCents: Math.max(0, r.paid_cents),
     events: events(db, r.id, false), createdAt: r.created_at
   }
 }
@@ -139,7 +140,7 @@ export const repairListQuerySchema = z.strictObject({
 const toStaffView = (r: RepairRow) => ({
   id: r.id, reference: r.reference, status: r.status, customerName: r.customer_name, phone: r.phone, ...device(r), description: r.description,
   preferredDate: r.preferred_date, preferredSlot: r.preferred_slot, source: r.source,
-  quoteCents: r.quote_cents, quoteText: r.quote_text, quoteResponse: r.quote_response, finalPriceCents: r.final_price_cents,
+  quoteCents: r.quote_cents, quoteText: r.quote_text, quoteResponse: r.quote_response, finalPriceCents: r.final_price_cents, paidCents: r.paid_cents,
   createdAt: r.created_at, updatedAt: r.updated_at
 })
 
@@ -161,7 +162,7 @@ export function listRepairs(db: DatabaseSync, query: z.infer<typeof repairListQu
 export function repairForStaff(db: DatabaseSync, id: number) {
   const r = db.prepare(`SELECT ${COLUMNS} FROM repairs WHERE id = ?`).get(id) as RepairRow | undefined
   if (!r) return null
-  return { ...toStaffView(r), events: events(db, r.id, true) }
+  return { ...toStaffView(r), events: events(db, r.id, true), payments: jobPayments(db, { kind: 'repair', id: r.id }) }
 }
 
 const cents = z.number().int().min(0).max(100_000_000)
@@ -189,10 +190,12 @@ export type RepairUpdate = z.infer<typeof repairUpdateSchema>
  */
 export function updateRepair(db: DatabaseSync, id: number, change: RepairUpdate, staffId: number) {
   return transaction(db, () => {
-    const current = db.prepare('SELECT status, quote_cents, quote_response, final_price_cents FROM repairs WHERE id = ?').get(id) as
-      | { status: RepairStatus; quote_cents: number | null; quote_response: QuoteResponse | null; final_price_cents: number | null }
+    const current = db.prepare('SELECT status, quote_cents, quote_response, final_price_cents, paid_cents FROM repairs WHERE id = ?').get(id) as
+      | { status: RepairStatus; quote_cents: number | null; quote_response: QuoteResponse | null; final_price_cents: number | null; paid_cents: number }
       | undefined
     if (!current) return { error: 'not_found' as const }
+    // Refund first: a repair holding money is never cancelled.
+    if (change.status === 'cancelled' && current.status !== 'cancelled' && current.paid_cents !== 0) throw new MoneyHeld()
     if (change.quoteResponse && !change.quote && current.quote_cents === null) return { error: 'no_quote' as const }
 
     const now = Date.now()

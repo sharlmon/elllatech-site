@@ -11,6 +11,7 @@ import { transaction } from './db'
 import { text } from './bookings'
 import { securityLog } from './http'
 import type { MpesaClient, parseCallback } from './mpesa'
+import { receiptTaken } from './payments'
 import { bookingReference, normaliseKenyanPhone, randomToken, sha256 } from './tokens'
 
 export const PRODUCT_CATEGORIES = ['chargers', 'cables', 'audio', 'cases', 'power', 'storage', 'other'] as const
@@ -206,7 +207,7 @@ function flagReview(db: DatabaseSync, orderId: number, reason: string, now: numb
 
 /** Records money in (or a refund out) and moves the order on. Call inside a transaction. */
 function recordPayment(db: DatabaseSync, orderId: number, p: { method: PaymentMethod; cents: number; receipt: string | null; mpesaRequestId?: number; staffId: number | null }, now: number) {
-  if (p.receipt && db.prepare('SELECT 1 FROM payments WHERE receipt = ?').get(p.receipt)) return { error: 'duplicate_receipt' as const }
+  if (p.receipt && receiptTaken(db, p.receipt)) return { error: 'duplicate_receipt' as const }
   db.prepare('INSERT INTO payments (order_id, method, amount_cents, receipt, mpesa_request_id, staff_id, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)')
     .run(orderId, p.method, p.cents, p.receipt, p.mpesaRequestId ?? null, p.staffId, now)
   db.prepare('UPDATE orders SET paid_cents = paid_cents + ?, updated_at = ? WHERE id = ?').run(p.cents, now, orderId)
