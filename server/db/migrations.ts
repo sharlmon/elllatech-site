@@ -271,5 +271,38 @@ BEGIN SELECT RAISE(ABORT, 'payments is append-only'); END;
 CREATE TRIGGER payments_no_delete BEFORE DELETE ON payments
 BEGIN SELECT RAISE(ABORT, 'payments is append-only'); END;
 `
+  },
+  {
+    id: 4,
+    name: 'carpet and repair payments',
+    sql: `
+-- Money taken at the counter for carpet washes and repairs. paid_cents is the running total of
+-- job_payments for that job, kept in the same transaction.
+ALTER TABLE bookings ADD COLUMN paid_cents INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE repairs ADD COLUMN paid_cents INTEGER NOT NULL DEFAULT 0;
+
+-- Append-only, like the shop's payments: refunds are new negative rows, never edits. Each row
+-- belongs to exactly one carpet booking or one repair. A receipt code counts once here, and the
+-- code also checks it is not already used in the shop's payments.
+CREATE TABLE job_payments (
+  id INTEGER PRIMARY KEY,
+  booking_id INTEGER REFERENCES bookings(id),
+  repair_id INTEGER REFERENCES repairs(id),
+  method TEXT NOT NULL CHECK (method IN ('cash', 'mpesa_counter', 'refund')),
+  amount_cents INTEGER NOT NULL CHECK (amount_cents <> 0 AND (method = 'refund') = (amount_cents < 0)),
+  receipt TEXT UNIQUE,
+  staff_id INTEGER NOT NULL REFERENCES staff(id),
+  created_at INTEGER NOT NULL,
+  CHECK ((booking_id IS NULL) <> (repair_id IS NULL))
+);
+CREATE INDEX job_payments_booking ON job_payments(booking_id, id);
+CREATE INDEX job_payments_repair ON job_payments(repair_id, id);
+CREATE INDEX job_payments_created ON job_payments(created_at);
+CREATE TRIGGER job_payments_no_update BEFORE UPDATE ON job_payments
+BEGIN SELECT RAISE(ABORT, 'job_payments is append-only'); END;
+CREATE TRIGGER job_payments_no_delete BEFORE DELETE ON job_payments
+BEGIN SELECT RAISE(ABORT, 'job_payments is append-only'); END;
+CREATE INDEX payments_created ON payments(created_at);
+`
   }
 ]

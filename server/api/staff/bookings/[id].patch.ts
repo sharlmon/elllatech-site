@@ -1,9 +1,10 @@
 // Staff change a booking's status, set the final price, or add a note. All recorded with who did it.
-import { defineEventHandler, getRouterParam } from 'h3'
+import { createError, defineEventHandler, getRouterParam } from 'h3'
 import { useDb } from '../../../utils/db'
 import { requireStaff } from '../../../utils/auth'
 import { updateBooking, updateSchema } from '../../../utils/bookings'
 import { notFound, rateLimit, readValid, securityLog } from '../../../utils/http'
+import { MoneyHeld } from '../../../utils/payments'
 
 export default defineEventHandler(async event => {
   const db = useDb()
@@ -12,7 +13,13 @@ export default defineEventHandler(async event => {
   const id = Number(getRouterParam(event, 'id'))
   if (!Number.isSafeInteger(id) || id <= 0) throw notFound()
   const change = await readValid(event, updateSchema)
-  const booking = updateBooking(db, id, change, staff.id)
+  let booking
+  try {
+    booking = updateBooking(db, id, change, staff.id)
+  } catch (err) {
+    if (err instanceof MoneyHeld) throw createError({ statusCode: 409, statusMessage: 'Conflict', data: { message: 'This booking has money in it. Record the refund first, then cancel.' } })
+    throw err
+  }
   if (!booking) throw notFound()
   securityLog('booking_updated', { staff: staff.id, booking: id, status: change.status, price: change.finalPriceCents !== undefined })
   return booking

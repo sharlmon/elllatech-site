@@ -3,6 +3,7 @@
 import type { DatabaseSync } from 'node:sqlite'
 import { z } from 'zod'
 import { transaction } from './db'
+import { MoneyHeld, jobPayments } from './payments'
 import { estimateCents, type CarpetRates, type Handover } from './pricing'
 import { bookingReference, normaliseKenyanPhone, randomToken, sha256 } from './tokens'
 
@@ -110,10 +111,10 @@ export function createBooking(db: DatabaseSync, input: BookingInput) {
 interface BookingRow {
   id: number; reference: string; status: BookingStatus; customer_name: string; phone: string; handover: Handover; location: string
   preferred_date: string; preferred_slot: string; notes: string; source: string; estimate_cents: number | null; final_price_cents: number | null
-  created_at: number; updated_at: number
+  paid_cents: number; created_at: number; updated_at: number
 }
 
-const BOOKING_COLUMNS = 'id, reference, status, customer_name, phone, handover, location, preferred_date, preferred_slot, notes, source, estimate_cents, final_price_cents, created_at, updated_at'
+const BOOKING_COLUMNS = 'id, reference, status, customer_name, phone, handover, location, preferred_date, preferred_slot, notes, source, estimate_cents, final_price_cents, paid_cents, created_at, updated_at'
 
 function items(db: DatabaseSync, id: number) {
   return (db.prepare('SELECT length_dft, width_dft, label FROM booking_items WHERE booking_id = ? ORDER BY position').all(id) as { length_dft: number; width_dft: number; label: string }[])
@@ -134,7 +135,7 @@ export function bookingForCustomer(db: DatabaseSync, token: string) {
   if (!b) return null
   return {
     reference: b.reference, status: b.status, firstName: b.customer_name.split(' ')[0], handover: b.handover,
-    preferredDate: b.preferred_date, preferredSlot: b.preferred_slot, estimateCents: b.estimate_cents, finalPriceCents: b.final_price_cents,
+    preferredDate: b.preferred_date, preferredSlot: b.preferred_slot, estimateCents: b.estimate_cents, finalPriceCents: b.final_price_cents, paidCents: Math.max(0, b.paid_cents),
     items: items(db, b.id), events: events(db, b.id, false).filter(e => e.kind !== 'note'), createdAt: b.created_at
   }
 }
@@ -180,13 +181,13 @@ export function listBookings(db: DatabaseSync, query: z.infer<typeof listQuerySc
 const toStaffView = (b: BookingRow) => ({
   id: b.id, reference: b.reference, status: b.status, customerName: b.customer_name, phone: b.phone, handover: b.handover, location: b.location,
   preferredDate: b.preferred_date, preferredSlot: b.preferred_slot, notes: b.notes, source: b.source,
-  estimateCents: b.estimate_cents, finalPriceCents: b.final_price_cents, createdAt: b.created_at, updatedAt: b.updated_at
+  estimateCents: b.estimate_cents, finalPriceCents: b.final_price_cents, paidCents: b.paid_cents, createdAt: b.created_at, updatedAt: b.updated_at
 })
 
 export function bookingForStaff(db: DatabaseSync, id: number) {
   const b = db.prepare(`SELECT ${BOOKING_COLUMNS} FROM bookings WHERE id = ?`).get(id) as BookingRow | undefined
   if (!b) return null
-  return { ...toStaffView(b), items: items(db, b.id), events: events(db, b.id, true) }
+  return { ...toStaffView(b), items: items(db, b.id), events: events(db, b.id, true), payments: jobPayments(db, { kind: 'carpet', id: b.id }) }
 }
 
 export const updateSchema = z
@@ -200,8 +201,10 @@ export const updateSchema = z
 /** Staff changes. Each one is recorded in booking_events with who made it. */
 export function updateBooking(db: DatabaseSync, id: number, change: z.infer<typeof updateSchema>, staffId: number) {
   return transaction(db, () => {
-    const current = db.prepare('SELECT status, final_price_cents FROM bookings WHERE id = ?').get(id) as { status: BookingStatus; final_price_cents: number | null } | undefined
+    const current = db.prepare('SELECT status, final_price_cents, paid_cents FROM bookings WHERE id = ?').get(id) as { status: BookingStatus; final_price_cents: number | null; paid_cents: number } | undefined
     if (!current) return null
+    // Refund first: a booking holding money is never cancelled.
+    if (change.status === 'cancelled' && current.status !== 'cancelled' && current.paid_cents !== 0) throw new MoneyHeld()
     const now = Date.now()
     const addEvent = db.prepare('INSERT INTO booking_events (booking_id, kind, status, price_cents, note, staff_id, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)')
     const note = change.note ?? ''
