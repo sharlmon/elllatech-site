@@ -9,7 +9,8 @@ const user = await requireStaffPage()
 const { api } = useStaff()
 
 interface Row { id: number; reference: string; status: OrderStatus; paymentMethod: 'mpesa' | 'shop'; customerName: string; totalCents: number; paidCents: number; needsReview: boolean; createdAt: number }
-const status = ref<OrderStatus | '' | 'review'>('')
+const initial = String(useRoute().query.status ?? '')
+const status = ref<OrderStatus | '' | 'review'>(initial === 'review' || initial in STAFF_ORDER_STATUS ? (initial as OrderStatus | 'review') : '')
 const q = ref('')
 const rows = ref<Row[]>([])
 const counts = ref<Record<string, number>>({})

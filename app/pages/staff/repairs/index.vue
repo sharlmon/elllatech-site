@@ -12,7 +12,8 @@ interface Row {
   id: number; reference: string; status: RepairStatus; customerName: string; deviceType: string; brand: string; model: string; problem: string
   preferredDate: string; quoteCents: number | null; quoteResponse: QuoteResponse; finalPriceCents: number | null; createdAt: number; source: string
 }
-const status = ref<RepairStatus | ''>('')
+const initial = String(useRoute().query.status ?? '')
+const status = ref<RepairStatus | ''>(initial in STAFF_REPAIR_STATUS ? (initial as RepairStatus) : '')
 const q = ref('')
 const rows = ref<Row[]>([])
 const counts = ref<Record<string, number>>({})

@@ -1,93 +1,128 @@
 <script setup lang="ts">
-// Staff: all carpet wash bookings, newest first, filtered by status or searched.
+// Staff home: what needs doing now across carpets, repairs and the shop. Every row opens the list
+// it counts. Money that needs a person comes first.
 import { formatKes } from '~~/server/utils/pricing'
-import { STAFF_STATUS, formatDate, formatWhen, type BookingStatus } from '~/data/booking'
+import { formatDate } from '~/data/booking'
 
-useSeoMeta({ title: 'Bookings | ELLLATECH staff', robots: 'noindex, nofollow' })
+useSeoMeta({ title: 'Today | ELLLATECH staff', robots: 'noindex, nofollow' })
 const user = await requireStaffPage()
 const { api } = useStaff()
 
-interface Row {
-  id: number; reference: string; status: BookingStatus; customerName: string; phone: string; handover: 'pickup' | 'dropoff'; location: string
-  preferredDate: string; preferredSlot: string; estimateCents: number | null; finalPriceCents: number | null; createdAt: number; source: string
+interface Today {
+  today: string
+  carpets: { toConfirm: number; dueToday: number; ready: number }
+  repairs: { dueToday: number; toQuote: number; waitingForCustomer: number; approved: number; ready: number }
+  shop: { moneyToCheck: number; toPack: number; payAtShop: number; ready: number; lowStock: { id: number; name: string; stock: number }[] }
+  newToday: { carpets: number; repairs: number; orders: number }
+  takingsToday: { byMethod: { method: string; count: number; cents: number }[]; totalCents: number }
 }
-const status = ref<BookingStatus | ''>('')
-const q = ref('')
-const rows = ref<Row[]>([])
-const counts = ref<Record<string, number>>({})
-const loading = ref(true)
+const t = ref<Today | null>(null)
 const error = ref('')
 
 async function load() {
-  loading.value = true
-  error.value = ''
   try {
-    const params = new URLSearchParams()
-    if (status.value) params.set('status', status.value)
-    if (q.value.trim()) params.set('q', q.value.trim())
-    const res = await api<{ bookings: Row[]; counts: Record<string, number> }>(`/api/staff/bookings?${params}`)
-    rows.value = res.bookings
-    counts.value = res.counts
+    t.value = await api<Today>('/api/staff/today')
+    error.value = ''
   } catch (err) {
     error.value = errorMessage(err)
-  } finally {
-    loading.value = false
   }
 }
+// Kept fresh while the screen is open at the counter.
+let timer: ReturnType<typeof setInterval> | undefined
 onMounted(() => {
-  if (user.value) load()
+  if (!user.value) return
+  load()
+  timer = setInterval(load, 60_000)
 })
-watch(status, load)
-let timer: ReturnType<typeof setTimeout> | undefined
-watch(q, () => {
-  clearTimeout(timer)
-  timer = setTimeout(load, 300)
+onBeforeUnmount(() => clearInterval(timer))
+
+const groups = computed(() => {
+  const d = t.value
+  if (!d) return []
+  return [
+    { title: 'Carpet wash', icon: 'carpet', rows: [
+      { label: 'New bookings to confirm', n: d.carpets.toConfirm, to: '/staff/carpets/?status=received' },
+      { label: 'Collecting or dropping off today', n: d.carpets.dueToday, to: '/staff/carpets/' },
+      { label: 'Ready to return', n: d.carpets.ready, to: '/staff/carpets/?status=ready' }
+    ] },
+    { title: 'Repairs', icon: 'wrench', rows: [
+      { label: 'Bringing a device in today', n: d.repairs.dueToday, to: '/staff/repairs/?status=received' },
+      { label: 'Checked in, quote to send', n: d.repairs.toQuote, to: '/staff/repairs/?status=diagnosing' },
+      { label: 'Quote approved, ready to repair', n: d.repairs.approved, to: '/staff/repairs/?status=quoted' },
+      { label: 'Waiting for the customer to answer', n: d.repairs.waitingForCustomer, to: '/staff/repairs/?status=quoted' },
+      { label: 'Ready to collect', n: d.repairs.ready, to: '/staff/repairs/?status=ready' }
+    ] },
+    { title: 'Shop', icon: 'bag', rows: [
+      { label: 'Paid, to pack', n: d.shop.toPack, to: '/staff/orders/?status=paid' },
+      { label: 'Paying when they collect', n: d.shop.payAtShop, to: '/staff/orders/?status=placed' },
+      { label: 'Ready to collect', n: d.shop.ready, to: '/staff/orders/?status=ready' }
+    ] }
+  ]
 })
 
-const tabs: (BookingStatus | '')[] = ['', 'received', 'confirmed', 'collected', 'washing', 'ready', 'completed', 'cancelled']
-const chip: Record<BookingStatus, string> = {
-  received: 'bg-horizon text-night', confirmed: 'bg-deep text-white', collected: 'bg-mist text-night', washing: 'bg-mist text-night',
-  ready: 'bg-green-100 text-green-900', completed: 'bg-gray-100 text-gray-700', cancelled: 'bg-red-50 text-red-800'
-}
-const total = computed(() => Object.values(counts.value).reduce((a, b) => a + b, 0))
+const METHOD_TEXT: Record<string, string> = { mpesa_prompt: 'M-Pesa prompts', mpesa_counter: 'M-Pesa at counter', cash: 'Cash', refund: 'Refunds' }
 </script>
 
 <template>
-  <section v-if="user" class="wrap py-6 sm:py-8">
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <h1 class="text-3xl">Carpet wash bookings</h1>
-      <input v-model="q" type="search" maxlength="40" placeholder="Search number, name or phone" class="w-full rounded-full border border-field px-4 py-2.5 sm:w-72" />
-    </div>
+  <section v-if="user" class="wrap max-w-3xl py-6 sm:py-8">
+    <h1 class="text-3xl">Today</h1>
+    <p v-if="t" class="text-ink-soft">{{ formatDate(t.today) }}</p>
+    <p v-if="error" role="alert" class="mt-4 rounded-xl bg-red-50 px-4 py-3 font-semibold text-red-800">{{ error }}</p>
+    <p v-else-if="!t" class="mt-10 text-ink-soft">Loading...</p>
 
-    <div class="-mx-5 mt-5 flex gap-2 overflow-x-auto px-5 pb-1">
-      <button v-for="t in tabs" :key="t || 'all'" type="button" class="shrink-0 rounded-full px-4 py-2 text-sm font-semibold" :class="status === t ? 'bg-night text-white' : 'bg-mist text-night'" @click="status = t">
-        {{ t ? STAFF_STATUS[t] : 'All' }} <span class="opacity-70">{{ t ? counts[t] ?? 0 : total }}</span>
-      </button>
-    </div>
+    <template v-if="t">
+      <!-- Money that needs a person -->
+      <NuxtLink v-if="t.shop.moneyToCheck" to="/staff/orders/?status=review" class="mt-5 flex min-h-16 items-center gap-3 rounded-3xl bg-amber-100 px-5 py-4 font-bold text-amber-950 active:bg-amber-200">
+        <Icon name="shield" :size="24" />
+        <span class="flex-1">{{ t.shop.moneyToCheck }} {{ t.shop.moneyToCheck === 1 ? 'order has' : 'orders have' }} money to check</span>
+        <Icon name="chevron-right" :size="20" />
+      </NuxtLink>
 
-    <p v-if="error" role="alert" class="mt-6 font-semibold text-red-700">{{ error }}</p>
-    <p v-else-if="loading && !rows.length" class="mt-10 text-ink-soft">Loading...</p>
-    <p v-else-if="!rows.length" class="mt-10 text-ink-soft">No bookings here.</p>
+      <div v-for="g in groups" :key="g.title" class="mt-6">
+        <h2 class="flex items-center gap-2 text-lg"><Icon :name="g.icon" :size="20" class="text-deep" /> {{ g.title }}</h2>
+        <ul class="mt-2 overflow-hidden rounded-3xl bg-white ring-1 ring-line">
+          <li v-for="(r, i) in g.rows" :key="r.label" :class="i > 0 ? 'border-t border-line' : ''">
+            <NuxtLink :to="r.to" class="flex min-h-14 items-center gap-3 px-5 py-3 hover:bg-grouped active:bg-mist">
+              <span class="flex-1" :class="r.n ? 'font-semibold text-night' : 'text-ink-soft'">{{ r.label }}</span>
+              <span class="min-w-8 rounded-full px-2.5 py-0.5 text-center font-bold" :class="r.n ? 'bg-deep text-white' : 'bg-grouped text-ink-soft'">{{ r.n }}</span>
+              <Icon name="chevron-right" :size="18" class="text-ink-soft" />
+            </NuxtLink>
+          </li>
+        </ul>
+      </div>
 
-    <ul class="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-      <li v-for="b in rows" :key="b.id">
-        <NuxtLink :to="`/staff/bookings/${b.id}/`" class="block rounded-2xl border border-line bg-white p-4 transition hover:border-soft hover:shadow-md">
-          <div class="flex items-center justify-between gap-2">
-            <span class="code-chip text-sm">{{ b.reference }}</span>
-            <span class="rounded-full px-2.5 py-1 text-xs font-bold" :class="chip[b.status]">{{ STAFF_STATUS[b.status] }}</span>
-          </div>
-          <p class="mt-2 font-semibold text-night">{{ b.customerName }}</p>
-          <p class="text-sm text-ink-soft">{{ formatDate(b.preferredDate) }}, {{ b.preferredSlot }} · {{ b.handover === 'pickup' ? `Collect: ${b.location}` : 'Drop-off' }}</p>
-          <div class="mt-2 flex items-center justify-between text-sm">
-            <span class="font-bold text-night">
-              <template v-if="b.finalPriceCents !== null">{{ formatKes(b.finalPriceCents) }}</template>
-              <template v-else-if="b.estimateCents !== null">~{{ formatKes(b.estimateCents) }}</template>
-              <template v-else>No price yet</template>
-            </span>
-            <span class="text-ink-soft">{{ formatWhen(b.createdAt) }}<template v-if="b.source"> · QR {{ b.source }}</template></span>
-          </div>
-        </NuxtLink>
-      </li>
-    </ul>
+      <!-- Stock running out -->
+      <div v-if="t.shop.lowStock.length" class="mt-6">
+        <h2 class="text-lg">Running low</h2>
+        <ul class="mt-2 overflow-hidden rounded-3xl bg-white ring-1 ring-line">
+          <li v-for="(p, i) in t.shop.lowStock" :key="p.id" :class="i > 0 ? 'border-t border-line' : ''">
+            <NuxtLink to="/staff/products/" class="flex min-h-12 items-center gap-3 px-5 py-2.5 hover:bg-grouped">
+              <span class="flex-1 text-night">{{ p.name }}</span>
+              <span class="font-bold" :class="p.stock === 0 ? 'text-red-700' : 'text-amber-900'">{{ p.stock === 0 ? 'Sold out' : `${p.stock} left` }}</span>
+            </NuxtLink>
+          </li>
+        </ul>
+      </div>
+
+      <!-- The day so far -->
+      <div class="mt-6 grid gap-4 sm:grid-cols-2">
+        <div class="rounded-3xl bg-white p-5 ring-1 ring-line">
+          <h2 class="text-lg">New today</h2>
+          <dl class="mt-2 space-y-1">
+            <div class="flex justify-between"><dt class="text-ink-soft">Carpet bookings</dt><dd class="font-bold text-night">{{ t.newToday.carpets }}</dd></div>
+            <div class="flex justify-between"><dt class="text-ink-soft">Repairs</dt><dd class="font-bold text-night">{{ t.newToday.repairs }}</dd></div>
+            <div class="flex justify-between"><dt class="text-ink-soft">Shop orders</dt><dd class="font-bold text-night">{{ t.newToday.orders }}</dd></div>
+          </dl>
+        </div>
+        <div class="rounded-3xl bg-night p-5 text-white">
+          <h2 class="text-lg !text-white">Shop takings today</h2>
+          <p class="mt-1 text-3xl font-extrabold">{{ formatKes(t.takingsToday.totalCents) }}</p>
+          <dl class="mt-2 space-y-1 text-sm">
+            <div v-for="m in t.takingsToday.byMethod" :key="m.method" class="flex justify-between"><dt class="text-lavender">{{ METHOD_TEXT[m.method] ?? m.method }} ({{ m.count }})</dt><dd class="font-semibold">{{ formatKes(m.cents) }}</dd></div>
+          </dl>
+          <p class="mt-2 text-xs text-lavender">Shop orders only. Carpet and repair money is not recorded here yet.</p>
+        </div>
+      </div>
+    </template>
   </section>
 </template>

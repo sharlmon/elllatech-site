@@ -99,6 +99,12 @@ Keep this file current when a decision changes.
   apart; the endpoints are rate limited per address.
 - Staff can only record stock arriving; prices, product details and count corrections are admin-only.
 
+**Reports** (`server/utils/reports.ts`)
+- Today is for all staff; reports and the payments CSV are admin-only, checked on the server.
+- The CSV export is rate limited (10 per 10 minutes), logged with who and which period, never
+  cached, and defuses cells that a spreadsheet would read as a formula (CSV injection).
+- Periods are whole Nairobi days, validated as real dates, at most a year.
+
 ## Open items (most important first)
 
 1. **Backups.** Nothing is backed up yet. Before real bookings: a nightly `sqlite3 .backup` copy

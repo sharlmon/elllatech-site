@@ -76,7 +76,7 @@ const field = 'mt-1 block w-full rounded-xl border border-field bg-white px-3 py
 
 <template>
   <section v-if="user" class="wrap max-w-4xl py-6 sm:py-8">
-    <NuxtLink to="/staff/" class="text-sm font-semibold text-deep">&larr; All bookings</NuxtLink>
+    <NuxtLink to="/staff/carpets/" class="text-sm font-semibold text-deep">&larr; All carpet bookings</NuxtLink>
     <p v-if="error" role="alert" class="mt-4 rounded-xl bg-red-50 px-4 py-3 font-semibold text-red-800">{{ error }}</p>
 
     <template v-if="b">
