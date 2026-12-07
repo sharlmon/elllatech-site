@@ -137,5 +137,139 @@ BEGIN SELECT RAISE(ABORT, 'repair_events is append-only'); END;
 CREATE TRIGGER repair_events_no_delete BEFORE DELETE ON repair_events
 BEGIN SELECT RAISE(ABORT, 'repair_events is append-only'); END;
 `
+  },
+  {
+    id: 3,
+    name: 'accessories shop and M-Pesa payments',
+    sql: `
+-- What the shop sells. Prices are whole cents and whole shillings (M-Pesa takes whole shillings).
+CREATE TABLE products (
+  id INTEGER PRIMARY KEY,
+  name TEXT NOT NULL,
+  category TEXT NOT NULL CHECK (category IN ('chargers', 'cables', 'audio', 'cases', 'power', 'storage', 'other')),
+  description TEXT NOT NULL DEFAULT '',
+  price_cents INTEGER NOT NULL CHECK (price_cents > 0 AND price_cents % 100 = 0),
+  stock INTEGER NOT NULL DEFAULT 0 CHECK (stock >= 0),
+  active INTEGER NOT NULL DEFAULT 1,
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+
+-- Every change to stock, append-only. products.stock is the running total of these rows.
+CREATE TABLE stock_movements (
+  id INTEGER PRIMARY KEY,
+  product_id INTEGER NOT NULL REFERENCES products(id),
+  change INTEGER NOT NULL CHECK (change <> 0),
+  reason TEXT NOT NULL CHECK (reason IN ('restock', 'adjust', 'order', 'order_cancelled')),
+  order_id INTEGER,
+  note TEXT NOT NULL DEFAULT '',
+  staff_id INTEGER REFERENCES staff(id),
+  created_at INTEGER NOT NULL
+);
+CREATE INDEX stock_movements_product ON stock_movements(product_id, id);
+CREATE TRIGGER stock_movements_no_update BEFORE UPDATE ON stock_movements
+BEGIN SELECT RAISE(ABORT, 'stock_movements is append-only'); END;
+CREATE TRIGGER stock_movements_no_delete BEFORE DELETE ON stock_movements
+BEGIN SELECT RAISE(ABORT, 'stock_movements is append-only'); END;
+
+-- An order, collected at the shop. Stock is held from the moment it is placed until it is collected
+-- or cancelled. needs_review marks money that did not add up and is waiting for a person.
+CREATE TABLE orders (
+  id INTEGER PRIMARY KEY,
+  reference TEXT NOT NULL UNIQUE,
+  track_hash TEXT NOT NULL UNIQUE,
+  status TEXT NOT NULL CHECK (status IN ('awaiting_payment', 'placed', 'paid', 'ready', 'collected', 'cancelled')),
+  payment_method TEXT NOT NULL CHECK (payment_method IN ('mpesa', 'shop')),
+  customer_name TEXT NOT NULL,
+  phone TEXT NOT NULL,
+  total_cents INTEGER NOT NULL CHECK (total_cents > 0 AND total_cents % 100 = 0),
+  paid_cents INTEGER NOT NULL DEFAULT 0,
+  needs_review INTEGER NOT NULL DEFAULT 0,
+  source TEXT NOT NULL DEFAULT '',
+  expires_at INTEGER,
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+CREATE INDEX orders_status ON orders(status, created_at);
+CREATE INDEX orders_phone ON orders(phone);
+
+-- The items as sold: name and price are copied, so later price changes do not rewrite old orders.
+CREATE TABLE order_items (
+  order_id INTEGER NOT NULL REFERENCES orders(id),
+  position INTEGER NOT NULL,
+  product_id INTEGER NOT NULL REFERENCES products(id),
+  name TEXT NOT NULL,
+  unit_price_cents INTEGER NOT NULL CHECK (unit_price_cents > 0),
+  quantity INTEGER NOT NULL CHECK (quantity BETWEEN 1 AND 20),
+  PRIMARY KEY (order_id, position)
+);
+
+CREATE TABLE order_events (
+  id INTEGER PRIMARY KEY,
+  order_id INTEGER NOT NULL REFERENCES orders(id),
+  kind TEXT NOT NULL CHECK (kind IN ('created', 'status', 'payment', 'review', 'reviewed', 'note')),
+  status TEXT,
+  amount_cents INTEGER,
+  note TEXT NOT NULL DEFAULT '',
+  staff_id INTEGER REFERENCES staff(id),
+  created_at INTEGER NOT NULL
+);
+CREATE INDEX order_events_order ON order_events(order_id, id);
+CREATE TRIGGER order_events_no_update BEFORE UPDATE ON order_events
+BEGIN SELECT RAISE(ABORT, 'order_events is append-only'); END;
+CREATE TRIGGER order_events_no_delete BEFORE DELETE ON order_events
+BEGIN SELECT RAISE(ABORT, 'order_events is append-only'); END;
+
+-- One row per M-Pesa prompt (STK push) sent to a customer's phone. state: pending until Safaricom
+-- answers; confirmed or failed once our own query to Safaricom says so; unconfirmed when the
+-- callback said paid but the query could not confirm it (a person checks).
+CREATE TABLE mpesa_requests (
+  id INTEGER PRIMARY KEY,
+  order_id INTEGER NOT NULL REFERENCES orders(id),
+  checkout_request_id TEXT NOT NULL UNIQUE,
+  merchant_request_id TEXT NOT NULL DEFAULT '',
+  phone TEXT NOT NULL,
+  amount_cents INTEGER NOT NULL CHECK (amount_cents > 0),
+  state TEXT NOT NULL CHECK (state IN ('pending', 'confirmed', 'failed', 'unconfirmed')),
+  result_code TEXT NOT NULL DEFAULT '',
+  result_desc TEXT NOT NULL DEFAULT '',
+  receipt TEXT,
+  callback_amount_cents INTEGER,
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+CREATE INDEX mpesa_requests_order ON mpesa_requests(order_id, id);
+
+-- Every callback body as Safaricom sent it, append-only.
+CREATE TABLE mpesa_callbacks (
+  id INTEGER PRIMARY KEY,
+  checkout_request_id TEXT NOT NULL DEFAULT '',
+  body TEXT NOT NULL,
+  received_at INTEGER NOT NULL
+);
+CREATE INDEX mpesa_callbacks_checkout ON mpesa_callbacks(checkout_request_id);
+CREATE TRIGGER mpesa_callbacks_no_update BEFORE UPDATE ON mpesa_callbacks
+BEGIN SELECT RAISE(ABORT, 'mpesa_callbacks is append-only'); END;
+CREATE TRIGGER mpesa_callbacks_no_delete BEFORE DELETE ON mpesa_callbacks
+BEGIN SELECT RAISE(ABORT, 'mpesa_callbacks is append-only'); END;
+
+-- Money in (and refunds out, as negative amounts), append-only. A prompt can be paid only once and an
+-- M-Pesa receipt can be counted only once. Mistakes are fixed with a new row, never an edit.
+CREATE TABLE payments (
+  id INTEGER PRIMARY KEY,
+  order_id INTEGER NOT NULL REFERENCES orders(id),
+  method TEXT NOT NULL CHECK (method IN ('mpesa_prompt', 'mpesa_counter', 'cash', 'refund')),
+  amount_cents INTEGER NOT NULL CHECK (amount_cents <> 0 AND (method = 'refund') = (amount_cents < 0)),
+  receipt TEXT UNIQUE,
+  mpesa_request_id INTEGER UNIQUE REFERENCES mpesa_requests(id),
+  staff_id INTEGER REFERENCES staff(id),
+  created_at INTEGER NOT NULL
+);
+CREATE INDEX payments_order ON payments(order_id, id);
+CREATE TRIGGER payments_no_update BEFORE UPDATE ON payments
+BEGIN SELECT RAISE(ABORT, 'payments is append-only'); END;
+CREATE TRIGGER payments_no_delete BEFORE DELETE ON payments
+BEGIN SELECT RAISE(ABORT, 'payments is append-only'); END;
+`
   }
 ]
