@@ -45,7 +45,7 @@ export function setCarpetRates(db: DatabaseSync, rates: z.infer<typeof ratesSche
 
 // ---------- the public booking form --------------------------------------------------------------
 
-const text = (max: number) => z.string().trim().max(max).transform(s => s.replace(/[\u0000-\u0008\u000B-\u001F\u007F]/g, ''))
+export const text = (max: number) => z.string().trim().max(max).transform(s => s.replace(/[\u0000-\u0008\u000B-\u001F\u007F]/g, ''))
 // Feet, with one decimal place (0.5 to 40). Converted to integer tenths straight away.
 const feet = z.number().min(0.5).max(40).multipleOf(0.1).transform(f => Math.round(f * 10))
 

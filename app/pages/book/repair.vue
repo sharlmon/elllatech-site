@@ -1,0 +1,216 @@
+<script setup lang="ts">
+// Device repair booking. On the Node server it saves the repair and gives a reference and a private
+// tracking link, where the customer later approves or declines the quote. On GitHub Pages (no
+// server) it sends the same details by WhatsApp instead.
+import { SLOT_TEXT } from '~/data/booking'
+import { DEVICE_TEXT, PROBLEM_TEXT } from '~/data/repair'
+
+const contact = useContact()
+const source = useState<string>('scan-source', () => '')
+const online = useRuntimeConfig().public.bookingApi
+
+usePageSeo('Book a phone or laptop repair', 'Book a phone, tablet or laptop repair with ELLLATECH. We check it, send you a quote to approve, and you follow the repair online.')
+
+const deviceType = ref<'phone' | 'tablet' | 'laptop' | 'other'>('phone')
+const brand = ref('')
+const model = ref('')
+const problem = ref<keyof typeof PROBLEM_TEXT>('screen')
+const description = ref('')
+const nairobiDate = (offsetDays = 0) => new Date(Date.now() + 3 * 3600_000 + offsetDays * 86400_000).toISOString().slice(0, 10)
+const preferredDate = ref(nairobiDate(0))
+const preferredSlot = ref<'morning' | 'afternoon' | 'evening'>('morning')
+const name = ref('')
+const phone = ref('')
+const website = ref('') // honeypot
+
+const sending = ref(false)
+const errors = ref<Record<string, string>>({})
+const formError = ref('')
+const done = ref<{ reference: string; token: string } | null>(null)
+
+function payload() {
+  return {
+    name: name.value.trim(),
+    phone: phone.value.trim(),
+    deviceType: deviceType.value,
+    brand: brand.value.trim(),
+    ...(model.value.trim() ? { model: model.value.trim() } : {}),
+    problem: problem.value,
+    ...(description.value.trim() ? { description: description.value.trim() } : {}),
+    preferredDate: preferredDate.value,
+    preferredSlot: preferredSlot.value,
+    ...(source.value ? { source: source.value } : {}),
+    ...(website.value ? { website: website.value } : {})
+  }
+}
+
+function whatsappText() {
+  const p = payload()
+  return [
+    'Hello ELLLATECH, I would like to book a repair.',
+    '',
+    `Device: ${DEVICE_TEXT[p.deviceType]}, ${p.brand}${p.model ? ` ${p.model}` : ''}`,
+    `Problem: ${PROBLEM_TEXT[p.problem]}`,
+    ...(p.description ? [`Details: ${p.description}`] : []),
+    `I can bring it: ${p.preferredDate}, ${SLOT_TEXT[p.preferredSlot]}`,
+    `Name: ${p.name}`,
+    `Phone: ${p.phone}`
+  ].join('\n')
+}
+
+function check() {
+  const e: Record<string, string> = {}
+  if (!brand.value.trim()) e.brand = 'Enter the make, such as Samsung, Tecno or HP.'
+  if (name.value.trim().length < 2) e.name = 'Enter your name.'
+  if (!/^(?:\+?254|0)?[71]\d{8}$/.test(phone.value.replace(/[\s\-().]/g, ''))) e.phone = 'Enter a Kenyan mobile number, such as 0712 345 678.'
+  if (!preferredDate.value || preferredDate.value < nairobiDate(0) || preferredDate.value > nairobiDate(30)) e.preferredDate = 'Choose a day within the next 30 days.'
+  errors.value = e
+  return Object.keys(e).length === 0
+}
+
+async function submit() {
+  formError.value = ''
+  if (!check()) {
+    formError.value = 'Please check the highlighted fields.'
+    return
+  }
+  if (!online) {
+    if (contact.hasWhatsapp) window.open(contact.whatsapp(whatsappText()), '_blank', 'noopener')
+    else formError.value = 'Online booking is not open yet. Please call or visit us.'
+    return
+  }
+  sending.value = true
+  try {
+    done.value = await $fetch('/api/repairs', { method: 'POST', body: payload() })
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  } catch (err: unknown) {
+    const data = (err as { data?: { data?: { message?: string; fields?: Record<string, string> } } }).data?.data
+    errors.value = data?.fields ?? {}
+    formError.value = data?.message ?? 'Something went wrong. Please try again, or message us on WhatsApp.'
+  } finally {
+    sending.value = false
+  }
+}
+
+const trackPath = computed(() => (done.value ? `/track/${done.value.token}/` : ''))
+const trackUrl = computed(() => (import.meta.client && done.value ? new URL(`${useRuntimeConfig().app.baseURL}track/${done.value.token}/`, window.location.origin).toString() : ''))
+const field = 'mt-1 block w-full rounded-xl border border-line bg-white px-4 py-3 text-night outline-none focus:border-deep focus:ring-2 focus:ring-soft/40'
+const devices = [
+  { value: 'phone', icon: 'phone' },
+  { value: 'tablet', icon: 'phone' },
+  { value: 'laptop', icon: 'ict' },
+  { value: 'other', icon: 'wrench' }
+] as const
+</script>
+
+<template>
+  <div class="bg-mist">
+    <section class="wrap max-w-2xl pb-16 pt-8 sm:pt-12">
+      <!-- Done -->
+      <div v-if="done" class="rounded-3xl bg-white p-6 text-center shadow-sm sm:p-10">
+        <span class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-deep text-white"><Icon name="check" :size="34" /></span>
+        <h1 class="mt-5 text-3xl sm:text-4xl">Repair booked</h1>
+        <p class="mt-3 text-lg text-ink-soft">Your repair number is</p>
+        <p class="mt-1 text-4xl font-extrabold tracking-wider text-night">{{ done.reference }}</p>
+        <p class="mt-4 text-ink-soft">Bring your device to the shop on the day you chose, with this number. We check it and send the quote to your tracking page. Nothing is repaired until you approve it.</p>
+        <div class="mt-7 flex flex-col gap-3">
+          <NuxtLink :to="trackPath" class="btn btn-primary !py-3.5 text-lg">Track your repair <Icon name="arrow" :size="20" /></NuxtLink>
+          <a v-if="contact.hasWhatsapp" :href="contact.whatsapp(`Hello ELLLATECH, I have just booked a repair. My repair number is ${done.reference}.`)" target="_blank" rel="noopener" class="btn btn-outline">
+            <Icon name="whatsapp" :size="20" /> Send us your repair number
+          </a>
+        </div>
+        <p class="mt-6 rounded-2xl bg-mist p-4 text-left text-sm text-ink-soft">
+          Keep this link to follow your repair and answer the quote. Anyone with the link can see it and answer the quote, so share it only with people you trust:<br />
+          <span class="break-all font-semibold text-night">{{ trackUrl }}</span>
+        </p>
+      </div>
+
+      <!-- Form -->
+      <template v-else>
+        <Breadcrumbs :items="[{ label: 'ICT accessories and repairs', to: '/services/ict/' }, { label: 'Book a repair' }]" />
+        <h1 class="mt-4 text-4xl !font-extrabold sm:text-5xl">Book a repair</h1>
+        <p class="mt-3 text-lg text-ink-soft">Tell us what is wrong. We check the device, send you a quote, and only repair it once you say yes.</p>
+        <p lang="sw" class="mt-1 text-ink-soft">Tuambie tatizo. Tutakupa bei kabla ya kutengeneza.</p>
+
+        <form class="mt-8 space-y-6" novalidate @submit.prevent="submit">
+          <!-- Device -->
+          <fieldset class="rounded-3xl bg-white p-5 shadow-sm sm:p-7">
+            <legend class="sr-only">Your device</legend>
+            <h2 class="text-xl">1. Your device</h2>
+            <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <label v-for="d in devices" :key="d.value" class="flex cursor-pointer flex-col items-center gap-1 rounded-2xl border-2 p-3 text-center" :class="deviceType === d.value ? 'border-deep bg-mist' : 'border-line'">
+                <input v-model="deviceType" type="radio" :value="d.value" class="sr-only" />
+                <Icon :name="d.icon" :size="26" class="text-deep" />
+                <span class="font-bold text-night">{{ DEVICE_TEXT[d.value] }}</span>
+              </label>
+            </div>
+            <div class="mt-4 grid gap-3 sm:grid-cols-2">
+              <label class="text-sm font-semibold text-ink-soft">Make
+                <input v-model="brand" type="text" maxlength="40" placeholder="Samsung, Tecno, HP" :class="field" />
+                <span v-if="errors.brand" class="mt-1 block font-semibold text-red-700">{{ errors.brand }}</span>
+              </label>
+              <label class="text-sm font-semibold text-ink-soft">Model <span class="font-normal">(if you know it)</span>
+                <input v-model="model" type="text" maxlength="60" placeholder="Galaxy A14" :class="field" />
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- Problem -->
+          <fieldset class="rounded-3xl bg-white p-5 shadow-sm sm:p-7">
+            <legend class="sr-only">The problem</legend>
+            <h2 class="text-xl">2. What is wrong?</h2>
+            <div class="mt-4 grid gap-2 sm:grid-cols-2">
+              <label v-for="(label, key) in PROBLEM_TEXT" :key="key" class="flex cursor-pointer items-center gap-3 rounded-xl border-2 px-4 py-3" :class="problem === key ? 'border-deep bg-mist' : 'border-line'">
+                <input v-model="problem" type="radio" :value="key" class="accent-[#1a5fc0]" />
+                <span class="font-semibold text-night">{{ label }}</span>
+              </label>
+            </div>
+            <label class="mt-4 block text-sm font-semibold text-ink-soft">Tell us more <span class="font-normal">(optional)</span>
+              <textarea v-model="description" rows="3" maxlength="500" placeholder="When it started, what happens, anything you have tried" :class="field" />
+            </label>
+            <p class="mt-4 flex gap-3 rounded-2xl bg-mist p-4 text-sm text-night">
+              <Icon name="shield" :size="22" class="shrink-0 text-deep" />
+              <span><strong>Never write your PIN, passcode or passwords here.</strong> If we need the device unlocked, we ask you to do it yourself in the shop. Back up your photos and files first if you can, and keep your SIM and memory card.</span>
+            </p>
+          </fieldset>
+
+          <!-- When and who -->
+          <fieldset class="rounded-3xl bg-white p-5 shadow-sm sm:p-7">
+            <legend class="sr-only">When and your details</legend>
+            <h2 class="text-xl">3. When you will bring it, and your details</h2>
+            <div class="mt-4 grid gap-3 sm:grid-cols-2">
+              <label class="text-sm font-semibold text-ink-soft">Day
+                <input v-model="preferredDate" type="date" :min="nairobiDate(0)" :max="nairobiDate(30)" :class="field" />
+                <span v-if="errors.preferredDate" class="mt-1 block font-semibold text-red-700">{{ errors.preferredDate }}</span>
+              </label>
+              <label class="text-sm font-semibold text-ink-soft">Time
+                <select v-model="preferredSlot" :class="field">
+                  <option v-for="(t, k) in SLOT_TEXT" :key="k" :value="k">{{ t }}</option>
+                </select>
+              </label>
+              <label class="text-sm font-semibold text-ink-soft">Name
+                <input v-model="name" type="text" maxlength="80" autocomplete="name" :class="field" />
+                <span v-if="errors.name" class="mt-1 block font-semibold text-red-700">{{ errors.name }}</span>
+              </label>
+              <label class="text-sm font-semibold text-ink-soft">Phone we can reach you on
+                <input v-model="phone" type="tel" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="0712 345 678" :class="field" />
+                <span v-if="errors.phone" class="mt-1 block font-semibold text-red-700">{{ errors.phone }}</span>
+              </label>
+            </div>
+            <!-- Left empty by people; bots fill it in. -->
+            <label class="absolute -left-[9999px]" aria-hidden="true">Website <input v-model="website" type="text" tabindex="-1" autocomplete="off" /></label>
+          </fieldset>
+
+          <div>
+            <p v-if="formError" role="alert" class="mb-3 rounded-xl bg-red-50 px-4 py-3 font-semibold text-red-800">{{ formError }}</p>
+            <button type="submit" class="btn btn-primary w-full !py-4 text-lg" :disabled="sending">
+              <template v-if="online">{{ sending ? 'Sending...' : 'Book the repair' }}</template>
+              <template v-else><Icon name="whatsapp" :size="22" /> Book on WhatsApp</template>
+            </button>
+            <p class="mt-3 text-center text-sm text-ink-soft">You get a quote before any repair is done. We use your details only for this repair. See our <NuxtLink to="/privacy/" class="font-semibold text-deep underline">privacy notice</NuxtLink>.</p>
+          </div>
+        </form>
+      </template>
+    </section>
+  </div>
+</template>

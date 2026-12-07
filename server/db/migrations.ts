@@ -87,5 +87,55 @@ BEGIN SELECT RAISE(ABORT, 'booking_events is append-only'); END;
 CREATE TRIGGER booking_events_no_delete BEFORE DELETE ON booking_events
 BEGIN SELECT RAISE(ABORT, 'booking_events is append-only'); END;
 `
+  },
+  {
+    id: 2,
+    name: 'device repairs',
+    sql: `
+-- A device repair: the customer books, brings the device, staff check it and send a quote, the
+-- customer approves or declines it on the tracking page. Money is whole cents.
+CREATE TABLE repairs (
+  id INTEGER PRIMARY KEY,
+  reference TEXT NOT NULL UNIQUE,
+  track_hash TEXT NOT NULL UNIQUE,
+  status TEXT NOT NULL CHECK (status IN ('received', 'checked_in', 'diagnosing', 'quoted', 'repairing', 'ready', 'collected', 'cancelled')),
+  customer_name TEXT NOT NULL,
+  phone TEXT NOT NULL,
+  device_type TEXT NOT NULL CHECK (device_type IN ('phone', 'tablet', 'laptop', 'other')),
+  brand TEXT NOT NULL DEFAULT '',
+  model TEXT NOT NULL DEFAULT '',
+  problem TEXT NOT NULL CHECK (problem IN ('screen', 'battery', 'charging', 'water', 'software', 'sound', 'camera', 'other')),
+  description TEXT NOT NULL DEFAULT '',
+  preferred_date TEXT NOT NULL,
+  preferred_slot TEXT NOT NULL CHECK (preferred_slot IN ('morning', 'afternoon', 'evening')),
+  source TEXT NOT NULL DEFAULT '',
+  quote_cents INTEGER CHECK (quote_cents IS NULL OR quote_cents >= 0),
+  quote_text TEXT NOT NULL DEFAULT '',
+  quote_response TEXT CHECK (quote_response IS NULL OR quote_response IN ('approved', 'declined')),
+  final_price_cents INTEGER CHECK (final_price_cents IS NULL OR final_price_cents >= 0),
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+CREATE INDEX repairs_status ON repairs(status, created_at);
+CREATE INDEX repairs_phone ON repairs(phone);
+
+-- Every change to a repair, append-only. staff_id is empty for the customer's own actions
+-- (booking, and approving or declining the quote).
+CREATE TABLE repair_events (
+  id INTEGER PRIMARY KEY,
+  repair_id INTEGER NOT NULL REFERENCES repairs(id),
+  kind TEXT NOT NULL CHECK (kind IN ('created', 'status', 'quote', 'approved', 'declined', 'price', 'note')),
+  status TEXT,
+  price_cents INTEGER,
+  note TEXT NOT NULL DEFAULT '',
+  staff_id INTEGER REFERENCES staff(id),
+  created_at INTEGER NOT NULL
+);
+CREATE INDEX repair_events_repair ON repair_events(repair_id, id);
+CREATE TRIGGER repair_events_no_update BEFORE UPDATE ON repair_events
+BEGIN SELECT RAISE(ABORT, 'repair_events is append-only'); END;
+CREATE TRIGGER repair_events_no_delete BEFORE DELETE ON repair_events
+BEGIN SELECT RAISE(ABORT, 'repair_events is append-only'); END;
+`
   }
 ]

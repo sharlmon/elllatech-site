@@ -10,8 +10,9 @@ const base = useRuntimeConfig().app.baseURL
         <img :src="`${base}brand/ELLLATECH-symbol.svg`" alt="" width="36" height="36" class="h-9 w-9" />
         <span class="font-extrabold text-night">Staff</span>
       </NuxtLink>
-      <nav v-if="user" class="ml-2 flex gap-1 text-sm font-semibold">
-        <NuxtLink to="/staff/" class="rounded-full px-3 py-1.5 hover:bg-mist">Bookings</NuxtLink>
+      <nav v-if="user" class="ml-1 flex gap-0.5 text-sm font-semibold sm:ml-2 sm:gap-1">
+        <NuxtLink to="/staff/" class="rounded-full px-3 py-1.5 hover:bg-mist">Carpets</NuxtLink>
+        <NuxtLink to="/staff/repairs/" class="rounded-full px-3 py-1.5 hover:bg-mist">Repairs</NuxtLink>
         <NuxtLink to="/staff/settings/" class="rounded-full px-3 py-1.5 hover:bg-mist">Prices</NuxtLink>
       </nav>
       <div v-if="user" class="ml-auto flex items-center gap-3 text-sm">

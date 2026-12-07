@@ -2,7 +2,7 @@
 // Lost the tracking link? The booking number and phone number find it again (and issue a new link).
 const contact = useContact()
 const online = useRuntimeConfig().public.bookingApi
-usePageSeo('Track your booking', 'Check on your ELLLATECH carpet wash booking with your booking number and phone number.')
+usePageSeo('Track your booking', 'Check on your ELLLATECH carpet wash booking or repair with your booking number and phone number.')
 
 const reference = ref('')
 const phone = ref('')
@@ -33,7 +33,7 @@ const field = 'mt-1 block w-full rounded-xl border border-line bg-white px-4 py-
     <section class="wrap max-w-md pb-16 pt-10 sm:pt-14">
       <h1 class="text-4xl !font-extrabold">Track your booking</h1>
       <template v-if="online">
-        <p class="mt-3 text-ink-soft">Enter the booking number we gave you (it starts with CW) and the phone number you booked with.</p>
+        <p class="mt-3 text-ink-soft">Enter the number we gave you (it starts with CW for a carpet wash or RP for a repair) and the phone number you booked with.</p>
         <form class="mt-6 space-y-4 rounded-3xl bg-white p-6 shadow-sm" novalidate @submit.prevent="find">
           <label class="block text-sm font-semibold text-ink-soft">Booking number
             <input v-model="reference" type="text" maxlength="20" placeholder="CW-7K3Q9M" autocapitalize="characters" :class="field" />
@@ -46,7 +46,7 @@ const field = 'mt-1 block w-full rounded-xl border border-line bg-white px-4 py-
         </form>
       </template>
       <p v-else class="mt-3 text-ink-soft">Online tracking is not open yet. Message us with your booking number and we will tell you where it has got to.</p>
-      <a v-if="contact.hasWhatsapp" :href="contact.whatsapp('Hello ELLLATECH, I would like to check on my carpet wash booking.')" target="_blank" rel="noopener" class="btn btn-outline mt-5 w-full"><Icon name="whatsapp" :size="20" /> Ask on WhatsApp</a>
+      <a v-if="contact.hasWhatsapp" :href="contact.whatsapp('Hello ELLLATECH, I would like to check on my booking.')" target="_blank" rel="noopener" class="btn btn-outline mt-5 w-full"><Icon name="whatsapp" :size="20" /> Ask on WhatsApp</a>
     </section>
   </div>
 </template>

@@ -119,7 +119,7 @@ const field = 'mt-1 block w-full rounded-xl border border-line bg-white px-3 py-
             <h2 class="!text-white text-lg">Status</h2>
             <button v-if="next" type="button" class="btn mt-3 w-full bg-horizon text-night hover:bg-white" :disabled="saving" @click="save({ status: next!, ...(note.trim() ? { note: note.trim() } : {}) })">{{ nextLabel }}</button>
             <label class="mt-3 block text-sm text-lavender">Or set to
-              <select class="mt-1 block w-full rounded-xl px-3 py-2.5 text-night" :value="b.status" :disabled="saving" @change="save({ status: ($event.target as HTMLSelectElement).value as BookingStatus })">
+              <select class="mt-1 block w-full rounded-xl bg-white px-3 py-2.5 text-night" :value="b.status" :disabled="saving" @change="save({ status: ($event.target as HTMLSelectElement).value as BookingStatus })">
                 <option v-for="(label, s) in STAFF_STATUS" :key="s" :value="s">{{ label }}</option>
               </select>
             </label>
