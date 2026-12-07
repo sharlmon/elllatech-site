@@ -20,7 +20,7 @@ const suggestions = ['carpet', 'M-Pesa', 'repair', 'website', 'price', 'backup']
         <h1 class="mt-2 text-4xl sm:text-5xl">What are you looking for?</h1>
         <form class="mt-7 max-w-2xl" role="search" @submit.prevent>
           <label for="site-search" class="sr-only">Search this website</label>
-          <input id="site-search" ref="input" v-model="query" type="search" placeholder="Try: carpet, repair, website" class="w-full rounded-full border-2 border-line bg-white px-6 py-4 text-lg text-ink focus:border-deep focus:outline-none" />
+          <input id="site-search" ref="input" v-model="query" type="search" placeholder="Try: carpet, repair, website" class="w-full rounded-full border-2 border-field bg-white px-6 py-4 text-lg text-ink focus:border-deep focus:outline-none" />
         </form>
         <div class="mt-4 flex flex-wrap gap-2">
           <button v-for="s in suggestions" :key="s" type="button" class="min-h-10 rounded-full border border-line bg-white px-4 py-1.5 font-semibold text-deep hover:border-soft" @click="query = s">{{ s }}</button>

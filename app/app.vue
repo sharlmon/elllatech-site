@@ -23,7 +23,6 @@ useJsonLd('organization', organizationData(site, { phone: contact.hasPhone ? con
     <SiteFooter v-if="!staffArea" />
     <div v-if="!staffArea" class="print:hidden">
       <MobileActions />
-      <BackToTop />
     </div>
   </div>
 </template>

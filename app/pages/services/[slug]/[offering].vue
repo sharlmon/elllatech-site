@@ -36,14 +36,14 @@ useJsonLd('service', {
             <a v-if="contact.hasWhatsapp" :href="contact.whatsapp(message)" class="btn btn-outline" target="_blank" rel="noopener"><Icon name="whatsapp" :size="20" /> Ask on WhatsApp</a>
           </div>
         </div>
-        <div class="relative aspect-[4/3] overflow-hidden rounded-[2rem] rounded-tr-[7rem] shadow-xl shadow-deep/15">
+        <div class="relative aspect-[4/3] overflow-hidden rounded-3xl">
           <Photo :name="offering.photo" priority sizes="(min-width: 1024px) 50vw, 100vw" />
         </div>
       </div>
     </section>
 
     <section class="wrap grid gap-6 py-14 sm:py-20 md:grid-cols-2">
-      <div v-reveal class="card p-6 sm:p-8">
+      <div class="card p-6 sm:p-8">
         <h2 class="text-2xl">What it includes</h2>
         <ul class="mt-5 space-y-3">
           <li v-for="x in offering.includes" :key="x" class="flex gap-3">
@@ -52,7 +52,7 @@ useJsonLd('service', {
           </li>
         </ul>
       </div>
-      <div v-reveal="90" class="rounded-3xl bg-night p-6 text-white sm:p-8">
+      <div class="rounded-3xl bg-night p-6 text-white sm:p-8">
         <h2 class="!text-white text-2xl">What to tell us</h2>
         <ol class="mt-5 space-y-4">
           <li v-for="(x, i) in offering.tellUs" :key="x" class="flex gap-3">
@@ -67,7 +67,7 @@ useJsonLd('service', {
       <div class="wrap py-14 sm:py-20">
         <h2 class="text-3xl sm:text-4xl">Good to know</h2>
         <ul class="mt-8 grid gap-5 md:grid-cols-3">
-          <li v-for="(x, i) in offering.goodToKnow" :key="x" v-reveal="i * 90" class="rounded-3xl bg-white p-6 shadow-sm shadow-deep/5">
+          <li v-for="(x, i) in offering.goodToKnow" :key="x" class="rounded-3xl bg-white p-6 shadow-sm shadow-deep/5">
             <span class="flex h-10 w-10 items-center justify-center rounded-full bg-soft text-night"><Icon :name="service.icon" :size="22" /></span>
             <p class="mt-4 text-ink-soft">{{ x }}</p>
           </li>

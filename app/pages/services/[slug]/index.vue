@@ -56,8 +56,8 @@ useJsonLd('service', {
       <p class="eyebrow">Choose what you need</p>
       <h2 class="mt-2 text-3xl sm:text-4xl">Two ways we can help</h2>
       <div class="mt-8 grid gap-6 md:grid-cols-2">
-        <NuxtLink v-for="(o, i) in offerings" :key="o.slug" v-reveal="i * 90" :to="`/services/${service.slug}/${o.slug}/`" class="card group grid overflow-hidden transition hover:-translate-y-1 hover:border-soft hover:shadow-xl hover:shadow-deep/10 sm:grid-cols-[0.9fr_1.1fr]">
-          <div class="aspect-[16/10] overflow-hidden sm:aspect-auto sm:min-h-52"><Photo :name="o.photo" sizes="(min-width: 768px) 25vw, 100vw" class="transition duration-500 group-hover:scale-105" /></div>
+        <NuxtLink v-for="(o, i) in offerings" :key="o.slug" :to="`/services/${service.slug}/${o.slug}/`" class="card group grid overflow-hidden transition hover:border-soft active:scale-[0.99] sm:grid-cols-[0.9fr_1.1fr]">
+          <div class="aspect-[16/10] overflow-hidden sm:aspect-auto sm:min-h-52"><Photo :name="o.photo" sizes="(min-width: 768px) 25vw, 100vw"  /></div>
           <div class="flex flex-col justify-center p-6">
             <h3 class="text-xl">{{ o.title }}</h3>
             <p class="mt-2 text-ink-soft">{{ o.summary }}</p>
@@ -69,7 +69,7 @@ useJsonLd('service', {
 
     <!-- What we offer -->
     <section class="wrap grid items-center gap-10 py-14 sm:py-20 lg:grid-cols-2">
-      <div v-reveal class="relative aspect-[4/3] overflow-hidden rounded-[2rem] lg:order-2">
+      <div class="relative aspect-[4/3] overflow-hidden rounded-[2rem] lg:order-2">
         <Photo :name="service.photo2" />
       </div>
       <div>
@@ -106,7 +106,7 @@ useJsonLd('service', {
     </section>
 
     <section v-if="service.photo3" class="wrap pb-14 sm:pb-20">
-      <div v-reveal class="grid items-center gap-8 overflow-hidden rounded-[2rem] bg-mist lg:grid-cols-2">
+      <div class="grid items-center gap-8 overflow-hidden rounded-[2rem] bg-mist lg:grid-cols-2">
         <div class="relative aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-80"><Photo :name="service.photo3" class="absolute inset-0" /></div>
         <div class="p-8 sm:p-12">
           <p class="eyebrow">Carpets and soft furnishings</p>
@@ -122,7 +122,7 @@ useJsonLd('service', {
         <p class="eyebrow">How it works</p>
         <h2 class="mt-2 text-3xl sm:text-4xl">Three simple steps</h2>
         <ol class="mt-8 grid gap-5 md:grid-cols-3">
-          <li v-for="(s, i) in service.steps" :key="s.title" v-reveal="i * 90" class="rounded-3xl bg-white p-6 shadow-sm shadow-deep/5">
+          <li v-for="(s, i) in service.steps" :key="s.title" class="rounded-3xl bg-white p-6 shadow-sm shadow-deep/5">
             <span class="flex h-11 w-11 items-center justify-center rounded-full bg-deep text-lg font-bold text-white">{{ i + 1 }}</span>
             <h3 class="mt-4 text-xl">{{ s.title }}</h3>
             <p class="mt-2 text-ink-soft">{{ s.text }}</p>
@@ -141,7 +141,7 @@ useJsonLd('service', {
       <h2 class="text-2xl">Our other services</h2>
       <div class="mt-5 grid gap-4 sm:grid-cols-3">
         <NuxtLink v-for="s in others" :key="s.slug" :to="`/services/${s.slug}/`" class="card group overflow-hidden hover:border-soft">
-          <div class="aspect-[16/9] overflow-hidden"><Photo :name="s.photo" sizes="(min-width: 640px) 33vw, 100vw" class="transition duration-500 group-hover:scale-105" /></div>
+          <div class="aspect-[16/9] overflow-hidden"><Photo :name="s.photo" sizes="(min-width: 640px) 33vw, 100vw"  /></div>
           <div class="flex items-center gap-3 p-4">
             <Icon :name="s.icon" :size="24" class="shrink-0 text-purple" />
             <span class="font-bold text-night">{{ s.name }}</span>

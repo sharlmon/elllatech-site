@@ -29,7 +29,7 @@ const general = [
     <section class="wrap py-14 sm:py-20">
       <h2 class="text-3xl sm:text-4xl">Three steps, every time</h2>
       <ol class="mt-8 grid gap-5 md:grid-cols-3">
-        <li v-for="(s, i) in general" :key="s.title" v-reveal="i * 90" class="card overflow-hidden">
+        <li v-for="(s, i) in general" :key="s.title" class="card overflow-hidden">
           <div class="aspect-[16/10] overflow-hidden"><Photo :name="s.photo" sizes="(min-width: 768px) 33vw, 100vw" /></div>
           <div class="p-6">
             <span class="flex h-11 w-11 items-center justify-center rounded-full bg-deep text-lg font-bold text-white">{{ i + 1 }}</span>
@@ -44,7 +44,7 @@ const general = [
       <div class="wrap py-14 sm:py-20">
         <h2 class="text-3xl sm:text-4xl">What it looks like for each service</h2>
         <div class="mt-8 grid gap-6 md:grid-cols-2">
-          <article v-for="s in SERVICES" :key="s.slug" v-reveal class="overflow-hidden rounded-3xl bg-white shadow-sm shadow-deep/5">
+          <article v-for="s in SERVICES" :key="s.slug" class="overflow-hidden rounded-3xl bg-white shadow-sm shadow-deep/5">
             <div class="aspect-[16/8] overflow-hidden"><Photo :name="s.photo" sizes="(min-width: 768px) 50vw, 100vw" /></div>
             <div class="p-6">
               <h3 class="text-2xl">{{ s.name }}</h3>

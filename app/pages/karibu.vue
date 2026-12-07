@@ -1,10 +1,9 @@
 <script setup lang="ts">
 // The QR landing page. Posters around the estate point here (with ?src=...), so it is built for a
-// phone held in one hand on slow data: the logo, one question, four big choices, and a way to talk to us.
-import { HUB_CHOICES } from '~/data/scan'
+// phone held in one hand on slow data: one question, four big choices, and a way to talk to us. The
+// logo is already in the header, so it is not repeated here.
 
 const contact = useContact()
-const base = useRuntimeConfig().app.baseURL
 
 usePageSeo(
   'Karibu: what do you need today?',
@@ -13,39 +12,17 @@ usePageSeo(
 </script>
 
 <template>
-  <div class="bg-mist">
+  <div class="bg-grouped">
     <section class="wrap max-w-xl pb-12 pt-8 sm:pt-12">
-      <div class="text-center">
-        <img :src="`${base}brand/ELLLATECH-logo.svg`" alt="ELLLATECH Horizon Limited" width="1072" height="470" class="mx-auto h-auto w-64 sm:w-72" />
-        <p class="mt-5 text-lg font-bold text-deep">
+      <div>
+        <p class="text-lg font-bold text-deep">
           Karibu!<span v-if="contact.estate"> Your neighbours in {{ contact.estate }}.</span>
         </p>
         <h1 class="mt-2 text-4xl !font-extrabold sm:text-5xl">What do you need today?</h1>
         <p lang="sw" class="mt-2 text-lg text-ink-soft">Unahitaji nini leo?</p>
       </div>
 
-      <ul class="mt-8 space-y-3">
-        <li v-for="c in HUB_CHOICES" :key="c.key">
-          <NuxtLink
-            :to="c.to"
-            class="group flex min-h-24 items-center gap-4 rounded-3xl border border-line bg-white p-4 shadow-sm shadow-deep/5 transition active:scale-[0.99] hover:-translate-y-0.5 hover:border-soft hover:shadow-lg hover:shadow-deep/10 sm:p-5"
-          >
-            <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-deep text-white"><Icon :name="c.icon" :size="30" /></span>
-            <span class="min-w-0 flex-1">
-              <span class="block text-lg font-extrabold leading-tight text-night sm:text-xl">{{ c.title }}</span>
-              <span lang="sw" class="block text-sm font-semibold text-deep">{{ c.sw }}</span>
-              <span class="mt-0.5 block text-sm text-ink-soft">{{ c.text }}</span>
-            </span>
-            <Icon name="arrow" :size="22" class="shrink-0 text-deep transition group-hover:translate-x-1" />
-          </NuxtLink>
-        </li>
-      </ul>
-
-      <NuxtLink to="/for-business/" class="mt-3 flex items-center gap-3 rounded-2xl px-4 py-3 font-semibold text-night hover:bg-white">
-        <Icon name="digital" :size="22" class="text-deep" />
-        <span class="flex-1">Run a business? Websites and digital tools <span lang="sw" class="text-ink-soft">· Kwa biashara</span></span>
-        <Icon name="arrow" :size="18" class="text-deep" />
-      </NuxtLink>
+      <HubChoices class="mt-7" />
 
       <div class="mt-8 rounded-3xl bg-night p-6 text-center text-white">
         <h2 class="!text-white text-2xl">Not sure? Just ask us.</h2>

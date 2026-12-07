@@ -70,14 +70,14 @@ async function copy() {
             id="details"
             v-model="details"
             rows="4"
-            class="mt-3 w-full rounded-2xl border-2 border-line p-4 text-base text-ink placeholder:text-ink-soft/70 focus:border-deep focus:outline-none"
+            class="mt-3 w-full rounded-2xl border-2 border-field p-4 text-base text-ink placeholder:text-ink-soft/70 focus:border-deep focus:outline-none"
             placeholder="For example: two rugs and a duvet, a laptop that will not start, a website for my shop..."
           />
         </div>
 
         <div>
           <label for="name" class="text-lg font-bold text-night">3. Your name <span class="font-normal text-ink-soft">(optional)</span></label>
-          <input id="name" v-model="name" type="text" autocomplete="given-name" class="mt-3 h-12 w-full rounded-2xl border-2 border-line px-4 text-base text-ink focus:border-deep focus:outline-none" />
+          <input id="name" v-model="name" type="text" autocomplete="given-name" class="mt-3 h-12 w-full rounded-2xl border-2 border-field px-4 text-base text-ink focus:border-deep focus:outline-none" />
         </div>
       </form>
 

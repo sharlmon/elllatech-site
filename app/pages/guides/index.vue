@@ -18,7 +18,7 @@ const [featured, ...rest] = GUIDES
 
     <section class="wrap py-12 sm:py-16">
       <NuxtLink v-if="featured" :to="`/guides/${featured.slug}/`" class="card group grid overflow-hidden transition hover:border-soft hover:shadow-xl hover:shadow-deep/10 lg:grid-cols-2">
-        <div class="relative aspect-[16/10] overflow-hidden lg:aspect-auto lg:min-h-80"><Photo :name="featured.photo" class="transition duration-500 group-hover:scale-105" sizes="(min-width: 1024px) 50vw, 100vw" /></div>
+        <div class="relative aspect-[16/10] overflow-hidden lg:aspect-auto lg:min-h-80"><Photo :name="featured.photo"  sizes="(min-width: 1024px) 50vw, 100vw" /></div>
         <div class="flex flex-col justify-center p-6 sm:p-10">
           <p class="eyebrow">Latest guide · {{ featured.minutes }} min read</p>
           <h2 class="mt-2 text-3xl">{{ featured.title }}</h2>
@@ -28,8 +28,8 @@ const [featured, ...rest] = GUIDES
       </NuxtLink>
 
       <div class="mt-6 grid gap-6 md:grid-cols-3">
-        <NuxtLink v-for="(g, i) in rest" :key="g.slug" v-reveal="i * 90" :to="`/guides/${g.slug}/`" class="card group flex flex-col overflow-hidden transition hover:-translate-y-1 hover:border-soft hover:shadow-xl hover:shadow-deep/10">
-          <div class="aspect-[16/10] overflow-hidden"><Photo :name="g.photo" class="transition duration-500 group-hover:scale-105" sizes="(min-width: 768px) 33vw, 100vw" /></div>
+        <NuxtLink v-for="(g, i) in rest" :key="g.slug" :to="`/guides/${g.slug}/`" class="card group flex flex-col overflow-hidden transition hover:border-soft active:scale-[0.99]">
+          <div class="aspect-[16/10] overflow-hidden"><Photo :name="g.photo"  sizes="(min-width: 768px) 33vw, 100vw" /></div>
           <div class="flex flex-1 flex-col p-6">
             <p class="text-sm font-semibold text-purple">{{ g.minutes }} min read</p>
             <h2 class="mt-1 text-xl">{{ g.title }}</h2>

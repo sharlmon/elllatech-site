@@ -49,7 +49,7 @@ const needs: Record<string, string> = {
       <div v-if="step === 1" class="mt-8">
         <h2 class="text-2xl sm:text-3xl">1. What do you need?</h2>
         <div class="mt-6 grid gap-4 sm:grid-cols-2">
-          <button v-for="s in SERVICES" :key="s.slug" type="button" class="card group flex items-center gap-4 p-5 text-left transition hover:-translate-y-0.5 hover:border-soft hover:shadow-lg hover:shadow-deep/10" @click="pickService(s.slug)">
+          <button v-for="s in SERVICES" :key="s.slug" type="button" class="card group flex items-center gap-4 p-5 text-left transition hover:border-soft active:scale-[0.99]" @click="pickService(s.slug)">
             <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl" :class="s.tile === 'tr' ? 'bg-horizon text-night' : s.tile === 'bl' ? 'bg-deep text-white' : 'bg-soft text-night'"><Icon :name="s.icon" :size="28" /></span>
             <span><span class="block text-xl font-bold text-night">{{ needs[s.slug] }}</span><span class="block text-ink-soft">{{ s.name }}</span></span>
           </button>
@@ -60,7 +60,7 @@ const needs: Record<string, string> = {
         <button type="button" class="font-semibold text-purple hover:text-deep" @click="restart">&larr; Start again</button>
         <h2 class="mt-3 text-2xl sm:text-3xl">2. Which is closer?</h2>
         <div class="mt-6 grid gap-5 md:grid-cols-2">
-          <button v-for="o in options" :key="o.slug" type="button" class="card group overflow-hidden text-left transition hover:-translate-y-0.5 hover:border-soft hover:shadow-lg hover:shadow-deep/10" @click="choice = o">
+          <button v-for="o in options" :key="o.slug" type="button" class="card group overflow-hidden text-left transition hover:border-soft active:scale-[0.99]" @click="choice = o">
             <span class="block aspect-[16/9] overflow-hidden"><Photo :name="o.photo" sizes="(min-width: 768px) 50vw, 100vw" /></span>
             <span class="block p-5"><span class="block text-xl font-bold text-night">{{ o.title }}</span><span class="mt-1 block text-ink-soft">{{ o.summary }}</span></span>
           </button>

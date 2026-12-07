@@ -36,7 +36,7 @@ useJsonLd('faq', faqData(groups.flatMap(g => g.items)))
     </section>
 
     <section class="wrap space-y-12 py-12 sm:py-16">
-      <div v-for="g in groups" :id="g.id" :key="g.id" v-reveal>
+      <div v-for="g in groups" :id="g.id" :key="g.id">
         <h2 class="text-2xl sm:text-3xl">{{ g.title }}</h2>
         <div class="mt-5 max-w-3xl"><FaqList :items="g.items" /></div>
       </div>

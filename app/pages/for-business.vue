@@ -44,7 +44,7 @@ useJsonLd('service', {
       <p class="eyebrow">Digital solutions</p>
       <h2 class="mt-2 max-w-2xl text-3xl sm:text-4xl">What we can build with you</h2>
       <ul class="mt-8 grid gap-5 md:grid-cols-3">
-        <li v-for="(d, i) in digital" :key="d.title" v-reveal="i * 90" class="card p-6">
+        <li v-for="(d, i) in digital" :key="d.title" class="card p-6">
           <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-soft text-night"><Icon name="digital" :size="26" /></span>
           <h3 class="mt-4 text-xl">{{ d.title }}</h3>
           <p class="mt-2 text-ink-soft">{{ d.text }}</p>
@@ -54,7 +54,7 @@ useJsonLd('service', {
 
     <section class="bg-mist">
       <div class="wrap grid items-center gap-10 py-14 sm:py-20 lg:grid-cols-2">
-        <div v-reveal class="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-[2rem] rounded-tr-[8rem]"><Photo name="notes-2" sizes="(min-width: 1024px) 35vw, 100vw" /></div>
+        <div class="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-3xl"><Photo name="notes-2" sizes="(min-width: 1024px) 35vw, 100vw" /></div>
         <div>
           <p class="eyebrow">Our approach</p>
           <h2 class="mt-2 text-3xl sm:text-4xl">Plain language, clear steps</h2>
@@ -75,7 +75,7 @@ useJsonLd('service', {
         <p class="mt-4 text-lg text-ink-soft">We supply ICT accessories and repair equipment when it stops working, and we tell you the likely cost before we start.</p>
         <NuxtLink to="/services/ict/" class="mt-6 inline-flex items-center gap-2 font-bold text-deep">ICT accessories and repair <Icon name="arrow" :size="18" /></NuxtLink>
       </div>
-      <div v-reveal class="relative aspect-[4/3] overflow-hidden rounded-[2rem]"><Photo name="ict-2" /></div>
+      <div class="relative aspect-[4/3] overflow-hidden rounded-[2rem]"><Photo name="ict-2" /></div>
     </section>
 
     <CtaBand title="Let us talk about your business" text="Tell us how you work today and what you would like to improve. We will reply with a simple plan." message="Hello ELLLATECH, I would like to talk about digital solutions for my business." />

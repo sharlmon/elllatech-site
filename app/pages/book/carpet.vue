@@ -122,7 +122,7 @@ async function submit() {
 
 const trackPath = computed(() => (done.value ? `/track/${done.value.token}/` : ''))
 const trackUrl = computed(() => (import.meta.client && done.value ? new URL(`${useRuntimeConfig().app.baseURL}track/${done.value.token}/`, window.location.origin).toString() : ''))
-const field = 'mt-1 block w-full rounded-xl border border-line bg-white px-4 py-3 text-night outline-none focus:border-deep focus:ring-2 focus:ring-soft/40'
+const field = 'mt-1 block w-full rounded-xl border border-field bg-white px-4 py-3 text-night outline-none focus:border-deep focus:ring-2 focus:ring-soft/40'
 </script>
 
 <template>
@@ -133,7 +133,7 @@ const field = 'mt-1 block w-full rounded-xl border border-line bg-white px-4 py-
         <span class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-deep text-white"><Icon name="check" :size="34" /></span>
         <h1 class="mt-5 text-3xl sm:text-4xl">Booking received</h1>
         <p class="mt-3 text-lg text-ink-soft">Your booking number is</p>
-        <p class="mt-1 text-4xl font-extrabold tracking-wider text-night">{{ done.reference }}</p>
+        <p class="mt-2"><span class="code-chip text-3xl sm:text-4xl">{{ done.reference }}</span></p>
         <p v-if="done.estimateCents !== null" class="mt-4 text-lg">Estimated price: <strong>{{ formatKes(done.estimateCents) }}</strong></p>
         <p class="mt-2 text-sm text-ink-soft">We measure the carpets when we receive them and confirm the final price before washing.</p>
         <p class="mt-6 text-ink-soft">We will call or message you soon to confirm the day and time.</p>

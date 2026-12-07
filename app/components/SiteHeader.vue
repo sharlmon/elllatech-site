@@ -53,7 +53,7 @@ const mobileLinks = [
 </script>
 
 <template>
-  <header class="sticky top-0 z-40 border-b bg-white/90 backdrop-blur transition-shadow" :class="scrolled ? 'border-line shadow-md shadow-deep/5' : 'border-transparent'">
+  <header class="material-bar sticky top-0 z-40 border-b transition-colors" :class="scrolled ? 'border-line' : 'border-transparent'">
     <div class="wrap flex h-16 items-center justify-between gap-4">
       <NuxtLink to="/" class="flex shrink-0 items-center" aria-label="ELLLATECH Horizon Limited, home">
         <img :src="`${base}brand/ELLLATECH-logo.svg`" alt="ELLLATECH Horizon Limited" width="160" height="70" class="h-12 w-auto sm:h-14" />

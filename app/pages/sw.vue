@@ -34,7 +34,7 @@ const hatua = [
             <NuxtLink to="/" class="btn btn-outline" lang="en">Read in English</NuxtLink>
           </div>
         </div>
-        <div class="relative aspect-[4/3] overflow-hidden rounded-[2rem] rounded-tr-[7rem] shadow-xl shadow-deep/15">
+        <div class="relative aspect-[4/3] overflow-hidden rounded-3xl">
           <Photo name="team-1" priority sizes="(min-width: 1024px) 50vw, 100vw" />
         </div>
       </div>
