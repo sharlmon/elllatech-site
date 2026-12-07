@@ -45,6 +45,33 @@ NUXT_PUBLIC_WHATSAPP_NUMBER=+2547XXXXXXXX
 `HOST=127.0.0.1` keeps the app off the internet; only Caddy talks to it. `TRUST_PROXY=1` is right
 only because Caddy runs on the same machine.
 
+### M-Pesa for the shop (optional)
+
+Without these the shop still works, with "pay when I collect" only. Add them to the same file:
+
+```ini
+MPESA_ENV=sandbox                      # production once Safaricom approves the app
+MPESA_CONSUMER_KEY=...                 # from the app on developer.safaricom.co.ke
+MPESA_CONSUMER_SECRET=...
+MPESA_SHORTCODE=174379                 # paybill number, or the till's store number
+MPESA_PASSKEY=...                      # the Lipa na M-Pesa Online passkey Safaricom sends
+MPESA_TRANSACTION_TYPE=CustomerBuyGoodsOnline   # for a till; leave out for a paybill
+MPESA_PARTY_B=123456                   # the till number (paybill: leave out)
+MPESA_CALLBACK_BASE=https://the-domain
+MPESA_CALLBACK_SECRET=                 # run: openssl rand -hex 32
+```
+
+- The callback address is `MPESA_CALLBACK_BASE/api/mpesa/callback/<secret>`. It is sent to
+  Safaricom with each prompt; nothing to register by hand. Keep the secret out of logs and chats;
+  if it leaks, set a new one and restart.
+- Caddy must not log full request paths for `/api/mpesa/*` (the secret is in the path). The site
+  block in section 5 does not turn on access logs; keep it that way, or filter that path.
+- Test in the sandbox first with Safaricom's test numbers, then switch `MPESA_ENV=production` with
+  the live keys. Prompts must be whole shillings, so product prices are whole shillings.
+- Check daily in the staff Orders screen for "money to check". Those are payments M-Pesa reported
+  that we could not confirm, money for cancelled orders, or amounts that differ. Compare with the
+  till or paybill statement on the M-Pesa portal before marking them checked.
+
 ## 4. systemd service
 
 `/etc/systemd/system/elllatech.service`:

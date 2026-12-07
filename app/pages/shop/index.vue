@@ -106,6 +106,19 @@ async function placeOrder() {
 const whatsappAsk = 'Hello ELLLATECH, which phone and computer accessories do you have in stock?'
 const field = 'mt-1 block w-full rounded-xl border border-field bg-white px-4 py-3 text-night outline-none focus:border-deep focus:ring-2 focus:ring-soft/40'
 const scrollToCheckout = () => document.getElementById('checkout')?.scrollIntoView({ behavior: 'smooth' })
+
+// The phone bar that jumps to the order hides while the order itself is on screen.
+const checkoutVisible = ref(false)
+let observer: IntersectionObserver | undefined
+watch(state, async s => {
+  if (s !== 'ok' || observer) return
+  await nextTick()
+  const el = document.getElementById('checkout')
+  if (!el) return
+  observer = new IntersectionObserver(([entry]) => { checkoutVisible.value = !!entry?.isIntersecting })
+  observer.observe(el)
+})
+onBeforeUnmount(() => observer?.disconnect())
 </script>
 
 <template>
@@ -229,7 +242,7 @@ const scrollToCheckout = () => document.getElementById('checkout')?.scrollIntoVi
     </section>
 
     <!-- Phones: a bar to jump to the order, above the Call and WhatsApp bar -->
-    <div v-if="online && count > 0" class="fixed inset-x-3 bottom-20 z-30 lg:hidden">
+    <div v-if="online && count > 0 && !checkoutVisible" class="fixed inset-x-3 bottom-20 z-30 lg:hidden">
       <button type="button" class="btn btn-primary w-full !py-3.5 shadow-lg shadow-night/20" @click="scrollToCheckout">
         View order · {{ count }} {{ count === 1 ? 'item' : 'items' }} · {{ formatKes(totalCents) }}
       </button>

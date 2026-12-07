@@ -122,7 +122,7 @@ const field = 'mt-1 block w-full rounded-xl border border-field bg-white px-3 py
 
     <p v-if="!products.length && !error" class="mt-10 text-ink-soft">No products yet.<template v-if="isAdmin"> Add the first one.</template></p>
 
-    <ul class="mt-5 overflow-hidden rounded-3xl bg-white ring-1 ring-line">
+    <ul v-if="products.length" class="mt-5 overflow-hidden rounded-3xl bg-white ring-1 ring-line">
       <li v-for="(p, i) in products" :key="p.id" class="flex flex-wrap items-center gap-3 px-4 py-4 sm:px-5" :class="[i > 0 ? 'border-t border-line' : '', p.active ? '' : 'opacity-60']">
         <div class="min-w-0 flex-1">
           <p class="font-bold text-night">{{ p.name }} <span v-if="!p.active" class="ml-1 rounded-full bg-gray-100 px-2 py-0.5 text-xs font-bold text-gray-700">Hidden</span></p>

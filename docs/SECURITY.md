@@ -9,7 +9,9 @@ Keep this file current when a decision changes.
   device make and model and what is wrong with it. This is personal
   data under the Kenya Data Protection Act 2019.
 - **Staff:** username, a scrypt password hash, sign-in times.
-- No payment details, ID numbers or M-Pesa data. Prices are whole cents in integers.
+- **Shop orders:** name, phone number, what was bought. M-Pesa prompts and Safaricom's callback
+  bodies (phone number, amount, receipt code). No card details, PINs or ID numbers ever reach us:
+  the customer types the M-Pesa PIN on their own phone. Money is whole cents in integers.
 
 ## Decisions
 
@@ -76,6 +78,27 @@ Keep this file current when a decision changes.
 - SQLite with only bound parameters (no SQL built from input). Search text is escaped for `LIKE`.
 - The file lives in `DATA_DIR`, outside the web root, readable only by the service user.
 
+**Shop and M-Pesa** (`server/utils/shop.ts`, `server/utils/mpesa.ts`)
+- Prices and stock come from the database at the moment of ordering; the browser sends only product
+  ids and quantities. Stock is held when the order is placed and put back on cancel or expiry.
+- An order is marked paid only when our own STK Query to Safaricom (over our authenticated outbound
+  connection) says the prompt was paid, for the amount we asked for in that prompt. A callback alone
+  never marks anything paid.
+- The callback is only reachable at a secret address (32+ random characters, compared in constant
+  time); anything else is a plain 404 and is logged. Bodies are capped at 20 KB, stored as received
+  (`mpesa_callbacks`, append-only) and deduplicated by checkout id.
+- Money that does not add up waits for a person (`needs_review`): a payment we could not confirm,
+  money for a cancelled order, more than the total, a different amount, a repeated receipt. Orders
+  with a payment we could not confirm are never cancelled automatically.
+- `payments`, `order_events`, `stock_movements` and `mpesa_callbacks` are append-only (triggers).
+  Mistakes are fixed with a new row: refunds are negative payments, recorded by admins only, after
+  the money is actually returned. An order with money in it cannot be cancelled.
+- A receipt code can be counted once (`UNIQUE`). Counter M-Pesa payments need the receipt code, and
+  staff are told to check the till statement, not the customer's phone message (fake SMS is common).
+- Prompts go only to the phone on the order, at most 3 per 10 minutes per order and 30 seconds
+  apart; the endpoints are rate limited per address.
+- Staff can only record stock arriving; prices, product details and count corrections are admin-only.
+
 ## Open items (most important first)
 
 1. **Backups.** Nothing is backed up yet. Before real bookings: a nightly `sqlite3 .backup` copy
@@ -92,7 +115,12 @@ Keep this file current when a decision changes.
    lockout is stored in the database and does survive restarts.
 7. **Real client address behind the proxy.** Set `TRUST_PROXY=1` only when a proxy on the same
    machine sets `X-Forwarded-For`; otherwise anyone could fake their address to dodge rate limits.
-8. **Dependencies.** Run `pnpm audit --prod` before each release. Nuxt was raised to 4.6.4 for
+8. **M-Pesa not yet tested against Safaricom.** The flow is covered by tests with a pretend
+   Safaricom. Before taking real money: run it in the Daraja sandbox end to end, then one small live
+   payment and one reversal.
+9. **M-Pesa callback address IPs.** Safaricom publishes the addresses callbacks come from. Adding an
+   allow-list at Caddy would be a second lock on the callback; not done because the list changes.
+10. **Dependencies.** Run `pnpm audit --prod` before each release. Nuxt was raised to 4.6.4 for
    fixes that affect the server (route rules skipped for odd letter case, encoded slashes, error
    text leaking). Still reported (7 December 2026): `tar` (high) and `minimatch` (moderate), both
    used only while building (Nitro's file tracer), not shipped in `.output/server`; `esbuild` (low,
