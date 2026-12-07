@@ -74,10 +74,13 @@ deliberately not stated until the owners confirm them.
 - `/staff/`: **Today**, what needs doing now across carpets, repairs and the shop, with today's
   takings. Each row opens the list it counts.
 - `/staff/carpets/`, `/staff/repairs/`: staff see and search carpet bookings and repairs, move them along, send repair
-  quotes, set prices, add notes and send the customer a WhatsApp update. Admins also set carpet prices.
+  quotes, set prices, add notes and send the customer a WhatsApp update. They take payment at the counter
+  (cash or M-Pesa to the till, with its receipt code) and see what is still owed; admins record refunds
+  and set carpet prices. The customer's tracking page shows what they have paid.
 - `/staff/orders/` and `/staff/products/`: shop orders (take payment at the counter, check M-Pesa,
   money to check, refunds for admins) and products (staff add stock; admins add products and prices).
-- `/staff/reports/` (admins): shop takings by method and by day, finished carpet and repair work,
+- `/staff/reports/` (admins): takings for the whole business (shop, carpet wash, repairs) by method
+  and by day, finished carpet and repair work,
   best sellers, which QR posters bring customers, and a CSV of payments for the accountant.
 
 This part needs the Node server (`pnpm build`, SQLite file in `DATA_DIR`), not GitHub Pages. On

@@ -99,6 +99,16 @@ Keep this file current when a decision changes.
   apart; the endpoints are rate limited per address.
 - Staff can only record stock arriving; prices, product details and count corrections are admin-only.
 
+**Carpet and repair payments** (`server/utils/payments.ts`)
+- Money taken at the counter for a carpet wash or a repair is a row in `job_payments`, append-only
+  (triggers), tied to exactly one job (CHECK), with the staff member who took it. Whole shillings only.
+- Counter M-Pesa needs the receipt code; a code is counted once across the whole business (shop
+  orders, carpets and repairs).
+- Refunds are negative rows, admin-only (checked on the server, refusals logged), never more than was
+  paid. A job with money in it cannot be cancelled until it is refunded; a cancelled job takes no money.
+- Recording is rate limited (60 per 10 minutes) and logged. Customers see the amount paid, never who
+  took it or the receipt codes.
+
 **Reports** (`server/utils/reports.ts`)
 - Today is for all staff; reports and the payments CSV are admin-only, checked on the server.
 - The CSV export is rate limited (10 per 10 minutes), logged with who and which period, never
