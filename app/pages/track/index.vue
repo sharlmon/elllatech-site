@@ -31,7 +31,7 @@ const field = 'mt-1 block w-full rounded-xl border border-field bg-white px-4 py
 <template>
   <div class="bg-mist">
     <section class="wrap max-w-md pb-16 pt-10 sm:pt-14">
-      <h1 class="text-4xl !font-extrabold">Track your booking</h1>
+      <h1 class="text-4xl">Track your booking</h1>
       <template v-if="online">
         <p class="mt-3 text-ink-soft">Enter the number we gave you (CW for a carpet wash, RP for a repair, SH for a shop order) and the phone number you used.</p>
         <form class="mt-6 space-y-4 rounded-3xl bg-white p-6 shadow-sm" novalidate @submit.prevent="find">

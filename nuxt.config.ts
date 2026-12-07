@@ -69,7 +69,9 @@ export default defineNuxtConfig({
     '/**': { headers: securityHeaders },
     '/api/**': { headers: { 'cache-control': 'no-store' } },
     '/track/**': { ssr: false, headers: { 'x-robots-tag': 'noindex' } },
-    '/staff/**': { ssr: false, headers: { 'x-robots-tag': 'noindex' } }
+    '/staff/**': { ssr: false, headers: { 'x-robots-tag': 'noindex' } },
+    // The Kiswahili page was removed; old links land on the home page.
+    '/sw/': { redirect: baseURL }
   },
   nitro: {
     prerender: {

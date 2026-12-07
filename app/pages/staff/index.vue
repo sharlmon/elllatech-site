@@ -116,7 +116,7 @@ const METHOD_TEXT: Record<string, string> = { mpesa_prompt: 'M-Pesa prompts', mp
         </div>
         <div class="rounded-3xl bg-night p-5 text-white">
           <h2 class="text-lg !text-white">Takings today</h2>
-          <p class="mt-1 text-3xl font-extrabold">{{ formatKes(t.takingsToday.totalCents) }}</p>
+          <p class="mt-1 text-3xl font-semibold">{{ formatKes(t.takingsToday.totalCents) }}</p>
           <dl class="mt-2 space-y-1 text-sm">
             <div v-for="m in t.takingsToday.byMethod" :key="m.method" class="flex justify-between"><dt class="text-lavender">{{ METHOD_TEXT[m.method] ?? m.method }} ({{ m.count }})</dt><dd class="font-semibold">{{ formatKes(m.cents) }}</dd></div>
           </dl>

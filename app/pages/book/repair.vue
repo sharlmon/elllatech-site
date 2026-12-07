@@ -128,7 +128,7 @@ const devices = [
       <!-- Form -->
       <template v-else>
         <Breadcrumbs :items="[{ label: 'ICT accessories and repairs', to: '/services/ict/' }, { label: 'Book a repair' }]" />
-        <h1 class="mt-4 text-4xl !font-extrabold sm:text-5xl">Book a repair</h1>
+        <h1 class="mt-4 text-4xl sm:text-5xl">Book a repair</h1>
         <p class="mt-3 text-lg text-ink-soft">Tell us what is wrong. We check the device, send you a quote, and only repair it once you say yes.</p>
         <p lang="sw" class="mt-1 text-ink-soft">Tuambie tatizo. Tutakupa bei kabla ya kutengeneza.</p>
 

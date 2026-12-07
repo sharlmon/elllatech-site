@@ -5,15 +5,14 @@ const open = ref(false)
 const route = useRoute()
 const base = useRuntimeConfig().app.baseURL
 
-// Close the menu whenever the visitor moves to another page.
+// Close the menu whenever the visitor moves to another page, and with Escape.
 watch(() => route.fullPath, () => (open.value = false))
 
-// A soft shadow appears once the page has been scrolled.
-const scrolled = ref(false)
 // Pressing "/" anywhere (outside a text box) opens the search page.
 const router = useRouter()
 onMounted(() => {
   const key = (e: KeyboardEvent) => {
+    if (e.key === 'Escape') open.value = false
     const t = e.target as HTMLElement | null
     if (e.key !== '/' || e.metaKey || e.ctrlKey || t?.closest('input, textarea, select, [contenteditable]')) return
     e.preventDefault()
@@ -21,13 +20,6 @@ onMounted(() => {
   }
   window.addEventListener('keydown', key)
   onBeforeUnmount(() => window.removeEventListener('keydown', key))
-})
-
-onMounted(() => {
-  const update = () => (scrolled.value = window.scrollY > 8)
-  update()
-  window.addEventListener('scroll', update, { passive: true })
-  onBeforeUnmount(() => window.removeEventListener('scroll', update))
 })
 
 const links = [
@@ -38,65 +30,85 @@ const links = [
   { to: '/about/', label: 'About' },
   { to: '/contact/', label: 'Contact' }
 ]
-const mobileLinks = [
-  { to: '/help-me-choose/', label: 'Help me choose' },
-  { to: '/services/', label: 'Services' },
-  ...links.slice(0, 3),
-  { to: '/how-it-works/', label: 'How it works' },
-  ...links.slice(3),
-  { to: '/faq/', label: 'Questions' },
-  { to: '/gallery/', label: 'Gallery' },
-  { to: '/work-with-us/', label: 'Work with us' },
-  { to: '/glossary/', label: 'Glossary' },
-  { to: '/checklists/', label: 'Checklists' },
-  { to: '/sw/', label: 'Kiswahili' }
+// The phone menu: the four things people come to do as tiles, then a few plain links. Everything
+// else is in the footer and in search.
+const quick = [
+  { to: '/book/carpet/', label: 'Carpet wash', icon: 'carpet' },
+  { to: '/book/repair/', label: 'Repair', icon: 'wrench' },
+  { to: '/shop/', label: 'Shop', icon: 'bag' },
+  { to: '/track/', label: 'Track', icon: 'clock' }
 ]
+const more = [
+  { to: '/services/', label: 'Services' },
+  { to: '/pricing/', label: 'Pricing' },
+  { to: '/for-business/', label: 'For business' },
+  { to: '/about/', label: 'About' },
+  { to: '/contact/', label: 'Contact' }
+]
+// Only the closest match lights up: on /services/ict/ that is Services.
+const isCurrent = (to: string) => route.path === to || (to !== '/' && route.path.startsWith(to))
 </script>
 
 <template>
-  <header class="material-bar sticky top-0 z-40 border-b transition-colors" :class="scrolled ? 'border-line' : 'border-transparent'">
-    <div class="wrap flex h-16 items-center justify-between gap-4">
+  <header class="site-header material-bar">
+    <div class="wrap site-header__inner">
       <NuxtLink to="/" class="flex shrink-0 items-center" aria-label="ELLLATECH Horizon Limited, home">
-        <img :src="`${base}brand/ELLLATECH-logo.svg`" alt="ELLLATECH Horizon Limited" width="160" height="70" class="h-12 w-auto sm:h-14" />
+        <img :src="`${base}brand/ELLLATECH-logo.svg`" alt="ELLLATECH Horizon Limited" width="160" height="70" class="h-12 w-auto sm:h-[3.4rem]" />
       </NuxtLink>
 
-      <nav class="hidden items-center gap-0.5 lg:flex" aria-label="Main">
+      <nav class="hidden items-center gap-1 xl:flex" aria-label="Main">
         <div class="group relative">
-          <NuxtLink to="/services/" class="flex items-center gap-1 rounded-full px-4 py-2 font-semibold text-deep hover:bg-mist">
+          <NuxtLink to="/services/" class="nav-pill !flex items-center gap-1" :class="{ 'nav-pill--active': isCurrent('/services/') }">
             Services <Icon name="chevron" :size="16" class="transition group-hover:rotate-180 group-focus-within:rotate-180" />
           </NuxtLink>
           <div class="invisible absolute left-1/2 top-full z-50 w-[22rem] -translate-x-1/2 pt-2 opacity-0 transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-            <div class="rounded-3xl border border-line bg-white p-2 shadow-xl shadow-deep/10">
-              <NuxtLink v-for="s in SERVICES" :key="s.slug" :to="`/services/${s.slug}/`" class="flex items-center gap-3 rounded-2xl p-3 hover:bg-mist">
-                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl" :class="s.tile === 'tr' ? 'bg-horizon text-night' : s.tile === 'bl' ? 'bg-deep text-white' : 'bg-soft text-night'"><Icon :name="s.icon" :size="22" /></span>
-                <span><span class="block font-bold text-night">{{ s.name }}</span><span class="block text-sm text-ink-soft">{{ s.summary }}</span></span>
+            <div class="rounded-2xl border border-line bg-white p-2 shadow-[0_18px_55px_rgb(11_37_69/12%)]">
+              <NuxtLink v-for="s in SERVICES" :key="s.slug" :to="`/services/${s.slug}/`" class="flex items-center gap-3 rounded-xl p-3 hover:bg-grouped">
+                <span class="kpi-icon"><Icon :name="s.icon" :size="21" /></span>
+                <span><span class="block font-semibold text-night">{{ s.name }}</span><span class="block text-sm text-ink-soft">{{ s.summary }}</span></span>
               </NuxtLink>
-              <NuxtLink to="/services/" class="mt-1 flex items-center gap-2 rounded-2xl px-3 py-3 font-bold text-deep hover:bg-mist">All services <Icon name="arrow" :size="16" /></NuxtLink>
+              <NuxtLink to="/services/" class="mt-1 flex items-center gap-2 rounded-xl px-3 py-3 font-semibold text-deep hover:bg-grouped">All services <Icon name="arrow" :size="16" /></NuxtLink>
             </div>
           </div>
         </div>
-        <NuxtLink v-for="l in links" :key="l.to" :to="l.to" class="rounded-full px-4 py-2 font-semibold text-deep hover:bg-mist">{{ l.label }}</NuxtLink>
-        <NuxtLink to="/search/" class="ml-1 flex h-10 w-10 items-center justify-center rounded-full text-deep hover:bg-mist" aria-label="Search" title="Search (press /)"><Icon name="search" :size="21" /></NuxtLink>
-        <NuxtLink to="/quote/" class="btn btn-primary ml-1 !min-h-0 !py-2">Get a quote</NuxtLink>
+        <NuxtLink v-for="l in links" :key="l.to" :to="l.to" class="nav-pill" :class="{ 'nav-pill--active': isCurrent(l.to) }">{{ l.label }}</NuxtLink>
       </nav>
 
-      <NuxtLink to="/search/" class="ml-auto flex h-11 w-11 items-center justify-center rounded-full text-deep hover:bg-mist lg:hidden" aria-label="Search"><Icon name="search" :size="23" /></NuxtLink>
-      <button
-        type="button"
-        class="-ml-3 flex h-11 w-11 items-center justify-center rounded-full text-deep hover:bg-mist lg:hidden"
-        :aria-expanded="open"
-        aria-controls="mobile-menu"
-        :aria-label="open ? 'Close menu' : 'Open menu'"
-        @click="open = !open"
-      >
-        <Icon :name="open ? 'close' : 'menu'" :size="26" />
-      </button>
+      <div class="flex items-center gap-2">
+        <NuxtLink to="/search/" class="menu-toggle hover:bg-grouped" aria-label="Search" title="Search (press /)"><Icon name="search" :size="20" /></NuxtLink>
+        <NuxtLink to="/track/" class="btn btn-outline hidden !min-h-0 !py-2 md:inline-flex">Track</NuxtLink>
+        <NuxtLink to="/quote/" class="btn btn-primary hidden !min-h-0 !py-2 sm:inline-flex">Get a quote</NuxtLink>
+        <button
+          type="button"
+          class="menu-toggle xl:hidden"
+          :aria-expanded="open"
+          aria-controls="mobile-menu"
+          :aria-label="open ? 'Close menu' : 'Open menu'"
+          @click="open = !open"
+        >
+          <Icon :name="open ? 'close' : 'menu'" :size="22" />
+        </button>
+      </div>
     </div>
 
-    <nav v-show="open" id="mobile-menu" class="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-line bg-white lg:hidden" aria-label="Main">
-      <div class="wrap flex flex-col gap-1 py-3">
-        <NuxtLink v-for="l in mobileLinks" :key="l.to" :to="l.to" class="rounded-xl px-3 py-3 text-lg font-semibold text-deep active:bg-mist">{{ l.label }}</NuxtLink>
-        <NuxtLink to="/quote/" class="btn btn-primary mt-2">Get a quote</NuxtLink>
+    <nav v-show="open" id="mobile-menu" class="max-h-[calc(100svh-78px)] overflow-y-auto border-t border-line bg-white xl:hidden" aria-label="Main">
+      <div class="wrap max-w-xl py-4">
+        <ul class="grid grid-cols-2 gap-2">
+          <li v-for="q in quick" :key="q.to">
+            <NuxtLink :to="q.to" class="flex min-h-[5.5rem] flex-col justify-center gap-2 rounded-2xl bg-grouped px-4 py-3 font-semibold text-night active:bg-mist" :class="{ 'ring-2 ring-deep': isCurrent(q.to) }">
+              <span class="kpi-icon bg-white"><Icon :name="q.icon" :size="20" /></span>{{ q.label }}
+            </NuxtLink>
+          </li>
+        </ul>
+        <ul class="mt-3 divide-y divide-line">
+          <li v-for="l in more" :key="l.to">
+            <NuxtLink :to="l.to" class="flex min-h-12 items-center justify-between px-1 text-lg font-medium" :class="isCurrent(l.to) ? 'text-deep' : 'text-night'">
+              {{ l.label }}<Icon name="chevron-right" :size="18" class="text-ink-soft" />
+            </NuxtLink>
+          </li>
+        </ul>
+        <!-- On phones the bar at the bottom of the screen already has "Get a quote". -->
+        <NuxtLink to="/quote/" class="btn btn-primary mt-4 hidden w-full md:flex">Get a quote <Icon name="arrow-up-right" :size="18" /></NuxtLink>
       </div>
     </nav>
   </header>

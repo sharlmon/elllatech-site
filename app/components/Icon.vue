@@ -108,5 +108,82 @@ defineProps<{ name: string; size?: number; label?: string }>()
     <template v-else-if="name === 'plus'">
       <path d="M12 5v14M5 12h14" />
     </template>
+    <!-- arrow pointing up and right: goes somewhere -->
+    <template v-else-if="name === 'arrow-up-right'">
+      <path d="M7 17L17 7M9 7h8v8" />
+    </template>
+    <template v-else-if="name === 'arrow-left'">
+      <path d="M19 12H5M11 6l-6 6 6 6" />
+    </template>
+    <template v-else-if="name === 'arrow-right'">
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </template>
+    <!-- price tag -->
+    <template v-else-if="name === 'tag'">
+      <path d="M3.5 12.2V4.5a1 1 0 011-1h7.7l8.3 8.3a1.5 1.5 0 010 2.1l-6.1 6.1a1.5 1.5 0 01-2.1 0z" />
+      <circle cx="8" cy="8" r="1.4" />
+    </template>
+    <!-- open book -->
+    <template v-else-if="name === 'book'">
+      <path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13" />
+    </template>
+    <!-- circled i -->
+    <template v-else-if="name === 'info'">
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 11v5.5M12 7.8h.01" />
+    </template>
+    <!-- circled question mark -->
+    <template v-else-if="name === 'question'">
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M9.6 9.5a2.5 2.5 0 014.8 1c0 1.7-2.4 2.2-2.4 3.7M12 17h.01" />
+    </template>
+    <!-- picture -->
+    <template v-else-if="name === 'image'">
+      <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" />
+      <circle cx="9" cy="10" r="1.6" />
+      <path d="M20.5 16l-5-5-9 8.5" />
+    </template>
+    <!-- two people -->
+    <template v-else-if="name === 'users'">
+      <circle cx="9" cy="8.5" r="3.2" />
+      <path d="M3.5 19c.6-3 2.8-4.7 5.5-4.7s4.9 1.7 5.5 4.7M15.5 5.6a3.2 3.2 0 010 5.8M17.5 14.6c1.6.6 2.7 2.1 3 4.4" />
+    </template>
+    <!-- checklist -->
+    <template v-else-if="name === 'list'">
+      <path d="M10 7h10M10 12h10M10 17h10M4 7l1.2 1.2L7.5 6M4 12l1.2 1.2L7.5 11M4 17l1.2 1.2L7.5 16" />
+    </template>
+    <!-- globe: languages -->
+    <template v-else-if="name === 'globe'">
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M3.5 12h17M12 3.5c2.3 2.4 3.4 5.2 3.4 8.5s-1.1 6.1-3.4 8.5c-2.3-2.4-3.4-5.2-3.4-8.5S9.7 5.9 12 3.5z" />
+    </template>
+    <!-- house -->
+    <template v-else-if="name === 'home'">
+      <path d="M4 10.5L12 4l8 6.5V19a1 1 0 01-1 1h-4.5v-5.5h-5V20H5a1 1 0 01-1-1z" />
+    </template>
+    <!-- bar chart -->
+    <template v-else-if="name === 'chart'">
+      <path d="M4 20h16M7 16.5v-5M12 16.5V7M17 16.5v-8" />
+    </template>
+    <!-- box: products -->
+    <template v-else-if="name === 'box'">
+      <path d="M12 3.5l8 4v9l-8 4-8-4v-9zM4 7.5l8 4 8-4M12 11.5v9" />
+    </template>
+    <!-- sliders: settings and prices -->
+    <template v-else-if="name === 'settings'">
+      <path d="M5 7h8M17 7h2M5 17h2M11 17h8M15 5v4M9 15v4" />
+    </template>
+    <!-- door with arrow: sign out -->
+    <template v-else-if="name === 'logout'">
+      <path d="M14 4.5H6.5a1 1 0 00-1 1v13a1 1 0 001 1H14M10.5 12H20M16.5 8.5L20 12l-3.5 3.5" />
+    </template>
+    <!-- receipt: orders -->
+    <template v-else-if="name === 'receipt'">
+      <path d="M6 3.5h12v17l-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3-2 1.3zM9 8h6M9 11.5h6M9 15h3.5" />
+    </template>
+    <template v-else-if="name === 'user'">
+      <circle cx="12" cy="8.5" r="3.7" />
+      <path d="M4.8 20c.8-3.6 3.6-5.6 7.2-5.6s6.4 2 7.2 5.6" />
+    </template>
   </svg>
 </template>

@@ -92,7 +92,7 @@ const field = 'mt-1 block w-full rounded-xl border border-field bg-white px-3 py
         <div class="mt-3 grid gap-4 md:grid-cols-[1fr_1.2fr]">
           <div class="rounded-3xl bg-night p-5 text-white sm:p-6">
             <h2 class="text-lg !text-white">Takings</h2>
-            <p class="mt-1 text-4xl font-extrabold">{{ formatKes(report.takings.totalCents) }}</p>
+            <p class="mt-1 text-4xl font-semibold">{{ formatKes(report.takings.totalCents) }}</p>
             <dl class="mt-3 space-y-1 text-sm">
               <div class="flex justify-between"><dt class="text-lavender">Shop</dt><dd class="font-semibold">{{ formatKes(report.takings.byLine.shop) }}</dd></div>
               <div class="flex justify-between"><dt class="text-lavender">Carpet wash</dt><dd class="font-semibold">{{ formatKes(report.takings.byLine.carpet) }}</dd></div>

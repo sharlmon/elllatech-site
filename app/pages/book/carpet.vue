@@ -152,7 +152,7 @@ const field = 'mt-1 block w-full rounded-xl border border-field bg-white px-4 py
       <!-- Form -->
       <template v-else>
         <Breadcrumbs :items="[{ label: 'Laundry and carpet wash', to: '/services/laundry/' }, { label: 'Book a carpet wash' }]" />
-        <h1 class="mt-4 text-4xl !font-extrabold sm:text-5xl">Book a carpet wash</h1>
+        <h1 class="mt-4 text-4xl sm:text-5xl">Book a carpet wash</h1>
         <p class="mt-3 text-lg text-ink-soft">Tell us your carpet sizes and when suits you. It takes about a minute.</p>
         <p lang="sw" class="mt-1 text-ink-soft">Weka saizi za zulia lako na siku unayopenda.</p>
 
@@ -240,7 +240,7 @@ const field = 'mt-1 block w-full rounded-xl border border-field bg-white px-4 py
             <div class="flex items-center justify-between gap-3">
               <div>
                 <p class="text-xs text-lavender sm:text-sm">Estimated price<template v-if="area"> · {{ area.toLocaleString('en-KE') }} sq ft</template></p>
-                <p class="text-lg font-extrabold leading-tight sm:text-3xl">
+                <p class="text-lg font-semibold leading-tight sm:text-3xl">
                   <template v-if="estimate !== null">{{ formatKes(estimate) }}</template>
                   <template v-else-if="online && rates && rates.rateCentsPerSqft === null">We confirm the price</template>
                   <template v-else-if="!online">We confirm the price</template>

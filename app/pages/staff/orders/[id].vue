@@ -154,7 +154,7 @@ const field = 'mt-1 block w-full rounded-xl border border-field bg-white px-3 py
             <li v-for="i in o.items" :key="i.productId" class="flex justify-between gap-3 text-night"><span>{{ i.quantity }} × {{ i.name }}</span><span class="font-semibold">{{ formatKes(i.unitPriceCents * i.quantity) }}</span></li>
           </ul>
           <div class="mt-3 space-y-1 border-t border-line pt-3">
-            <p class="flex justify-between text-lg font-extrabold text-night"><span>Total</span><span>{{ formatKes(o.totalCents) }}</span></p>
+            <p class="flex justify-between text-lg font-semibold text-night"><span>Total</span><span>{{ formatKes(o.totalCents) }}</span></p>
             <p class="flex justify-between text-ink-soft"><span>Paid</span><span>{{ formatKes(o.paidCents) }}</span></p>
             <p v-if="owed !== 0" class="flex justify-between font-bold" :class="owed > 0 ? 'text-night' : 'text-amber-900'"><span>{{ owed > 0 ? 'Still to pay' : 'Paid too much' }}</span><span>{{ formatKes(Math.abs(owed)) }}</span></p>
           </div>
