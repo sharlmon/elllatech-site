@@ -46,7 +46,6 @@ const steps = [
           <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-semibold">
             <NuxtLink to="/help-me-choose/" class="text-deep underline decoration-soft decoration-2 underline-offset-4">Help me choose</NuxtLink>
             <NuxtLink to="/track/" class="text-deep underline decoration-soft decoration-2 underline-offset-4">Track a booking or order</NuxtLink>
-            <NuxtLink to="/sw/" lang="sw" hreflang="sw" class="text-deep underline decoration-soft decoration-2 underline-offset-4">Soma kwa Kiswahili</NuxtLink>
           </p>
         </div>
         <HubChoices />

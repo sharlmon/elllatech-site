@@ -40,8 +40,6 @@ usePageSeo(
 
       <p class="mt-8 text-center text-sm text-ink-soft">
         <NuxtLink to="/" class="font-semibold text-deep underline underline-offset-4">See our full website</NuxtLink>
-        <span aria-hidden="true"> · </span>
-        <NuxtLink to="/sw/" lang="sw" class="font-semibold text-deep underline underline-offset-4">Kiswahili</NuxtLink>
       </p>
     </section>
   </div>

@@ -30,21 +30,20 @@ const links = [
   { to: '/about/', label: 'About' },
   { to: '/contact/', label: 'Contact' }
 ]
-const mobileLinks = [
-  { to: '/help-me-choose/', label: 'Help me choose', icon: 'check' },
-  { to: '/services/', label: 'Services', icon: 'digital' },
+// The phone menu: the four things people come to do as tiles, then a few plain links. Everything
+// else is in the footer and in search.
+const quick = [
+  { to: '/book/carpet/', label: 'Carpet wash', icon: 'carpet' },
+  { to: '/book/repair/', label: 'Repair', icon: 'wrench' },
   { to: '/shop/', label: 'Shop', icon: 'bag' },
-  { to: '/track/', label: 'Track a booking or order', icon: 'clock' },
-  { to: '/for-business/', label: 'For business', icon: 'chart' },
-  { to: '/pricing/', label: 'Pricing', icon: 'tag' },
-  { to: '/how-it-works/', label: 'How it works', icon: 'list' },
-  { to: '/guides/', label: 'Guides', icon: 'book' },
-  { to: '/about/', label: 'About', icon: 'info' },
-  { to: '/contact/', label: 'Contact', icon: 'phone' },
-  { to: '/faq/', label: 'Questions', icon: 'question' },
-  { to: '/gallery/', label: 'Gallery', icon: 'image' },
-  { to: '/work-with-us/', label: 'Work with us', icon: 'users' },
-  { to: '/sw/', label: 'Kiswahili', icon: 'globe' }
+  { to: '/track/', label: 'Track', icon: 'clock' }
+]
+const more = [
+  { to: '/services/', label: 'Services' },
+  { to: '/pricing/', label: 'Pricing' },
+  { to: '/for-business/', label: 'For business' },
+  { to: '/about/', label: 'About' },
+  { to: '/contact/', label: 'Contact' }
 ]
 // Only the closest match lights up: on /services/ict/ that is Services.
 const isCurrent = (to: string) => route.path === to || (to !== '/' && route.path.startsWith(to))
@@ -93,13 +92,23 @@ const isCurrent = (to: string) => route.path === to || (to !== '/' && route.path
     </div>
 
     <nav v-show="open" id="mobile-menu" class="max-h-[calc(100svh-78px)] overflow-y-auto border-t border-line bg-white xl:hidden" aria-label="Main">
-      <div class="wrap grid gap-1 py-3 sm:grid-cols-2">
-        <NuxtLink v-for="l in mobileLinks" :key="l.to" :to="l.to" class="sheet-link" :aria-current="isCurrent(l.to) ? 'page' : undefined">
-          <span class="sheet-icon"><Icon :name="l.icon" :size="21" /></span>
-          <span>{{ l.label }}</span>
-          <Icon name="chevron-right" :size="18" class="text-ink-soft" />
-        </NuxtLink>
-        <NuxtLink to="/quote/" class="btn btn-primary mt-2 sm:col-span-2">Get a quote <Icon name="arrow-up-right" :size="18" /></NuxtLink>
+      <div class="wrap max-w-xl py-4">
+        <ul class="grid grid-cols-2 gap-2">
+          <li v-for="q in quick" :key="q.to">
+            <NuxtLink :to="q.to" class="flex min-h-[5.5rem] flex-col justify-center gap-2 rounded-2xl bg-grouped px-4 py-3 font-semibold text-night active:bg-mist" :class="{ 'ring-2 ring-deep': isCurrent(q.to) }">
+              <span class="kpi-icon bg-white"><Icon :name="q.icon" :size="20" /></span>{{ q.label }}
+            </NuxtLink>
+          </li>
+        </ul>
+        <ul class="mt-3 divide-y divide-line">
+          <li v-for="l in more" :key="l.to">
+            <NuxtLink :to="l.to" class="flex min-h-12 items-center justify-between px-1 text-lg font-medium" :class="isCurrent(l.to) ? 'text-deep' : 'text-night'">
+              {{ l.label }}<Icon name="chevron-right" :size="18" class="text-ink-soft" />
+            </NuxtLink>
+          </li>
+        </ul>
+        <!-- On phones the bar at the bottom of the screen already has "Get a quote". -->
+        <NuxtLink to="/quote/" class="btn btn-primary mt-4 hidden w-full md:flex">Get a quote <Icon name="arrow-up-right" :size="18" /></NuxtLink>
       </div>
     </nav>
   </header>

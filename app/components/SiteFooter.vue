@@ -74,7 +74,6 @@ const columns = [
           <NuxtLink to="/privacy/" class="hover:text-deep">Privacy</NuxtLink>
           <NuxtLink to="/credits/" class="hover:text-deep">Photo credits</NuxtLink>
           <NuxtLink to="/site-map/" class="hover:text-deep">All pages</NuxtLink>
-          <NuxtLink to="/sw/" lang="sw" hreflang="sw" class="hover:text-deep">Kiswahili</NuxtLink>
         </span>
       </p>
     </div>

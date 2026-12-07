@@ -91,11 +91,10 @@ blue and white. What was carried over, and how its colours were mapped:
   its lilac accent is ELLLATECH sky (#4fb3f6), used for fills and for text only on navy
   (6.68:1). Eyebrows on white are text blue (#1b66cc).
 - **Public pages:** a 78 px white header that blurs what scrolls under it, with pill links
-  (the current page outlined in blue) and a 44 px menu button; on phones a menu of rows with icon
-  tiles. The home page opens with full-width photo slides (one per line of work, dark shade,
+  (the current page outlined in blue) and a 44 px menu button. The home page opens with full-width photo slides (one per line of work, dark shade,
   sky "next step" pill and a see-through pill, round arrow buttons and dots), then the counter
   question, photo cards, numbered steps under a blue rule, one navy band, guides, questions as
-  cards with icon tiles, and a closing photo band. The footer is white with a top rule.
+  cards with icon tiles, and a closing photo band. The footer is white with a top rule. The phone menu is short: four tiles (carpet wash, repair, shop, track), five plain links and "Get a quote"; everything else is in the footer and search.
 - **Staff:** a navy sidebar (266 px, slides in on phones) grouped as Work, Shop and Business, the
   current page marked with a sky bar; a slim white bar with who is signed in; pages on the pale
   band. Sign in is a split card with a photograph.
