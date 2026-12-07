@@ -3,7 +3,6 @@ import { SERVICES } from '~/data/services'
 
 const open = ref(false)
 const route = useRoute()
-const base = useRuntimeConfig().app.baseURL
 
 // Close the menu whenever the visitor moves to another page, and with Escape.
 watch(() => route.fullPath, () => (open.value = false))
@@ -53,7 +52,7 @@ const isCurrent = (to: string) => route.path === to || (to !== '/' && route.path
   <header class="site-header material-bar">
     <div class="wrap site-header__inner">
       <NuxtLink to="/" class="flex shrink-0 items-center" aria-label="ELLLATECH Horizon Limited, home">
-        <img :src="`${base}brand/ELLLATECH-logo.svg`" alt="ELLLATECH Horizon Limited" width="160" height="70" class="h-12 w-auto sm:h-[3.4rem]" />
+        <BrandLogo />
       </NuxtLink>
 
       <nav class="hidden items-center gap-1 xl:flex" aria-label="Main">

@@ -235,7 +235,7 @@ const field = 'mt-1 block w-full rounded-xl border border-field bg-white px-4 py
           </fieldset>
 
           <!-- Estimate and send -->
-          <div class="sticky bottom-[4.25rem] z-10 rounded-2xl bg-night px-4 py-3 text-white shadow-xl sm:bottom-4 sm:rounded-3xl sm:p-6">
+          <div class="sticky bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-10 rounded-2xl bg-night px-4 py-3 text-white shadow-xl sm:bottom-4 sm:rounded-3xl sm:p-6">
             <div class="flex items-center justify-between gap-3">
               <div>
                 <p class="text-xs text-lavender sm:text-sm">Estimated price<template v-if="area"> · {{ area.toLocaleString('en-KE') }} sq ft</template></p>

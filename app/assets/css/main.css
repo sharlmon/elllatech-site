@@ -470,7 +470,11 @@
     padding-inline: 14px;
   }
   .app-content {
-    padding: 1.25rem 0.9rem 3rem;
+    padding: 1rem 1rem 3rem;
+  }
+  /* The workspace sets the side margins; pages inside it do not add their own. */
+  .app-content .wrap {
+    padding-inline: 0;
   }
   @media (min-width: 861px) {
     .app-sidebar {

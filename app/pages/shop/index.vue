@@ -241,7 +241,7 @@ onBeforeUnmount(() => observer?.disconnect())
     </section>
 
     <!-- Phones: a bar to jump to the order, above the Call and WhatsApp bar -->
-    <div v-if="online && count > 0 && !checkoutVisible" class="fixed inset-x-3 bottom-20 z-30 lg:hidden">
+    <div v-if="online && count > 0 && !checkoutVisible" class="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 lg:hidden">
       <button type="button" class="btn btn-primary w-full !py-3.5 shadow-lg shadow-night/20" @click="scrollToCheckout">
         View order · {{ count }} {{ count === 1 ? 'item' : 'items' }} · {{ formatKes(totalCents) }}
       </button>

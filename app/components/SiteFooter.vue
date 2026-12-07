@@ -2,7 +2,6 @@
 import { SERVICES } from '~/data/services'
 
 const contact = useContact()
-const base = useRuntimeConfig().app.baseURL
 const year = new Date().getFullYear()
 
 const columns = [
@@ -35,7 +34,7 @@ const columns = [
   <footer class="border-t border-line bg-white text-ink-soft">
     <div class="wrap grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.5fr_1.2fr_1fr_1fr_1fr]">
       <div>
-        <img :src="`${base}brand/ELLLATECH-logo.svg`" alt="ELLLATECH Horizon Limited" width="160" height="70" class="h-14 w-auto" />
+        <BrandLogo />
         <p class="mt-4 max-w-sm">Laundry and carpet wash, fintech services, ICT accessories and repair, and digital solutions, under one name. Based in Kenya.</p>
       </div>
 
