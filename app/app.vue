@@ -8,6 +8,9 @@ const verification = String(useRuntimeConfig().public.googleVerification || '')
 const route = useRoute()
 const staffArea = computed(() => route.path.startsWith('/staff'))
 const staffSignIn = computed(() => /^\/staff\/login\/?$/.test(route.path))
+// Booking and shop pages have their own bar at the bottom (price, checkout), so the phone's
+// Call / WhatsApp / quote bar stays out of the way there.
+const ownBottomBar = computed(() => /^\/(book|shop)\//.test(route.path))
 
 useHead({ link: [{ rel: 'manifest', href: `${base}site.webmanifest` }] })
 if (verification) useSeoMeta({ googleSiteVerification: verification })
@@ -30,7 +33,7 @@ useJsonLd('organization', organizationData(site, { phone: contact.hasPhone ? con
       </main>
     </template>
     <SiteFooter v-if="!staffArea" />
-    <div v-if="!staffArea" class="print:hidden">
+    <div v-if="!staffArea && !ownBottomBar" class="print:hidden">
       <MobileActions />
     </div>
   </div>

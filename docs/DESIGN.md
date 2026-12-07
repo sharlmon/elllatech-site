@@ -97,7 +97,15 @@ blue and white. What was carried over, and how its colours were mapped:
   cards with icon tiles, and a closing photo band. The footer is white with a top rule. The phone menu is short: four tiles (carpet wash, repair, shop, track), five plain links and "Get a quote"; everything else is in the footer and search.
 - **Staff:** a navy sidebar (266 px, slides in on phones) grouped as Work, Shop and Business, the
   current page marked with a sky bar; a slim white bar with who is signed in; pages on the pale
-  band. Sign in is a split card with a photograph.
+  band. Sign in is a split card with a photograph. Today opens with four headline figures
+  (takings, jobs due, money to check, new today; money to check turns amber when there is any),
+  then the work lists, two columns on wide screens.
+- **Booking and tracking:** the carpet and repair forms go in three steps with a "Step X of 3"
+  bar; Next checks only the step on screen and moves focus to the first field that needs fixing,
+  marked with a red outline and a message under it. The last step shows a summary with Change
+  buttons. Tracking shows the job as a timeline: an icon track across the top, then each step with
+  its time, "Now" and "Next" pills, and the planned day under the step it applies to. Booking and
+  shop pages have their own bottom bar, so the "Get a quote" bar is hidden there.
 - **Kept from the review:** 17 px body in rem, field outlines at 3.65:1, press states, solid
   bars when the reader asks for less transparency, no automatic movement when they ask for
   reduced motion (the slides then stay still and pause on hover or focus anyway).

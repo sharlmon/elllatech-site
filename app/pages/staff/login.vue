@@ -1,6 +1,5 @@
 <script setup lang="ts">
 const online = useRuntimeConfig().public.bookingApi
-const base = useRuntimeConfig().app.baseURL
 const { user, load } = useStaff()
 useSeoMeta({ title: 'Staff sign in | ELLLATECH', robots: 'noindex, nofollow' })
 
@@ -40,7 +39,7 @@ const field = 'mt-1.5 block w-full rounded-[11px] border border-field bg-white p
         </div>
       </div>
       <div class="flex flex-col justify-center p-6 sm:p-10 lg:p-14">
-        <NuxtLink to="/" class="self-start" aria-label="ELLLATECH website"><img :src="`${base}brand/ELLLATECH-logo.svg`" alt="ELLLATECH Horizon Limited" width="160" height="70" class="h-12 w-auto" /></NuxtLink>
+        <NuxtLink to="/" class="self-start" aria-label="ELLLATECH website"><BrandLogo /></NuxtLink>
         <h2 class="mt-8 text-3xl !font-normal">Sign in</h2>
         <p class="mt-1 text-ink-soft">With the username and password the owner gave you.</p>
         <p v-if="!online" class="mt-6 rounded-2xl bg-grouped p-4 text-ink-soft">The staff area runs on the ELLLATECH server, not on this test site.</p>

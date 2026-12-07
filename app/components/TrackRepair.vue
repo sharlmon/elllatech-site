@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // A device repair on the customer's tracking page, where they also answer the quote.
 import { formatKes } from '~~/server/utils/pricing'
-import { SLOT_TEXT, formatDate, formatWhen } from '~/data/booking'
+import { SLOT_TEXT, formatDate } from '~/data/booking'
 import { DEVICE_TEXT, PROBLEM_TEXT, REPAIR_FLOW, repairStatusText, type QuoteResponse, type RepairStatus } from '~/data/repair'
 
 export interface TrackedRepair {
@@ -17,6 +17,16 @@ const contact = useContact()
 const text = computed(() => repairStatusText(props.repair.status, props.repair.quoteResponse))
 const stepIndex = computed(() => REPAIR_FLOW.indexOf(props.repair.status))
 const when = (status: string) => props.repair.events.find(e => e.kind === 'status' && e.status === status)?.at ?? (status === 'received' ? props.repair.events[0]?.at : undefined)
+const REPAIR_ICONS: Record<string, string> = { received: 'list', checked_in: 'phone', diagnosing: 'search', quoted: 'tag', repairing: 'wrench', ready: 'check', collected: 'bag' }
+const timeline = computed(() => REPAIR_FLOW.map(s => ({
+  key: s,
+  title: s === props.repair.status ? text.value.title : s === 'quoted' && props.repair.quoteResponse ? repairStatusText('quoted', props.repair.quoteResponse).title : repairStatusText(s).title,
+  icon: REPAIR_ICONS[s] ?? 'check',
+  at: when(s),
+  // A declined quote means the device comes back without being repaired.
+  skipped: s === 'repairing' && props.repair.quoteResponse === 'declined',
+  note: s === 'checked_in' && stepIndex.value < 1 ? `Planned: ${formatDate(props.repair.preferredDate)}, ${SLOT_TEXT[props.repair.preferredSlot]?.toLowerCase()}` : undefined
+})))
 const waiting = computed(() => props.repair.status === 'quoted' && props.repair.quoteCents !== null && props.repair.quoteResponse === null)
 
 // Declining is asked twice, so a slip of the thumb does not turn down the repair.
@@ -70,18 +80,7 @@ async function answer(decision: 'approved' | 'declined') {
     </div>
 
     <!-- Progress -->
-    <ol v-if="repair.status !== 'cancelled'" class="mt-6 rounded-3xl bg-white p-5 shadow-sm sm:p-7">
-      <li v-for="(s, i) in REPAIR_FLOW" :key="s" class="relative flex gap-4 pb-6 last:pb-0">
-        <span v-if="i < REPAIR_FLOW.length - 1" class="absolute left-[15px] top-8 h-[calc(100%-2rem)] w-0.5" :class="i < stepIndex ? 'bg-deep' : 'bg-line'" aria-hidden="true" />
-        <span class="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold" :class="i < stepIndex ? 'bg-deep text-white' : i === stepIndex ? 'bg-horizon text-night ring-4 ring-soft/30' : 'bg-mist text-ink-soft'">
-          <Icon v-if="i < stepIndex" name="check" :size="16" /><template v-else>{{ i + 1 }}</template>
-        </span>
-        <div class="pt-1">
-          <p class="font-bold" :class="i <= stepIndex ? 'text-night' : 'text-ink-soft'">{{ i === stepIndex ? text.title : repairStatusText(s).title }}</p>
-          <p v-if="i <= stepIndex && when(s)" class="text-sm text-ink-soft">{{ formatWhen(when(s)!) }}</p>
-        </div>
-      </li>
-    </ol>
+    <JobTimeline v-if="repair.status !== 'cancelled'" :steps="timeline" :current="stepIndex" />
 
     <!-- Details -->
     <dl class="mt-5 grid gap-4 rounded-3xl bg-white p-5 shadow-sm sm:grid-cols-2 sm:p-7">

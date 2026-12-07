@@ -7,6 +7,7 @@ import { formatDate } from '~/data/booking'
 useSeoMeta({ title: 'Today | ELLLATECH staff', robots: 'noindex, nofollow' })
 const user = await requireStaffPage()
 const { api } = useStaff()
+const NuxtLink = resolveComponent('NuxtLink')
 
 interface Today {
   today: string
@@ -60,24 +61,46 @@ const groups = computed(() => {
   ]
 })
 
+// The four figures across the top. Money to check turns amber when there is any.
+const headline = computed(() => {
+  const d = t.value
+  if (!d) return []
+  const due = d.carpets.dueToday + d.repairs.dueToday
+  const fresh = d.newToday.carpets + d.newToday.repairs + d.newToday.orders
+  return [
+    { label: 'Takings today', value: formatKes(d.takingsToday.totalCents), note: `${d.takingsToday.byMethod.reduce((n, m) => n + m.count, 0)} payments`, icon: 'receipt', to: '/staff/reports/', warn: false },
+    { label: 'Jobs due today', value: String(due), note: `${d.carpets.dueToday} carpet, ${d.repairs.dueToday} repair`, icon: 'clock', to: '/staff/carpets/', warn: false },
+    { label: 'Money to check', value: String(d.shop.moneyToCheck), note: d.shop.moneyToCheck ? 'Needs a person' : 'Nothing waiting', icon: 'shield', to: '/staff/orders/?status=review', warn: d.shop.moneyToCheck > 0 },
+    { label: 'New today', value: String(fresh), note: `${d.newToday.carpets} carpet, ${d.newToday.repairs} repair, ${d.newToday.orders} shop`, icon: 'plus', to: '', warn: false }
+  ]
+})
+
 const METHOD_TEXT: Record<string, string> = { mpesa_prompt: 'M-Pesa prompts', mpesa_counter: 'M-Pesa at counter', cash: 'Cash', refund: 'Refunds' }
 </script>
 
 <template>
-  <section v-if="user" class="wrap max-w-3xl py-6 sm:py-8">
+  <section v-if="user" class="wrap max-w-6xl py-6 sm:py-8">
     <h1 class="text-3xl">Today</h1>
     <p v-if="t" class="text-ink-soft">{{ formatDate(t.today) }}</p>
     <p v-if="error" role="alert" class="mt-4 rounded-xl bg-red-50 px-4 py-3 font-semibold text-red-800">{{ error }}</p>
     <p v-else-if="!t" class="mt-10 text-ink-soft">Loading...</p>
 
     <template v-if="t">
-      <!-- Money that needs a person -->
-      <NuxtLink v-if="t.shop.moneyToCheck" to="/staff/orders/?status=review" class="mt-5 flex min-h-16 items-center gap-3 rounded-3xl bg-amber-100 px-5 py-4 font-bold text-amber-950 active:bg-amber-200">
-        <Icon name="shield" :size="24" />
-        <span class="flex-1">{{ t.shop.moneyToCheck }} {{ t.shop.moneyToCheck === 1 ? 'order has' : 'orders have' }} money to check</span>
-        <Icon name="chevron-right" :size="20" />
-      </NuxtLink>
+      <!-- Headline figures -->
+      <ul class="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <li v-for="h in headline" :key="h.label">
+          <component :is="h.to ? NuxtLink : 'div'" :to="h.to || undefined" class="kpi flex h-full flex-col gap-2 !p-4 transition sm:!p-5" :class="[h.to ? 'hover:border-deep' : '', h.warn ? '!border-amber-300 !bg-amber-50' : '']">
+            <span class="flex items-center justify-between gap-2">
+              <span class="text-sm font-semibold" :class="h.warn ? 'text-amber-950' : 'text-ink-soft'">{{ h.label }}</span>
+              <span class="kpi-icon !h-9 !w-9" :class="h.warn ? '!bg-amber-200 !text-amber-950' : ''"><Icon :name="h.icon" :size="18" /></span>
+            </span>
+            <span class="text-2xl font-semibold tracking-tight sm:text-3xl" :class="h.warn ? 'text-amber-950' : 'text-night'">{{ h.value }}</span>
+            <span class="text-xs sm:text-sm" :class="h.warn ? 'font-semibold text-amber-900' : 'text-ink-soft'">{{ h.note }}</span>
+          </component>
+        </li>
+      </ul>
 
+      <div class="grid gap-x-6 lg:grid-cols-2">
       <div v-for="g in groups" :key="g.title" class="mt-6">
         <h2 class="flex items-center gap-2 text-lg"><Icon :name="g.icon" :size="20" class="text-deep" /> {{ g.title }}</h2>
         <ul class="mt-2 overflow-hidden rounded-3xl bg-white ring-1 ring-line">
@@ -104,19 +127,12 @@ const METHOD_TEXT: Record<string, string> = { mpesa_prompt: 'M-Pesa prompts', mp
         </ul>
       </div>
 
-      <!-- The day so far -->
-      <div class="mt-6 grid gap-4 sm:grid-cols-2">
-        <div class="rounded-3xl bg-white p-5 ring-1 ring-line">
-          <h2 class="text-lg">New today</h2>
-          <dl class="mt-2 space-y-1">
-            <div class="flex justify-between"><dt class="text-ink-soft">Carpet bookings</dt><dd class="font-bold text-night">{{ t.newToday.carpets }}</dd></div>
-            <div class="flex justify-between"><dt class="text-ink-soft">Repairs</dt><dd class="font-bold text-night">{{ t.newToday.repairs }}</dd></div>
-            <div class="flex justify-between"><dt class="text-ink-soft">Shop orders</dt><dd class="font-bold text-night">{{ t.newToday.orders }}</dd></div>
-          </dl>
-        </div>
+      </div>
+
+      <!-- Where today's money came from -->
+      <div class="mt-6">
         <div class="rounded-3xl bg-night p-5 text-white">
-          <h2 class="text-lg !text-white">Takings today</h2>
-          <p class="mt-1 text-3xl font-semibold">{{ formatKes(t.takingsToday.totalCents) }}</p>
+          <h2 class="text-lg !text-white">Takings today, by method and line</h2>
           <dl class="mt-2 space-y-1 text-sm">
             <div v-for="m in t.takingsToday.byMethod" :key="m.method" class="flex justify-between"><dt class="text-lavender">{{ METHOD_TEXT[m.method] ?? m.method }} ({{ m.count }})</dt><dd class="font-semibold">{{ formatKes(m.cents) }}</dd></div>
           </dl>

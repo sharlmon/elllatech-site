@@ -58,22 +58,55 @@ function whatsappText() {
   ].join('\n')
 }
 
-function check() {
+// The form is in three steps; each checks only its own fields before moving on.
+const STEPS = ['Your device', 'What is wrong', 'Day and your details']
+const step = ref(1)
+const STEP_OF = (key: string) => (key === 'brand' || key === 'model' || key === 'deviceType' ? 1 : key === 'problem' || key === 'description' ? 2 : 3)
+const formTop = ref<HTMLElement | null>(null)
+
+async function goTo(n: number, focusSelector = 'input:not(.sr-only), select, textarea') {
+  step.value = n
+  formError.value = ''
+  await nextTick()
+  formTop.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  document.querySelector(`[data-step="${n}"]`)?.querySelector<HTMLElement>(focusSelector)?.focus({ preventScroll: true })
+}
+
+function checkStep(only?: number) {
+  const all = allErrors()
+  const mine = Object.fromEntries(Object.entries(all).filter(([k]) => only === undefined || STEP_OF(k) === only))
+  const others = Object.fromEntries(Object.entries(errors.value).filter(([k]) => only !== undefined && STEP_OF(k) !== only))
+  errors.value = { ...others, ...mine }
+  return Object.keys(mine).length === 0
+}
+
+async function showFirstError() {
+  const first = Object.keys(errors.value).map(STEP_OF).sort()[0]
+  if (first === undefined) return
+  formError.value = 'Please check the highlighted fields.'
+  await nextTick()
+  if (first !== step.value) await goTo(first, '[aria-invalid="true"]')
+  else document.querySelector(`[data-step="${first}"]`)?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
+}
+
+async function next() {
+  if (!checkStep(step.value)) return showFirstError()
+  await goTo(step.value + 1)
+}
+
+function allErrors() {
   const e: Record<string, string> = {}
   if (!brand.value.trim()) e.brand = 'Enter the make, such as Samsung, Tecno or HP.'
   if (name.value.trim().length < 2) e.name = 'Enter your name.'
   if (!/^(?:\+?254|0)?[71]\d{8}$/.test(phone.value.replace(/[\s\-().]/g, ''))) e.phone = 'Enter a Kenyan mobile number, such as 0712 345 678.'
   if (!preferredDate.value || preferredDate.value < nairobiDate(0) || preferredDate.value > nairobiDate(30)) e.preferredDate = 'Choose a day within the next 30 days.'
-  errors.value = e
-  return Object.keys(e).length === 0
+  return e
 }
 
 async function submit() {
   formError.value = ''
-  if (!check()) {
-    formError.value = 'Please check the highlighted fields.'
-    return
-  }
+  if (step.value < STEPS.length) return next()
+  if (!checkStep()) return showFirstError()
   if (!online) {
     if (contact.hasWhatsapp) window.open(contact.whatsapp(whatsappText()), '_blank', 'noopener')
     else formError.value = 'Online booking is not open yet. Please call or visit us.'
@@ -87,6 +120,7 @@ async function submit() {
     const data = (err as { data?: { data?: { message?: string; fields?: Record<string, string> } } }).data?.data
     errors.value = data?.fields ?? {}
     formError.value = data?.message ?? 'Something went wrong. Please try again, or message us on WhatsApp.'
+    if (Object.keys(errors.value).length) await showFirstError()
   } finally {
     sending.value = false
   }
@@ -94,7 +128,8 @@ async function submit() {
 
 const trackPath = computed(() => (done.value ? `/track/${done.value.token}/` : ''))
 const trackUrl = computed(() => (import.meta.client && done.value ? new URL(`${useRuntimeConfig().app.baseURL}track/${done.value.token}/`, window.location.origin).toString() : ''))
-const field = 'mt-1 block w-full rounded-xl border border-field bg-white px-4 py-3 text-night outline-none focus:border-deep focus:ring-2 focus:ring-soft/40'
+const field = 'mt-1 block w-full rounded-[11px] border border-field bg-white px-4 py-3 text-night outline-none focus:border-deep focus:ring-2 focus:ring-soft/40 aria-[invalid=true]:border-red-600 aria-[invalid=true]:ring-1 aria-[invalid=true]:ring-red-600'
+const dayText = computed(() => preferredDate.value ? new Date(`${preferredDate.value}T12:00:00+03:00`).toLocaleDateString('en-KE', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Africa/Nairobi' }) : '')
 const devices = [
   { value: 'phone', icon: 'phone' },
   { value: 'tablet', icon: 'phone' },
@@ -131,22 +166,24 @@ const devices = [
         <h1 class="mt-4 text-4xl sm:text-5xl">Book a repair</h1>
         <p class="mt-3 text-lg text-ink-soft">Tell us what is wrong. We check the device, send you a quote, and only repair it once you say yes.</p>
 
-        <form class="mt-8 space-y-6" novalidate @submit.prevent="submit">
-          <!-- Device -->
-          <fieldset class="rounded-3xl bg-white p-5 shadow-sm sm:p-7">
+        <div ref="formTop" class="mt-8 scroll-mt-24"><StepProgress :steps="STEPS" :current="step" @go="goTo" /></div>
+
+        <form class="mt-6 space-y-6" novalidate @submit.prevent="submit">
+          <!-- Step 1: device -->
+          <fieldset v-show="step === 1" data-step="1" class="rounded-3xl bg-white p-5 shadow-sm sm:p-7">
             <legend class="sr-only">Your device</legend>
-            <h2 class="text-xl">1. Your device</h2>
+            <h2 class="text-xl">Your device</h2>
             <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <label v-for="d in devices" :key="d.value" class="flex cursor-pointer flex-col items-center gap-1 rounded-2xl border-2 p-3 text-center" :class="deviceType === d.value ? 'border-deep bg-mist' : 'border-line'">
+              <label v-for="d in devices" :key="d.value" class="flex cursor-pointer flex-col items-center gap-1 rounded-2xl border-2 p-3 text-center has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-deep" :class="deviceType === d.value ? 'border-deep bg-mist' : 'border-line'">
                 <input v-model="deviceType" type="radio" :value="d.value" class="sr-only" />
                 <Icon :name="d.icon" :size="26" class="text-deep" />
-                <span class="font-bold text-night">{{ DEVICE_TEXT[d.value] }}</span>
+                <span class="font-semibold text-night">{{ DEVICE_TEXT[d.value] }}</span>
               </label>
             </div>
             <div class="mt-4 grid gap-3 sm:grid-cols-2">
               <label class="text-sm font-semibold text-ink-soft">Make
-                <input v-model="brand" type="text" maxlength="40" placeholder="Samsung, Tecno, HP" :class="field" />
-                <span v-if="errors.brand" class="mt-1 block font-semibold text-red-700">{{ errors.brand }}</span>
+                <input v-model="brand" type="text" maxlength="40" placeholder="Samsung, Tecno, HP" :class="field" :aria-invalid="!!errors.brand" :aria-describedby="errors.brand ? 'brand-error' : undefined" />
+                <span v-if="errors.brand" id="brand-error" class="mt-1 block font-semibold text-red-700">{{ errors.brand }}</span>
               </label>
               <label class="text-sm font-semibold text-ink-soft">Model <span class="font-normal">(if you know it)</span>
                 <input v-model="model" type="text" maxlength="60" placeholder="Galaxy A14" :class="field" />
@@ -154,10 +191,10 @@ const devices = [
             </div>
           </fieldset>
 
-          <!-- Problem -->
-          <fieldset class="rounded-3xl bg-white p-5 shadow-sm sm:p-7">
+          <!-- Step 2: problem -->
+          <fieldset v-show="step === 2" data-step="2" class="rounded-3xl bg-white p-5 shadow-sm sm:p-7">
             <legend class="sr-only">The problem</legend>
-            <h2 class="text-xl">2. What is wrong?</h2>
+            <h2 class="text-xl">What is wrong?</h2>
             <div class="mt-4 grid gap-2 sm:grid-cols-2">
               <label v-for="(label, key) in PROBLEM_TEXT" :key="key" class="flex cursor-pointer items-center gap-3 rounded-xl border-2 px-4 py-3" :class="problem === key ? 'border-deep bg-mist' : 'border-line'">
                 <input v-model="problem" type="radio" :value="key" class="accent-[#1a5fc0]" />
@@ -173,14 +210,14 @@ const devices = [
             </p>
           </fieldset>
 
-          <!-- When and who -->
-          <fieldset class="rounded-3xl bg-white p-5 shadow-sm sm:p-7">
-            <legend class="sr-only">When and your details</legend>
-            <h2 class="text-xl">3. When you will bring it, and your details</h2>
+          <!-- Step 3: day and details, with a summary -->
+          <fieldset v-show="step === 3" data-step="3" class="rounded-3xl bg-white p-5 shadow-sm sm:p-7">
+            <legend class="sr-only">When you will bring it, and your details</legend>
+            <h2 class="text-xl">When you will bring it, and your details</h2>
             <div class="mt-4 grid gap-3 sm:grid-cols-2">
               <label class="text-sm font-semibold text-ink-soft">Day
-                <input v-model="preferredDate" type="date" :min="nairobiDate(0)" :max="nairobiDate(30)" :class="field" />
-                <span v-if="errors.preferredDate" class="mt-1 block font-semibold text-red-700">{{ errors.preferredDate }}</span>
+                <input v-model="preferredDate" type="date" :min="nairobiDate(0)" :max="nairobiDate(30)" :class="field" :aria-invalid="!!errors.preferredDate" :aria-describedby="errors.preferredDate ? 'date-error' : undefined" />
+                <span v-if="errors.preferredDate" id="date-error" class="mt-1 block font-semibold text-red-700">{{ errors.preferredDate }}</span>
               </label>
               <label class="text-sm font-semibold text-ink-soft">Time
                 <select v-model="preferredSlot" :class="field">
@@ -188,24 +225,41 @@ const devices = [
                 </select>
               </label>
               <label class="text-sm font-semibold text-ink-soft">Name
-                <input v-model="name" type="text" maxlength="80" autocomplete="name" :class="field" />
-                <span v-if="errors.name" class="mt-1 block font-semibold text-red-700">{{ errors.name }}</span>
+                <input v-model="name" type="text" maxlength="80" autocomplete="name" :class="field" :aria-invalid="!!errors.name" :aria-describedby="errors.name ? 'name-error' : undefined" />
+                <span v-if="errors.name" id="name-error" class="mt-1 block font-semibold text-red-700">{{ errors.name }}</span>
               </label>
               <label class="text-sm font-semibold text-ink-soft">Phone we can reach you on
-                <input v-model="phone" type="tel" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="0712 345 678" :class="field" />
-                <span v-if="errors.phone" class="mt-1 block font-semibold text-red-700">{{ errors.phone }}</span>
+                <input v-model="phone" type="tel" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="0712 345 678" :class="field" :aria-invalid="!!errors.phone" :aria-describedby="errors.phone ? 'phone-error' : undefined" />
+                <span v-if="errors.phone" id="phone-error" class="mt-1 block font-semibold text-red-700">{{ errors.phone }}</span>
               </label>
             </div>
             <!-- Left empty by people; bots fill it in. -->
             <label class="absolute -left-[9999px]" aria-hidden="true">Website <input v-model="website" type="text" tabindex="-1" autocomplete="off" /></label>
+
+            <dl class="mt-6 divide-y divide-line rounded-2xl bg-grouped px-4 text-sm">
+              <div class="flex items-start justify-between gap-4 py-3">
+                <dt class="text-ink-soft">Device</dt>
+                <dd class="text-right font-semibold text-night">{{ DEVICE_TEXT[deviceType] }}, {{ [brand.trim(), model.trim()].filter(Boolean).join(' ') }}</dd>
+                <button type="button" class="shrink-0 font-semibold text-deep underline" @click="goTo(1)">Change<span class="sr-only"> device</span></button>
+              </div>
+              <div class="flex items-start justify-between gap-4 py-3">
+                <dt class="text-ink-soft">Problem</dt>
+                <dd class="text-right font-semibold text-night">{{ PROBLEM_TEXT[problem] }}</dd>
+                <button type="button" class="shrink-0 font-semibold text-deep underline" @click="goTo(2)">Change<span class="sr-only"> problem</span></button>
+              </div>
+            </dl>
           </fieldset>
 
           <div>
             <p v-if="formError" role="alert" class="mb-3 rounded-xl bg-red-50 px-4 py-3 font-semibold text-red-800">{{ formError }}</p>
-            <button type="submit" class="btn btn-primary w-full !py-4 text-lg" :disabled="sending">
-              <template v-if="online">{{ sending ? 'Sending...' : 'Book the repair' }}</template>
-              <template v-else><Icon name="whatsapp" :size="22" /> Book on WhatsApp</template>
-            </button>
+            <div class="flex gap-3">
+              <button v-if="step > 1" type="button" class="btn btn-outline !py-4" @click="goTo(step - 1)"><Icon name="arrow-left" :size="20" /> Back</button>
+              <button type="submit" class="btn btn-primary flex-1 !py-4 text-lg" :disabled="sending">
+                <template v-if="step < STEPS.length">Next <Icon name="arrow-right" :size="20" /></template>
+                <template v-else-if="online">{{ sending ? 'Sending...' : 'Book the repair' }}</template>
+                <template v-else><Icon name="whatsapp" :size="22" /> Book on WhatsApp</template>
+              </button>
+            </div>
             <p class="mt-3 text-center text-sm text-ink-soft">You get a quote before any repair is done. We use your details only for this repair. See our <NuxtLink to="/privacy/" class="font-semibold text-deep underline">privacy notice</NuxtLink>.</p>
           </div>
         </form>
