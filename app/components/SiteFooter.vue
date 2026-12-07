@@ -35,7 +35,8 @@ const columns = [
   <footer class="bg-night text-lavender">
     <div class="wrap grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.5fr_1.2fr_1fr_1fr_1fr]">
       <div>
-        <img :src="`${base}brand/ELLLATECH-lockup-horizontal-reverse.svg`" alt="ELLLATECH Horizon Limited" width="170" height="46" class="h-10 w-auto" />
+        <!-- The logo is navy, so in the navy footer it sits on a white card. -->
+        <span class="inline-block rounded-2xl bg-white px-4 py-2"><img :src="`${base}brand/ELLLATECH-logo.svg`" alt="ELLLATECH Horizon Limited" width="160" height="70" class="h-14 w-auto" /></span>
         <p class="mt-4 max-w-sm text-lavender">Laundry and carpet wash, fintech services, ICT accessories and repair, and digital solutions, under one name. Based in Kenya.</p>
       </div>
 

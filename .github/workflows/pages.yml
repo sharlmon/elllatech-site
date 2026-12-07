@@ -32,6 +32,8 @@ jobs:
           NUXT_PUBLIC_PHONE: ${{ vars.PHONE }}
           NUXT_PUBLIC_EMAIL: ${{ vars.EMAIL }}
           NUXT_PUBLIC_ADDRESS: ${{ vars.ADDRESS }}
+          NUXT_PUBLIC_HOURS: ${{ vars.HOURS }}
+          NUXT_PUBLIC_ESTATE: ${{ vars.ESTATE }}
           NUXT_PUBLIC_GOOGLE_VERIFICATION: ${{ vars.GOOGLE_VERIFICATION }}
         run: pnpm exec nuxt generate
       - run: touch .output/public/.nojekyll

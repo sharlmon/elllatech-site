@@ -1,7 +1,7 @@
 # ELLLATECH Horizon Limited: website
 
-Static company website (Nuxt 4, Tailwind 4), built from the ELLLATECH brand pack
-(`~/Desktop/work/ELLLATECH-Branding`). Pages: home, services overview and one page for each of the four services
+Static company website (Nuxt 4, Tailwind 4) in the blue and white brand, with the owners' logo
+(`~/Desktop/ELLLATECH-detailed.svg`; `pnpm brand` remakes the web logo files and icons from it). Pages: home, services overview and one page for each of the four services
 (`/services/laundry/`, `/fintech/`, `/ict/`, `/digital/`), for business, how it works, quote, questions,
 two detail pages under each service (`app/data/offerings.ts`), pricing,
 guides (`app/data/guides.ts`), glossary, site map, gallery, work with us, about, contact, privacy and photo
@@ -39,6 +39,8 @@ Anything left empty is simply not shown on the site.
 | `PHONE` | `+2547XXXXXXXX` | Call buttons (falls back to the WhatsApp number) |
 | `EMAIL` | `hello@elllatech.com` | Email link |
 | `ADDRESS` | `Street, Town` | Address on the contact page |
+| `HOURS` | `Mon to Sat, 7am to 9pm` | Opening hours on the QR page, agent page and posters |
+| `ESTATE` | `Example Estate` | "Your neighbours in ..." on the QR page |
 | `GOOGLE_VERIFICATION` | code | Google Search Console HTML tag |
 
 ## Going live with the .com
@@ -49,3 +51,13 @@ Anything left empty is simply not shown on the site.
 
 Wording is based on the brand guide. Prices, turnaround times, areas served and opening hours are
 deliberately not stated until the owners confirm them.
+
+## QR codes and posters
+
+- `/karibu/` is the QR landing page: one question and four big choices, built for phones on slow data.
+- Each poster has its own code (`?src=gate`). The spots are listed in `app/data/scan.ts`. When a visitor
+  came from a poster, their WhatsApp message ends with where they found us, so the owners can tell which
+  posters work. Nothing is tracked or stored beyond the visitor's own browser tab.
+- `pnpm qr` makes the codes in `public/qr/` (pointing at the github.io test address). Once the domain is
+  live: `SITE_URL=https://the-domain pnpm qr`, deploy, then print `/posters/` (A4, no margins, background
+  graphics on). Posters made from the test address say so in small print.
