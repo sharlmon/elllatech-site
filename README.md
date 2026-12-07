@@ -71,10 +71,14 @@ deliberately not stated until the owners confirm them.
 - `/shop/`: phone and computer accessories, ordered online and collected at the shop. Pay with an
   M-Pesa prompt on the phone, or cash or M-Pesa at the counter. Gives a number such as `SH-7K3MPQ`.
 - `/track/`: customers follow their booking, repair or order, or find it again with its number and phone.
-- `/staff/`: staff sign in, see and search carpet bookings and repairs, move them along, send repair
+- `/staff/`: **Today**, what needs doing now across carpets, repairs and the shop, with today's
+  takings. Each row opens the list it counts.
+- `/staff/carpets/`, `/staff/repairs/`: staff see and search carpet bookings and repairs, move them along, send repair
   quotes, set prices, add notes and send the customer a WhatsApp update. Admins also set carpet prices.
 - `/staff/orders/` and `/staff/products/`: shop orders (take payment at the counter, check M-Pesa,
   money to check, refunds for admins) and products (staff add stock; admins add products and prices).
+- `/staff/reports/` (admins): shop takings by method and by day, finished carpet and repair work,
+  best sellers, which QR posters bring customers, and a CSV of payments for the accountant.
 
 This part needs the Node server (`pnpm build`, SQLite file in `DATA_DIR`), not GitHub Pages. On
 the static site the form falls back to sending the booking by WhatsApp. Set-up:
