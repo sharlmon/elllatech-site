@@ -85,7 +85,7 @@ async function answer(decision: 'approved' | 'declined') {
 
     <!-- Details -->
     <dl class="mt-5 grid gap-4 rounded-3xl bg-white p-5 shadow-sm sm:grid-cols-2 sm:p-7">
-      <div><dt class="text-sm text-ink-soft">Device</dt><dd class="font-semibold text-night">{{ DEVICE_TEXT[repair.deviceType] }}, {{ repair.brand }}<template v-if="repair.model"> {{ repair.model }}</template></dd></div>
+      <div><dt class="text-sm text-ink-soft">Device</dt><dd class="font-semibold text-night">{{ DEVICE_TEXT[repair.deviceType] }}, {{ [repair.brand, repair.model].filter(Boolean).join(" ") }}</dd></div>
       <div><dt class="text-sm text-ink-soft">Problem</dt><dd class="font-semibold text-night">{{ PROBLEM_TEXT[repair.problem] }}</dd></div>
       <div><dt class="text-sm text-ink-soft">Bringing it in</dt><dd class="font-semibold text-night">{{ formatDate(repair.preferredDate) }}, {{ SLOT_TEXT[repair.preferredSlot] }}</dd></div>
       <div v-if="repair.finalPriceCents !== null"><dt class="text-sm text-ink-soft">Price</dt><dd class="text-2xl font-extrabold text-night">{{ formatKes(repair.finalPriceCents) }}</dd></div>

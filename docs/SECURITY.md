@@ -5,7 +5,8 @@ Keep this file current when a decision changes.
 
 ## What it holds
 
-- **Customers:** name, phone number, where to collect carpets, carpet sizes, notes. This is personal
+- **Customers:** name, phone number, where to collect carpets, carpet sizes, notes; for repairs, the
+  device make and model and what is wrong with it. This is personal
   data under the Kenya Data Protection Act 2019.
 - **Staff:** username, a scrypt password hash, sign-in times.
 - No payment details, ID numbers or M-Pesa data. Prices are whole cents in integers.
@@ -29,6 +30,18 @@ Keep this file current when a decision changes.
   number or the phone was wrong.
 - Tracking and staff pages send `x-robots-tag: noindex` and are never prerendered.
 
+**Repairs**
+- Same protections as carpet bookings: checked fields (unknown fields refused), hidden bot field,
+  5 bookings per 10 minutes per address, `RP-` references, tracking token stored only as a hash.
+- The form never asks for a PIN, passcode, password or IMEI, and tells customers not to write them.
+  Staff ask the customer to unlock the device in the shop.
+- The customer approves or declines the quote from the tracking link. The link is the proof of who
+  they are; there is no cookie, so another site cannot answer for them. Only a quote waiting for an
+  answer can be answered, once (10 tries per 10 minutes per address). Changing it afterwards takes a
+  call to the shop; staff record that answer, marked as recorded by staff.
+- A changed quote asks the customer again. Every quote, answer and change is in `repair_events`,
+  which the database refuses to edit or delete.
+
 **Staff sign-in**
 - Passwords: at least 12 characters, hashed with scrypt (N=2^15, random salt) from Node's own crypto.
   Unknown usernames are checked against a dummy hash so timing does not reveal which names exist.
@@ -45,7 +58,8 @@ Keep this file current when a decision changes.
   is no sign-up page to attack.
 
 **Records**
-- Every status change, price and note is written to `booking_events` with the staff member's id.
+- Every status change, price, quote and note is written to `booking_events` or `repair_events` with
+  the staff member's id (empty for the customer's own actions).
   Database triggers refuse to change or delete those rows.
 - Security events (sign-ins, lockouts, refused requests, failed checks) are written as JSON lines to
   standard output, with no names, phone numbers, passwords or tokens. systemd's journal keeps them.

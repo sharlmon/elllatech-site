@@ -62,13 +62,15 @@ deliberately not stated until the owners confirm them.
   live: `SITE_URL=https://the-domain pnpm qr`, deploy, then print `/posters/` (A4, no margins, background
   graphics on). Posters made from the test address say so in small print.
 
-## Carpet wash booking
+## Carpet wash and repair booking
 
 - `/book/carpet/`: booking form with a live estimate (price per square foot, minimum charge,
   collection fee). Gives a booking number such as `CW-7K3MPQ` and a private tracking link.
-- `/track/`: customers follow their booking, or find it again with booking number and phone.
-- `/staff/`: staff sign in, see and search bookings, move them along, set the measured price,
-  add notes and send the customer a WhatsApp update. Admins also set prices.
+- `/book/repair/`: repair booking for phones, tablets and laptops. Gives a number such as `RP-7K3MPQ`.
+  Staff check the device and send a quote; the customer approves or declines it on their tracking page.
+- `/track/`: customers follow their booking or repair, or find it again with its number and phone.
+- `/staff/`: staff sign in, see and search carpet bookings and repairs, move them along, send repair
+  quotes, set prices, add notes and send the customer a WhatsApp update. Admins also set carpet prices.
 
 This part needs the Node server (`pnpm build`, SQLite file in `DATA_DIR`), not GitHub Pages. On
 the static site the form falls back to sending the booking by WhatsApp. Set-up:
@@ -77,5 +79,5 @@ the static site the form falls back to sending the booking by WhatsApp. Set-up:
 ```bash
 NUXT_PUBLIC_BOOKING_API=1 pnpm dev   # booking, tracking and staff area on localhost:3400
 pnpm staff add owner --admin         # make a staff account (asks for a password)
-pnpm test                            # pricing, booking, tracking and sign-in tests
+pnpm test                            # pricing, booking, repair, tracking and sign-in tests
 ```
