@@ -109,7 +109,7 @@ const eventTitle = (e: Repair['events'][number]) =>
     price: `Final price: ${formatKes(e.priceCents ?? 0)}`,
     note: 'Note'
   })[e.kind] ?? e.kind
-const field = 'mt-1 block w-full rounded-xl border border-line bg-white px-3 py-2.5 text-night outline-none focus:border-deep focus:ring-2 focus:ring-soft/40'
+const field = 'mt-1 block w-full rounded-xl border border-field bg-white px-3 py-2.5 text-night outline-none focus:border-deep focus:ring-2 focus:ring-soft/40'
 </script>
 
 <template>
@@ -119,7 +119,7 @@ const field = 'mt-1 block w-full rounded-xl border border-line bg-white px-3 py-
 
     <template v-if="r">
       <div class="mt-3 flex flex-wrap items-center gap-3">
-        <h1 class="font-mono text-3xl">{{ r.reference }}</h1>
+        <h1><span class="code-chip text-2xl">{{ r.reference }}</span></h1>
         <span class="rounded-full bg-mist px-3 py-1 text-sm font-bold text-night">{{ STAFF_REPAIR_STATUS[r.status] }}</span>
       </div>
       <p class="mt-1 text-sm text-ink-soft">Booked {{ formatWhen(r.createdAt) }}<template v-if="r.source"> · from the QR code at {{ r.source }}</template></p>

@@ -19,7 +19,7 @@ const when = (status: string) => props.booking.events.find(e => e.kind === 'stat
 
 <template>
   <div>
-    <p class="eyebrow">Carpet wash · {{ booking.reference }}</p>
+    <p class="eyebrow flex flex-wrap items-center gap-2">Carpet wash <span class="code-chip text-sm">{{ booking.reference }}</span></p>
     <h1 class="mt-2 text-3xl sm:text-4xl">Hello {{ booking.firstName }}, {{ statusText(booking.status, booking.handover).title.toLowerCase() }}.</h1>
     <p class="mt-2 text-lg text-ink-soft">{{ statusText(booking.status, booking.handover).text }}</p>
 

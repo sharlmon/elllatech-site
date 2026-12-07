@@ -103,7 +103,7 @@ useJsonLd('article', {
         <h2 class="text-2xl sm:text-3xl">More guides</h2>
         <div class="mt-6 grid gap-5 md:grid-cols-3">
           <NuxtLink v-for="g in others" :key="g.slug" :to="`/guides/${g.slug}/`" class="card group overflow-hidden bg-white hover:border-soft">
-            <div class="aspect-[16/9] overflow-hidden"><Photo :name="g.photo" class="transition duration-500 group-hover:scale-105" sizes="(min-width: 768px) 33vw, 100vw" /></div>
+            <div class="aspect-[16/9] overflow-hidden"><Photo :name="g.photo"  sizes="(min-width: 768px) 33vw, 100vw" /></div>
             <div class="p-5">
               <p class="text-sm font-semibold text-purple">{{ g.minutes }} min read</p>
               <h3 class="mt-1 text-lg">{{ g.title }}</h3>

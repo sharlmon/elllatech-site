@@ -38,7 +38,7 @@ useJsonLd('faq', faqData(faq))
       <p class="eyebrow">What affects the price</p>
       <h2 class="mt-2 max-w-2xl text-3xl sm:text-4xl">What we look at, service by service</h2>
       <div class="mt-9 grid gap-5 md:grid-cols-2">
-        <article v-for="(s, i) in SERVICES" :key="s.slug" v-reveal="(i % 2) * 90" class="card p-6 sm:p-8">
+        <article v-for="(s, i) in SERVICES" :key="s.slug" class="card p-6 sm:p-8">
           <div class="flex items-center gap-3">
             <span class="flex h-12 w-12 items-center justify-center rounded-2xl" :class="s.tile === 'tr' ? 'bg-horizon text-night' : s.tile === 'bl' ? 'bg-deep text-white' : 'bg-soft text-night'"><Icon :name="s.icon" :size="26" /></span>
             <h3 class="text-xl sm:text-2xl">{{ s.name }}</h3>

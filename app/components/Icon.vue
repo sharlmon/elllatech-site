@@ -102,6 +102,9 @@ defineProps<{ name: string; size?: number; label?: string }>()
     <template v-else-if="name === 'chevron'">
       <path d="M6 9l6 6 6-6" />
     </template>
+    <template v-else-if="name === 'chevron-right'">
+      <path d="M9 6l6 6-6 6" />
+    </template>
     <template v-else-if="name === 'plus'">
       <path d="M12 5v14M5 12h14" />
     </template>

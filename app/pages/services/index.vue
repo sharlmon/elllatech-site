@@ -18,7 +18,7 @@ usePageSeo('Our services', 'Laundry and carpet wash, M-Pesa and banking agent se
     </section>
 
     <section class="wrap space-y-16 py-14 sm:space-y-24 sm:py-20">
-      <article v-for="(s, i) in SERVICES" :id="s.slug" :key="s.slug" v-reveal class="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
+      <article v-for="(s, i) in SERVICES" :id="s.slug" :key="s.slug" class="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
         <div class="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-xl shadow-deep/10" :class="i % 2 ? 'lg:order-2' : ''">
           <Photo :name="s.photo" sizes="(min-width: 1024px) 50vw, 100vw" />
         </div>

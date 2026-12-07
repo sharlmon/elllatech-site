@@ -24,7 +24,7 @@ const values = [
             ELLLATECH HORIZON LIMITED brings services people use every day together with digital work for other businesses. Our logo shows a phone with a repair gear that rolls out into a freshly cleaned carpet: technology and everyday services, side by side in one place.
           </p>
         </div>
-        <span class="float-slow mx-auto flex aspect-square w-56 items-center justify-center rounded-full bg-white p-8 shadow-2xl shadow-black/20 sm:w-72"><img :src="`${base}brand/ELLLATECH-symbol.svg`" alt="The ELLLATECH mark: a phone with a repair gear rolling out into a clean carpet" width="320" height="320" class="w-full" /></span>
+        <span class="mx-auto flex aspect-square w-56 items-center justify-center rounded-full bg-white p-8 shadow-2xl shadow-black/20 sm:w-72"><img :src="`${base}brand/ELLLATECH-symbol.svg`" alt="The ELLLATECH mark: a phone with a repair gear rolling out into a clean carpet" width="320" height="320" class="w-full" /></span>
       </div>
     </section>
 
@@ -44,7 +44,7 @@ const values = [
     </section>
 
     <section class="wrap grid items-center gap-10 pb-14 sm:pb-16 lg:grid-cols-2">
-      <div v-reveal class="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-xl shadow-deep/10">
+      <div class="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-xl shadow-deep/10">
         <Photo name="people-1" />
       </div>
       <div>

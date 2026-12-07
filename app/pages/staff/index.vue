@@ -56,7 +56,7 @@ const total = computed(() => Object.values(counts.value).reduce((a, b) => a + b,
   <section v-if="user" class="wrap py-6 sm:py-8">
     <div class="flex flex-wrap items-center justify-between gap-3">
       <h1 class="text-3xl">Carpet wash bookings</h1>
-      <input v-model="q" type="search" maxlength="40" placeholder="Search number, name or phone" class="w-full rounded-full border border-line px-4 py-2.5 sm:w-72" />
+      <input v-model="q" type="search" maxlength="40" placeholder="Search number, name or phone" class="w-full rounded-full border border-field px-4 py-2.5 sm:w-72" />
     </div>
 
     <div class="-mx-5 mt-5 flex gap-2 overflow-x-auto px-5 pb-1">
@@ -73,7 +73,7 @@ const total = computed(() => Object.values(counts.value).reduce((a, b) => a + b,
       <li v-for="b in rows" :key="b.id">
         <NuxtLink :to="`/staff/bookings/${b.id}/`" class="block rounded-2xl border border-line bg-white p-4 transition hover:border-soft hover:shadow-md">
           <div class="flex items-center justify-between gap-2">
-            <span class="font-mono font-bold text-night">{{ b.reference }}</span>
+            <span class="code-chip text-sm">{{ b.reference }}</span>
             <span class="rounded-full px-2.5 py-1 text-xs font-bold" :class="chip[b.status]">{{ STAFF_STATUS[b.status] }}</span>
           </div>
           <p class="mt-2 font-semibold text-night">{{ b.customerName }}</p>

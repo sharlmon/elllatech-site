@@ -15,6 +15,6 @@ const info = computed(() => PHOTOS[props.name])
     :height="info.h"
     loading="lazy"
     decoding="async"
-    class="block h-auto w-full transition duration-500 group-hover:scale-[1.03]"
+    class="block h-auto w-full"
   />
 </template>

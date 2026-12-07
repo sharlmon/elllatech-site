@@ -48,7 +48,7 @@ useJsonLd('glossary', {
         <h1 class="mt-5 max-w-3xl text-4xl sm:text-5xl">Words made simple</h1>
         <p class="mt-4 max-w-2xl text-lg text-ink-soft">Short, plain meanings for the words you meet in mobile money, technology, websites and laundry.</p>
         <label for="term-search" class="sr-only">Search the glossary</label>
-        <input id="term-search" v-model="query" type="search" placeholder="Search a word, for example Paybill" class="mt-7 h-13 w-full max-w-xl rounded-full border-2 border-line bg-white px-6 py-3 text-base text-ink focus:border-deep focus:outline-none" />
+        <input id="term-search" v-model="query" type="search" placeholder="Search a word, for example Paybill" class="mt-7 h-13 w-full max-w-xl rounded-full border-2 border-field bg-white px-6 py-3 text-base text-ink focus:border-deep focus:outline-none" />
       </div>
     </section>
 

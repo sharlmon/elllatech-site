@@ -39,7 +39,7 @@ async function answer(decision: 'approved' | 'declined') {
 
 <template>
   <div>
-    <p class="eyebrow">Repair · {{ repair.reference }}</p>
+    <p class="eyebrow flex flex-wrap items-center gap-2">Repair <span class="code-chip text-sm">{{ repair.reference }}</span></p>
     <h1 class="mt-2 text-3xl sm:text-4xl">Hello {{ repair.firstName }}, {{ text.title.toLowerCase() }}.</h1>
     <p class="mt-2 text-lg text-ink-soft">{{ text.text }}</p>
 

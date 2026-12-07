@@ -1,13 +1,18 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/figtree';
 
-/* ELLLATECH brand colours: navy, blue, sky blue and white (from the logo). The token names are kept
+/* Design system: see docs/DESIGN.md (reviewed against Apple's Human Interface Guidelines).
+   ELLLATECH brand colours: navy, blue, sky blue and white (from the logo). The token names are kept
    from the first version so the pages did not need rewriting; read them as:
    night = navy, deep = button blue, purple = text blue, soft = sky, lavender = pale sky (text on navy),
    mist = light sky background, horizon = sky accent. Text pairs keep at least 4.5:1 contrast:
    navy, deep or purple on white and mist; white and lavender on navy; navy on sky. */
 @theme {
-  --font-sans: 'Figtree Variable', Arial, ui-sans-serif, system-ui, sans-serif;
+  /* Body text and controls in the phone's own font (Roboto on Android, San Francisco on iPhone);
+     Figtree, the brand face, only for headings. */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Figtree Variable', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Roboto Mono', Menlo, Consolas, monospace;
 
   --color-night: #0b2545;
   --color-deep: #1a5fc0;
@@ -19,6 +24,10 @@
   --color-line: #d3e6f6;
   --color-ink: #0b2545;
   --color-ink-soft: #3d5a80;
+  /* Pale blue band behind grouped lists and page titles: navy 14.3:1, secondary text 6.57:1 on it. */
+  --color-grouped: #f3f7fc;
+  /* Outline of text boxes and selects: 3.65:1 on white, so fields stay visible in sunlight. */
+  --color-field: #6b88ad;
 }
 
 @layer base {
@@ -31,9 +40,10 @@
     scroll-padding-top: 5rem;
   }
 
+  /* 17px at the default setting, in rem so it grows with the reader's own text size. */
   body {
-    font-size: 16px;
-    line-height: 1.6;
+    font-size: 1.0625rem;
+    line-height: 1.5;
   }
 
   h1,
@@ -41,6 +51,7 @@
   h3 {
     text-wrap: balance;
     color: var(--color-night);
+    font-family: var(--font-display);
     font-weight: 750;
     letter-spacing: -0.02em;
     line-height: 1.1;
@@ -53,7 +64,7 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-soft);
+    outline: 3px solid var(--color-deep);
     outline-offset: 3px;
     border-radius: 6px;
   }
@@ -71,18 +82,7 @@
   }
 }
 
-/* Scroll reveal (see plugins/reveal.client.ts) and page changes. */
-.reveal-init {
-  opacity: 0;
-  transform: translateY(18px);
-  transition:
-    opacity 0.6s ease,
-    transform 0.6s ease;
-}
-.reveal-init.reveal-in {
-  opacity: 1;
-  transform: none;
-}
+/* A short fade between pages: the only motion on the site besides press states. */
 .page-enter-active,
 .page-leave-active {
   transition: opacity 0.18s ease;
@@ -90,35 +90,6 @@
 .page-enter-from,
 .page-leave-to {
   opacity: 0;
-}
-
-@keyframes float-y {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-}
-.float-slow {
-  animation: float-y 7s ease-in-out infinite;
-}
-
-/* Entrance motion for the top of a page: parts rise into place one after another. */
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-.rise {
-  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  animation-delay: var(--d, 0ms);
 }
 
 @media print {
@@ -130,43 +101,16 @@
 }
 
 @layer components {
-  /* Page headers: deep navy with soft sky light, and two quiet circles as decoration. */
+  /* Page titles: a large navy title on a pale blue band. Branding defers to content; the only navy
+     header is the home page's (.hero-dark). */
   .hero {
     position: relative;
-    overflow: hidden;
-    background:
-      radial-gradient(60rem 30rem at 85% 0%, rgb(30 111 217 / 0.55), transparent 65%),
-      radial-gradient(45rem 28rem at 0% 100%, rgb(19 61 122 / 0.9), transparent 70%),
-      #081c36;
+    background: var(--color-grouped);
+    color: var(--color-ink);
+  }
+  .hero-dark {
+    background: var(--color-night);
     color: #fff;
-  }
-  .hero::before,
-  .hero::after {
-    content: '';
-    position: absolute;
-    width: 18rem;
-    height: 18rem;
-    pointer-events: none;
-  }
-  .hero::before {
-    right: -6rem;
-    top: -7rem;
-    border-radius: 100%;
-    background: rgb(79 179 246 / 0.35);
-    width: 11rem;
-    height: 11rem;
-    right: -3rem;
-    top: -4rem;
-  }
-  .hero::after {
-    left: -8rem;
-    bottom: -9rem;
-    border-radius: 100%;
-    background: rgb(79 179 246 / 0.16);
-  }
-  .hero > * {
-    position: relative;
-    z-index: 1;
   }
 
   /* The page the visitor is on is marked in the menu. */
@@ -202,34 +146,78 @@
     font-weight: 700;
     line-height: 1.2;
     transition:
-      transform 0.15s ease,
+      transform 0.1s ease,
       background-color 0.15s ease,
-      box-shadow 0.15s ease;
+      opacity 0.15s ease;
+    -webkit-user-select: none;
+    user-select: none;
   }
-  .btn:hover {
-    transform: translateY(-1px);
+  /* Every button shows it was pressed. */
+  .btn:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
   }
   .btn-primary {
     background: var(--color-deep);
     color: #fff;
-    box-shadow: 0 6px 18px -8px rgb(26 95 192 / 0.6);
   }
   .btn-primary:hover {
+    background: #164f9f;
+  }
+  .btn-primary:active:not(:disabled) {
     background: var(--color-night);
   }
   .btn-light {
     background: #fff;
     color: var(--color-night);
   }
-  .btn-light:hover {
+  .btn-light:hover,
+  .btn-light:active {
     background: var(--color-mist);
   }
   .btn-outline {
     border: 2px solid var(--color-deep);
     color: var(--color-deep);
   }
-  .btn-outline:hover {
+  .btn-outline:hover,
+  .btn-outline:active {
     background: var(--color-mist);
+  }
+
+  /* Booking and repair numbers, set like an M-Pesa confirmation code: the one bold element. */
+  .code-chip {
+    display: inline-block;
+    border-radius: 0.6rem;
+    background: var(--color-night);
+    color: #fff;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    padding: 0.2em 0.55em;
+    white-space: nowrap;
+  }
+
+  /* The bars that float over content (header, phone action bar): translucent where the browser can
+     blur and the reader has not asked for less transparency, plain white otherwise. */
+  .material-bar {
+    background: #fff;
+  }
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    .material-bar {
+      background: rgb(255 255 255 / 0.78);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      backdrop-filter: saturate(180%) blur(20px);
+    }
+  }
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    .material-bar {
+      background: #fff;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
   }
 
   .card {
@@ -240,86 +228,57 @@
 }
 
 /* Text and controls inside the dark headers. Written outside the layers so they take priority over
-   the utility classes the pages use. Contrast on the darkest and lightest header shades stays above
-   4.5:1 for these pairs. */
-.hero h1,
-.hero h2,
-.hero h3 {
+   the utility classes the pages use. Only the home page header is dark; contrast on navy: white 15.4:1,
+   pale sky 11.4:1, sky 6.68:1. */
+.hero-dark h1,
+.hero-dark h2,
+.hero-dark h3 {
   color: #fff;
 }
-.hero .card h2,
-.hero .card h3 {
+.hero-dark .card h2,
+.hero-dark .card h3 {
   color: var(--color-night);
 }
-.hero .text-ink-soft,
-.hero .text-purple,
-.hero nav[aria-label='Breadcrumb'] a {
+.hero-dark .text-ink-soft,
+.hero-dark .text-purple,
+.hero-dark nav[aria-label='Breadcrumb'] a {
   color: var(--color-lavender);
 }
-.hero .card .text-ink-soft {
+.hero-dark .card .text-ink-soft {
   color: var(--color-ink-soft);
 }
-.hero .eyebrow {
+.hero-dark .eyebrow {
   color: var(--color-horizon);
 }
-.hero nav[aria-label='Breadcrumb'] .text-night {
+.hero-dark nav[aria-label='Breadcrumb'] .text-night {
   color: #fff;
 }
-.hero .btn-primary {
+.hero-dark .btn-primary {
   background: var(--color-horizon);
   color: var(--color-night);
-  box-shadow: 0 10px 30px -12px rgb(79 179 246 / 0.6);
 }
-.hero .btn-primary:hover {
+.hero-dark .btn-primary:hover {
   background: #7fc8f8;
 }
-.hero .btn-outline {
+.hero-dark .btn-outline {
   border-color: rgb(191 227 252 / 0.65);
   color: #fff;
 }
-.hero .btn-outline:hover {
+.hero-dark .btn-outline:hover {
   background: rgb(255 255 255 / 0.1);
 }
-.hero :focus-visible {
+.hero-dark :focus-visible {
   outline-color: var(--color-horizon);
 }
 
-.grad {
-  background: linear-gradient(92deg, #4fb3f6 5%, #9ed6fa 45%, #ffffff 95%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  padding-bottom: 0.08em;
-}
-.glow {
-  filter: drop-shadow(0 30px 60px rgb(79 179 246 / 0.35));
-}
-
-.marquee {
-  overflow: hidden;
-}
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee 38s linear infinite;
-}
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track {
-    animation: none !important;
-  }
-}
 @media print {
-  .hero {
+  .hero,
+  .hero-dark {
     background: #fff;
     color: var(--color-ink);
   }
-  .hero h1,
-  .hero .text-ink-soft {
+  .hero-dark h1,
+  .hero-dark .text-ink-soft {
     color: var(--color-night);
   }
 }

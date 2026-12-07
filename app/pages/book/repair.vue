@@ -94,7 +94,7 @@ async function submit() {
 
 const trackPath = computed(() => (done.value ? `/track/${done.value.token}/` : ''))
 const trackUrl = computed(() => (import.meta.client && done.value ? new URL(`${useRuntimeConfig().app.baseURL}track/${done.value.token}/`, window.location.origin).toString() : ''))
-const field = 'mt-1 block w-full rounded-xl border border-line bg-white px-4 py-3 text-night outline-none focus:border-deep focus:ring-2 focus:ring-soft/40'
+const field = 'mt-1 block w-full rounded-xl border border-field bg-white px-4 py-3 text-night outline-none focus:border-deep focus:ring-2 focus:ring-soft/40'
 const devices = [
   { value: 'phone', icon: 'phone' },
   { value: 'tablet', icon: 'phone' },
@@ -111,7 +111,7 @@ const devices = [
         <span class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-deep text-white"><Icon name="check" :size="34" /></span>
         <h1 class="mt-5 text-3xl sm:text-4xl">Repair booked</h1>
         <p class="mt-3 text-lg text-ink-soft">Your repair number is</p>
-        <p class="mt-1 text-4xl font-extrabold tracking-wider text-night">{{ done.reference }}</p>
+        <p class="mt-2"><span class="code-chip text-3xl sm:text-4xl">{{ done.reference }}</span></p>
         <p class="mt-4 text-ink-soft">Bring your device to the shop on the day you chose, with this number. We check it and send the quote to your tracking page. Nothing is repaired until you approve it.</p>
         <div class="mt-7 flex flex-col gap-3">
           <NuxtLink :to="trackPath" class="btn btn-primary !py-3.5 text-lg">Track your repair <Icon name="arrow" :size="20" /></NuxtLink>

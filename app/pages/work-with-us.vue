@@ -24,7 +24,7 @@ const message = 'Hello ELLLATECH, I would like to work or partner with you.'
             <NuxtLink v-else to="/contact/" class="btn btn-primary">Contact us <Icon name="arrow" :size="18" /></NuxtLink>
           </div>
         </div>
-        <div class="relative aspect-[4/3] overflow-hidden rounded-[2rem] rounded-tr-[7rem] shadow-xl shadow-deep/15">
+        <div class="relative aspect-[4/3] overflow-hidden rounded-3xl">
           <Photo name="digital-4" priority sizes="(min-width: 1024px) 50vw, 100vw" />
         </div>
       </div>
@@ -33,7 +33,7 @@ const message = 'Hello ELLLATECH, I would like to work or partner with you.'
     <section class="wrap py-14 sm:py-20">
       <h2 class="text-3xl sm:text-4xl">Three ways to get in touch</h2>
       <ul class="mt-8 grid gap-5 md:grid-cols-3">
-        <li v-for="(w, i) in ways" :key="w.title" v-reveal="i * 90" class="card p-6">
+        <li v-for="(w, i) in ways" :key="w.title" class="card p-6">
           <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-lavender text-night"><Icon :name="w.icon" :size="26" /></span>
           <h3 class="mt-4 text-xl">{{ w.title }}</h3>
           <p class="mt-2 text-ink-soft">{{ w.text }}</p>
@@ -43,7 +43,7 @@ const message = 'Hello ELLLATECH, I would like to work or partner with you.'
 
     <section class="bg-mist">
       <div class="wrap grid items-center gap-10 py-14 sm:py-20 lg:grid-cols-2">
-        <div v-reveal class="relative aspect-[4/3] overflow-hidden rounded-[2rem]"><Photo name="people-1" /></div>
+        <div class="relative aspect-[4/3] overflow-hidden rounded-[2rem]"><Photo name="people-1" /></div>
         <div>
           <h2 class="text-3xl sm:text-4xl">What to include in your message</h2>
           <ul class="mt-6 space-y-3">
