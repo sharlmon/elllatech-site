@@ -1,7 +1,8 @@
 <script setup lang="ts">
-// A customer's carpet wash booking or repair, from their private link. Built in the browser only.
+// A customer's carpet wash booking, repair or shop order, from their private link. Built in the browser only.
 import type { TrackedCarpet } from '~/components/TrackCarpet.vue'
 import type { TrackedRepair } from '~/components/TrackRepair.vue'
+import type { TrackedOrder } from '~/components/TrackOrder.vue'
 
 const route = useRoute()
 const contact = useContact()
@@ -9,12 +10,12 @@ const online = useRuntimeConfig().public.bookingApi
 useSeoMeta({ title: 'Your booking | ELLLATECH', robots: 'noindex, nofollow' })
 
 const token = computed(() => String(route.params.token))
-const tracked = ref<TrackedCarpet | TrackedRepair | null>(null)
+const tracked = ref<TrackedCarpet | TrackedRepair | TrackedOrder | null>(null)
 const state = ref<'loading' | 'ok' | 'missing' | 'error' | 'offline'>(online ? 'loading' : 'offline')
 
 async function load() {
   try {
-    tracked.value = await $fetch<TrackedCarpet | TrackedRepair>(`/api/track/${encodeURIComponent(token.value)}`)
+    tracked.value = await $fetch<TrackedCarpet | TrackedRepair | TrackedOrder>(`/api/track/${encodeURIComponent(token.value)}`)
     state.value = 'ok'
   } catch (err: unknown) {
     state.value = (err as { statusCode?: number }).statusCode === 404 ? 'missing' : 'error'
@@ -46,6 +47,7 @@ onMounted(() => {
       </div>
 
       <TrackRepair v-else-if="tracked?.kind === 'repair'" :repair="tracked" :token="token" @refresh="load" @updated="tracked = $event" />
+      <TrackOrder v-else-if="tracked?.kind === 'order'" :order="tracked" :token="token" @updated="tracked = $event" />
       <TrackCarpet v-else-if="tracked?.kind === 'carpet'" :booking="tracked" @refresh="load" />
     </section>
   </div>

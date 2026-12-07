@@ -31,6 +31,7 @@ onMounted(() => {
 })
 
 const links = [
+  { to: '/shop/', label: 'Shop' },
   { to: '/for-business/', label: 'For business' },
   { to: '/pricing/', label: 'Pricing' },
   { to: '/guides/', label: 'Guides' },
