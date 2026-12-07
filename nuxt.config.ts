@@ -23,6 +23,10 @@ export default defineNuxtConfig({
       phone: process.env.NUXT_PUBLIC_PHONE ?? '',
       email: process.env.NUXT_PUBLIC_EMAIL ?? '',
       address: process.env.NUXT_PUBLIC_ADDRESS ?? '',
+      // Shown on the QR landing page and the agent page, e.g. "Mon to Sat, 7am to 9pm".
+      hours: process.env.NUXT_PUBLIC_HOURS ?? '',
+      // The estate the shop serves, e.g. "Example Estate".
+      estate: process.env.NUXT_PUBLIC_ESTATE ?? '',
       googleVerification: process.env.NUXT_PUBLIC_GOOGLE_VERIFICATION ?? ''
     }
   },
@@ -34,12 +38,12 @@ export default defineNuxtConfig({
       title: 'ELLLATECH Horizon Limited',
       meta: [
         { name: 'color-scheme', content: 'light' },
-        { name: 'theme-color', content: '#1c1546' },
+        { name: 'theme-color', content: '#0b2545' },
         { name: 'referrer', content: 'strict-origin-when-cross-origin' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' }
       ],
       link: [
-        { rel: 'icon', href: `${baseURL}brand/ELLLATECH-symbol-color.svg`, type: 'image/svg+xml' },
+        { rel: 'icon', href: `${baseURL}brand/ELLLATECH-symbol.svg`, type: 'image/svg+xml' },
         { rel: 'icon', href: `${baseURL}favicon-32.png`, type: 'image/png', sizes: '32x32' },
         { rel: 'apple-touch-icon', href: `${baseURL}apple-touch-icon.png` }
       ]
@@ -48,7 +52,7 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       crawlLinks: true,
-      routes: ['/', '/services', '/for-business', '/how-it-works', '/about', '/contact', '/quote', '/faq', '/privacy', '/credits', '/pricing', '/guides', '/glossary', '/checklists', '/sw', '/help-me-choose', '/search', '/site-map', '/gallery', '/work-with-us', '/sitemap.xml', '/robots.txt'],
+      routes: ['/', '/karibu', '/posters', '/services', '/for-business', '/how-it-works', '/about', '/contact', '/quote', '/faq', '/privacy', '/credits', '/pricing', '/guides', '/glossary', '/checklists', '/sw', '/help-me-choose', '/search', '/site-map', '/gallery', '/work-with-us', '/sitemap.xml', '/robots.txt'],
       failOnError: true
     }
   },

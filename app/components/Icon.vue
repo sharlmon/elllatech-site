@@ -45,6 +45,29 @@ defineProps<{ name: string; size?: number; label?: string }>()
       <circle cx="12" cy="17.5" r="2.2" />
       <path d="M8 7.8l2.7 7.6M16 7.8l-2.7 7.6M8.3 6.5h7.4" />
     </template>
+    <!-- shopping bag -->
+    <template v-else-if="name === 'bag'">
+      <path d="M5 8h14l-1.2 12.5H6.2z" />
+      <path d="M9 10.5V6.8a3 3 0 0 1 6 0v3.7" />
+    </template>
+    <!-- wrench -->
+    <template v-else-if="name === 'wrench'">
+      <path d="M14.7 6.3a4 4 0 0 0-5.3 5.2l-5.7 5.7a1.8 1.8 0 0 0 2.6 2.6l5.7-5.7a4 4 0 0 0 5.2-5.3l-2.5 2.5-2.3-.3-.3-2.3z" />
+    </template>
+    <!-- rolled carpet -->
+    <template v-else-if="name === 'carpet'">
+      <circle cx="7" cy="12" r="4.5" />
+      <circle cx="7" cy="12" r="1.5" />
+      <path d="M7 7.5h13v9H7M11.5 12h5.5" />
+    </template>
+    <template v-else-if="name === 'clock'">
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 7.5V12l3 2" />
+    </template>
+    <template v-else-if="name === 'shield'">
+      <path d="M12 3l7 3v5.5c0 4.3-3 7.9-7 9.5-4-1.6-7-5.2-7-9.5V6z" />
+      <path d="M9 12l2 2 4-4" />
+    </template>
     <template v-else-if="name === 'whatsapp'">
       <path d="M3.5 20.5l1.2-4.1A8.5 8.5 0 1 1 8 19.5z" />
       <path d="M9 8.8c0 3 2.6 5.8 5.8 6 .6 0 1.3-.5 1.3-1.1l-1.7-.9-.9.6c-1-.4-2-1.4-2.4-2.4l.6-.9-.9-1.7c-.6 0-1.2.7-1.2 1.4z" />

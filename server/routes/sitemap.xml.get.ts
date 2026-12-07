@@ -7,6 +7,7 @@ export default defineEventHandler(event => {
   const site = String(useRuntimeConfig(event).public.siteUrl || '').replace(/\/$/, '')
   const paths = [
     '/',
+    '/karibu/',
     '/services/',
     '/for-business/',
     '/how-it-works/',

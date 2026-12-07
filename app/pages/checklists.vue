@@ -39,7 +39,7 @@ const icon = (slug: string) => SERVICES.find(s => s.slug === slug)!.icon
         <ul class="mt-5 space-y-1 print:mt-2">
           <li v-for="(item, i) in l.items" :key="item">
             <label class="flex min-h-11 cursor-pointer items-center gap-3 rounded-xl px-2 py-1.5 hover:bg-mist print:min-h-0 print:py-0.5">
-              <input v-model="done[`${l.service}-${i}`]" type="checkbox" class="h-5 w-5 shrink-0 accent-[#3e2f78]" />
+              <input v-model="done[`${l.service}-${i}`]" type="checkbox" class="h-5 w-5 shrink-0 accent-[#1a5fc0]" />
               <span :class="done[`${l.service}-${i}`] ? 'text-ink-soft line-through' : 'text-ink'">{{ item }}</span>
             </label>
           </li>

@@ -1,0 +1,9 @@
+{
+  "base": "https://sharlmon.github.io/elllatech-site",
+  "spots": [
+    "gate",
+    "shop",
+    "noticeboard",
+    "flyer"
+  ]
+}

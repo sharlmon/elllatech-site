@@ -41,7 +41,7 @@ useJsonLd('service', {
           </div>
         </div>
         <div class="relative">
-          <span class="absolute -right-3 -top-3 h-24 w-24 rounded-tr-[100%] sm:-right-5 sm:-top-5 sm:h-32 sm:w-32" :class="accent" aria-hidden="true" />
+          <span class="absolute -right-3 -top-3 h-24 w-24 rounded-full sm:-right-5 sm:-top-5 sm:h-32 sm:w-32" :class="accent" aria-hidden="true" />
           <div class="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-xl shadow-deep/15">
             <Photo :name="service.photo" priority sizes="(min-width: 1024px) 50vw, 100vw" />
           </div>
@@ -79,6 +79,27 @@ useJsonLd('service', {
             <span class="text-lg">{{ o }}</span>
           </li>
         </ul>
+      </div>
+    </section>
+
+    <!-- At the counter: what to bring, staying safe, opening hours (agent services) -->
+    <section v-if="service.bring || service.safety" class="wrap pb-14 sm:pb-20">
+      <p class="eyebrow">At the counter</p>
+      <h2 class="mt-2 text-3xl sm:text-4xl">Before you come in</h2>
+      <div class="mt-8 grid gap-5 md:grid-cols-2">
+        <div v-if="service.bring" class="card p-6 sm:p-8">
+          <h3 class="flex items-center gap-3 text-xl"><Icon name="check" :size="22" class="text-deep" /> What to bring</h3>
+          <ul class="mt-4 space-y-3">
+            <li v-for="b in service.bring" :key="b" class="flex gap-3"><span class="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-soft" aria-hidden="true" />{{ b }}</li>
+          </ul>
+          <p v-if="contact.hours" class="mt-6 flex items-center gap-2 rounded-2xl bg-mist px-4 py-3 font-semibold text-night"><Icon name="clock" :size="20" class="text-deep" /> Open {{ contact.hours }}</p>
+        </div>
+        <div v-if="service.safety" class="rounded-3xl bg-night p-6 text-white sm:p-8">
+          <h3 class="flex items-center gap-3 !text-white text-xl"><Icon name="shield" :size="22" class="text-horizon" /> Keep your money safe</h3>
+          <ul class="mt-4 space-y-3">
+            <li v-for="t in service.safety" :key="t" class="flex gap-3 text-lavender"><span class="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-horizon" aria-hidden="true" />{{ t }}</li>
+          </ul>
+        </div>
       </div>
     </section>
 

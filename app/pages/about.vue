@@ -21,10 +21,10 @@ const values = [
           <p class="eyebrow">About us</p>
           <h1 class="mt-2 max-w-3xl text-4xl sm:text-5xl">Everyday services and digital work, under one name</h1>
           <p class="mt-5 max-w-2xl text-lg text-ink-soft">
-            ELLLATECH HORIZON LIMITED brings services people use every day together with digital work for other businesses. The four tiles in our logo are the four lines of work, sitting together as one business. The amber quarter circle is the horizon in our name: the point we keep looking toward.
+            ELLLATECH HORIZON LIMITED brings services people use every day together with digital work for other businesses. Our logo shows a phone with a repair gear that rolls out into a freshly cleaned carpet: technology and everyday services, side by side in one place.
           </p>
         </div>
-        <img :src="`${base}brand/ELLLATECH-symbol-reverse.svg`" alt="The ELLLATECH mark: four tiles and an amber horizon" width="320" height="320" class="float-slow mx-auto w-56 sm:w-72" />
+        <span class="float-slow mx-auto flex aspect-square w-56 items-center justify-center rounded-full bg-white p-8 shadow-2xl shadow-black/20 sm:w-72"><img :src="`${base}brand/ELLLATECH-symbol.svg`" alt="The ELLLATECH mark: a phone with a repair gear rolling out into a clean carpet" width="320" height="320" class="w-full" /></span>
       </div>
     </section>
 

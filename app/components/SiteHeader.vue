@@ -56,7 +56,7 @@ const mobileLinks = [
   <header class="sticky top-0 z-40 border-b bg-white/90 backdrop-blur transition-shadow" :class="scrolled ? 'border-line shadow-md shadow-deep/5' : 'border-transparent'">
     <div class="wrap flex h-16 items-center justify-between gap-4">
       <NuxtLink to="/" class="flex shrink-0 items-center" aria-label="ELLLATECH Horizon Limited, home">
-        <img :src="`${base}brand/ELLLATECH-lockup-horizontal-color.svg`" alt="ELLLATECH Horizon Limited" width="170" height="46" class="h-9 w-auto sm:h-10" />
+        <img :src="`${base}brand/ELLLATECH-logo.svg`" alt="ELLLATECH Horizon Limited" width="160" height="70" class="h-12 w-auto sm:h-14" />
       </NuxtLink>
 
       <nav class="hidden items-center gap-0.5 lg:flex" aria-label="Main">

@@ -14,7 +14,7 @@ const link = computed(() => contact.whatsapp(props.message ?? 'Hello ELLLATECH,'
         <div class="absolute inset-0 bg-night/75" />
       </div>
       <span class="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-bl-full bg-horizon/90" aria-hidden="true" />
-      <span class="pointer-events-none absolute -bottom-12 -left-12 h-44 w-44 rounded-tr-full bg-deep" aria-hidden="true" />
+      <span class="pointer-events-none absolute -bottom-12 -left-12 h-44 w-44 rounded-full bg-deep" aria-hidden="true" />
       <div class="relative">
         <h2 class="mx-auto max-w-xl !text-white text-3xl sm:text-4xl">{{ title ?? 'Tell us what you need' }}</h2>
         <p class="mx-auto mt-3 max-w-lg text-lavender">{{ text ?? 'Send a message and we will reply with the details and the price.' }}</p>

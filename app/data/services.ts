@@ -24,6 +24,9 @@ export interface Service {
   faq: { question: string; answer: string }[]
   /** First line of the WhatsApp message a visitor sends. */
   message: string
+  /** Optional: what to bring to the counter, and safety tips (used by the agent services page). */
+  bring?: string[]
+  safety?: string[]
 }
 
 export const SERVICES: Service[] = [
@@ -60,7 +63,11 @@ export const SERVICES: Service[] = [
     photo2: 'fintech-4',
     tile: 'tr',
     intro: 'Everyday money services close to where you are: M-Pesa and banking agent services.',
-    offers: ['M-Pesa services', 'Mobile banking agent services', 'Friendly help if you are not sure how something works'],
+    offers: [
+      'M-Pesa agent services, such as deposits and withdrawals',
+      'Banking agent services for the banks we work with (ask us which)',
+      'Friendly help if you are not sure how something works'
+    ],
     steps: [
       { title: 'Ask what is available', text: 'Send us a message or call to check the service you need.' },
       { title: 'Come with your details', text: 'Bring your phone and the identification the service requires.' },
@@ -70,7 +77,18 @@ export const SERVICES: Service[] = [
       { question: 'Which services can I use?', answer: 'We offer M-Pesa and mobile banking agent services. Message us to check that the exact service you need is available.' },
       { question: 'Will you ever ask for my PIN?', answer: 'No. Never share your M-Pesa or bank PIN with anyone, including us.' }
     ],
-    message: 'Hello ELLLATECH, I would like to ask about your M-Pesa and banking agent services.'
+    message: 'Hello ELLLATECH, I would like to ask about your M-Pesa and banking agent services.',
+    bring: [
+      'Your phone, with your SIM card in it.',
+      'Your original ID card or passport. It is needed for registration and for some transactions.',
+      'For bank services, your account details. Never your PIN.'
+    ],
+    safety: [
+      'We will never ask for your PIN. Type it yourself, out of sight.',
+      'Wait for the confirmation message before you leave the counter.',
+      'Count your cash at the counter.',
+      'If someone calls to say they sent you money by mistake, check your own M-Pesa balance before sending anything back.'
+    ]
   },
   {
     slug: 'ict',

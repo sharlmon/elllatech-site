@@ -62,7 +62,7 @@ const steps = [
       <div class="marquee-track">
         <ul v-for="n in 2" :key="n" class="flex shrink-0 items-center">
           <li v-for="w in band" :key="w" class="flex items-center gap-8 pr-8 text-xl font-extrabold uppercase tracking-wide sm:text-2xl">
-            {{ w }} <span class="h-3 w-3 rounded-tr-full bg-night" />
+            {{ w }} <span class="h-3 w-3 rounded-full bg-night" />
           </li>
         </ul>
       </div>
