@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // A carpet wash booking on the customer's tracking page.
 import { formatKes } from '~~/server/utils/pricing'
-import { STATUS_FLOW, SLOT_TEXT, formatDate, formatWhen, statusText, type BookingStatus, type Handover } from '~/data/booking'
+import { STATUS_FLOW, SLOT_TEXT, formatDate, statusText, type BookingStatus, type Handover } from '~/data/booking'
 
 export interface TrackedCarpet {
   kind: 'carpet'; reference: string; status: BookingStatus; firstName: string; handover: Handover; preferredDate: string; preferredSlot: string
@@ -14,7 +14,20 @@ defineEmits<{ refresh: [] }>()
 const contact = useContact()
 
 const stepIndex = computed(() => STATUS_FLOW.indexOf(props.booking.status))
-const when = (status: string) => props.booking.events.find(e => e.kind === 'status' && e.status === status)?.at ?? (status === 'received' ? props.booking.events[0]?.at : undefined)
+const CARPET_ICONS: Record<string, string> = { received: 'list', confirmed: 'check', collected: 'carpet', washing: 'laundry', ready: 'clock', completed: 'home' }
+const timeline = computed(() => STATUS_FLOW.map(s => ({
+  key: s,
+  title: statusText(s, props.booking.handover).title,
+  icon: CARPET_ICONS[s] ?? 'check',
+  at: when(s),
+  // The only date the booking holds is the day the customer chose for handing the carpets over.
+  note: s === 'collected' && STATUS_FLOW.indexOf(props.booking.status) < STATUS_FLOW.indexOf('collected')
+    ? `${props.booking.handover === 'pickup' ? 'Planned collection' : 'Planned drop-off'}: ${formatDate(props.booking.preferredDate)}, ${SLOT_TEXT[props.booking.preferredSlot]?.toLowerCase()}`
+    : undefined
+})))
+function when(status: string) {
+  return props.booking.events.find(e => e.kind === 'status' && e.status === status)?.at ?? (status === 'received' ? props.booking.events[0]?.at : undefined)
+}
 </script>
 
 <template>
@@ -24,18 +37,7 @@ const when = (status: string) => props.booking.events.find(e => e.kind === 'stat
     <p class="mt-2 text-lg text-ink-soft">{{ statusText(booking.status, booking.handover).text }}</p>
 
     <!-- Progress -->
-    <ol v-if="booking.status !== 'cancelled'" class="mt-8 rounded-3xl bg-white p-5 shadow-sm sm:p-7">
-      <li v-for="(s, i) in STATUS_FLOW" :key="s" class="relative flex gap-4 pb-6 last:pb-0">
-        <span v-if="i < STATUS_FLOW.length - 1" class="absolute left-[15px] top-8 h-[calc(100%-2rem)] w-0.5" :class="i < stepIndex ? 'bg-deep' : 'bg-line'" aria-hidden="true" />
-        <span class="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold" :class="i < stepIndex ? 'bg-deep text-white' : i === stepIndex ? 'bg-horizon text-night ring-4 ring-soft/30' : 'bg-mist text-ink-soft'">
-          <Icon v-if="i < stepIndex" name="check" :size="16" /><template v-else>{{ i + 1 }}</template>
-        </span>
-        <div class="pt-1">
-          <p class="font-bold" :class="i <= stepIndex ? 'text-night' : 'text-ink-soft'">{{ statusText(s, booking.handover).title }}</p>
-          <p v-if="i <= stepIndex && when(s)" class="text-sm text-ink-soft">{{ formatWhen(when(s)!) }}</p>
-        </div>
-      </li>
-    </ol>
+    <JobTimeline v-if="booking.status !== 'cancelled'" :steps="timeline" :current="stepIndex" />
 
     <!-- Details -->
     <dl class="mt-5 grid gap-4 rounded-3xl bg-white p-5 shadow-sm sm:grid-cols-2 sm:p-7">
