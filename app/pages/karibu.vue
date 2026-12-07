@@ -18,7 +18,7 @@ usePageSeo(
         <p class="text-lg font-bold text-deep">
           Karibu!<span v-if="contact.estate"> Your neighbours in {{ contact.estate }}.</span>
         </p>
-        <h1 class="mt-2 text-4xl !font-extrabold sm:text-5xl">What do you need today?</h1>
+        <h1 class="mt-2 text-4xl sm:text-5xl">What do you need today?</h1>
         <p lang="sw" class="mt-2 text-lg text-ink-soft">Unahitaji nini leo?</p>
       </div>
 

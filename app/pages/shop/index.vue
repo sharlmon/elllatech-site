@@ -125,7 +125,7 @@ onBeforeUnmount(() => observer?.disconnect())
   <div class="bg-grouped">
     <section class="wrap pb-6 pt-8 sm:pt-12">
       <Breadcrumbs :items="[{ label: 'ICT accessories and repairs', to: '/services/ict/' }, { label: 'Shop' }]" />
-      <h1 class="mt-4 text-4xl !font-extrabold sm:text-5xl">Phone and computer accessories</h1>
+      <h1 class="mt-4 text-4xl sm:text-5xl">Phone and computer accessories</h1>
       <p lang="sw" class="mt-1 text-lg text-ink-soft">Vifaa vya simu na kompyuta</p>
       <p class="mt-3 max-w-2xl text-lg text-ink-soft">Order here and collect at the shop. Pay with M-Pesa on your phone, or with cash or M-Pesa at the counter.</p>
     </section>
@@ -201,7 +201,7 @@ onBeforeUnmount(() => observer?.disconnect())
                 <span>{{ l.quantity }} × {{ l.name }}</span><span class="shrink-0 font-semibold">{{ formatKes(l.priceCents * l.quantity) }}</span>
               </li>
             </ul>
-            <p class="mt-3 flex justify-between border-t border-line pt-3 text-lg font-extrabold text-night"><span>Total</span><span>{{ formatKes(totalCents) }}</span></p>
+            <p class="mt-3 flex justify-between border-t border-line pt-3 text-lg font-semibold text-night"><span>Total</span><span>{{ formatKes(totalCents) }}</span></p>
 
             <form class="mt-5 space-y-4" novalidate @submit.prevent="placeOrder">
               <label class="block text-sm font-semibold text-ink-soft">Name

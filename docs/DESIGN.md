@@ -78,39 +78,45 @@ Visitors use cheap Android phones on mobile data as much as iPhones. System font
 images help both. Dark mode is not supported yet; the tokens below define dark values so it can be
 added in one place later.
 
+## AstraeHomes look (December 2026)
+
+The owners asked for the layout and feel of the AstraeHomes site (astraehomes.com) in ELLLATECH's
+blue and white. What was carried over, and how its colours were mapped:
+
+- **Type:** Outfit for everything (served from the site, SIL Open Font License). Large headlines
+  at weight 400 with tight letter spacing (-0.035em); section headings 500; card titles 600.
+  Uppercase, widely spaced eyebrows above section titles. This replaces Figtree headings with
+  system-font body text from the review above.
+- **Colour mapping:** AstraeHomes' navy is ELLLATECH navy (#0b2545) and button blue (#1a5fc0);
+  its lilac accent is ELLLATECH sky (#4fb3f6), used for fills and for text only on navy
+  (6.68:1). Eyebrows on white are text blue (#1b66cc).
+- **Public pages:** a 78 px white header that blurs what scrolls under it, with pill links
+  (the current page outlined in blue) and a 44 px menu button; on phones a menu of rows with icon
+  tiles. The home page opens with full-width photo slides (one per line of work, dark shade,
+  sky "next step" pill and a see-through pill, round arrow buttons and dots), then the counter
+  question, photo cards, numbered steps under a blue rule, one navy band, guides, questions as
+  cards with icon tiles, and a closing photo band. The footer is white with a top rule.
+- **Staff:** a navy sidebar (266 px, slides in on phones) grouped as Work, Shop and Business, the
+  current page marked with a sky bar; a slim white bar with who is signed in; pages on the pale
+  band. Sign in is a split card with a photograph.
+- **Kept from the review:** 17 px body in rem, field outlines at 3.65:1, press states, solid
+  bars when the reader asks for less transparency, no automatic movement when they ask for
+  reduced motion (the slides then stay still and pause on hover or focus anyway).
+
 ## Tokens
 
-| Role | Light | Dark (later) | Contrast |
-| --- | --- | --- | --- |
-| Surface (page) | #ffffff | #0b1626 | |
-| Grouped surface (bands, list backgrounds) | #f3f7fc | #111f33 | |
-| Content (text) | #0b2545 navy | #eaf3fd | 15.4:1 on white, 14.3:1 on grouped |
-| Secondary text | #3d5a80 | #a9bfd9 | 7.06:1 on white, 6.57:1 on grouped |
-| Accent (primary buttons, links) | #1a5fc0 | #4fb3f6 | 6.1:1 on white; white text on it 6.1:1 |
-| Signal (fills only, never text on white) | #4fb3f6 sky | | navy on sky 6.68:1; sky on white 2.3:1, so never text |
-| Separator | #d3e6f6 | | decorative only |
-| Field outline | #6b88ad | | 3.65:1 on white |
+| Role | Light | Contrast |
+| --- | --- | --- |
+| Surface (page) | #ffffff | |
+| Grouped surface (bands, staff workspace) | #f4f7fb | |
+| Content (text) | #0b2545 navy | 15.4:1 on white |
+| Secondary text | #4a5d78 | 6.6:1 on white |
+| Accent (primary buttons, links) | #1a5fc0 | 6.1:1 on white; white text on it 6.1:1 |
+| Signal (fills, text on navy) | #4fb3f6 sky | navy on sky 6.68:1; sky on white 2.3:1, so never text on white |
+| Separator | #dbe5f0 | decorative only |
+| Field outline | #6b88ad | 3.65:1 on white |
 
-Type: headings in Figtree 700 (34, 28, 22 px on phones, larger on wide screens); body in the
-system font at 17 px with 1.5 line height; small print 14 px; no text under 12 px. Codes in the
-system monospace font.
+Type: Outfit; headlines 400, section headings 500, card titles 600; body 17 px with 1.55 line
+height; small print 14 px; no text under 12 px. Codes in the system monospace font.
 
-Layout: content first, one column on phones, grouped bands for lists of choices.
-
-```
-phone                          wide screen
-+----------------------+       +------------------------------------------+
-| logo          search |       | logo   links ...                 search  |
-|----------------------|       |------------------------------------------|
-| What do you need     |       | What do you need     | [M-Pesa      >]   |
-| today?               |       | today?               | [Accessories >]   |
-| [M-Pesa          >]  |       | Kiswahili line       | [Repairs     >]   |
-| [Accessories     >]  |       |                      | [Carpet wash >]   |
-| [Repairs         >]  |       |------------------------------------------|
-| [Carpet wash     >]  |       | photo cards, steps, guides, questions    |
-|----------------------|       +------------------------------------------+
-| [Call]  [WhatsApp]   |
-+----------------------+
-```
-
-Motion: none beyond press states and a short fade between pages.
+Motion: press states, a short fade between pages, and the home page slides (every 7 seconds, not at all with reduced motion, paused on hover or focus).

@@ -73,7 +73,7 @@ const field = 'mt-1 block w-full rounded-xl border border-field bg-white px-3 py
       <div class="flex justify-between"><dt class="text-ink-soft">{{ priceLabel }}</dt><dd class="font-bold text-night">{{ priceCents !== null ? formatKes(priceCents) : 'Not set yet' }}</dd></div>
       <div class="flex justify-between"><dt class="text-ink-soft">Paid</dt><dd class="font-bold text-night">{{ formatKes(paidCents) }}</dd></div>
       <div v-if="priceCents !== null && owed !== 0" class="flex justify-between border-t border-line pt-1" :class="owed > 0 ? 'text-night' : 'text-amber-900'">
-        <dt class="font-semibold">{{ owed > 0 ? 'Still to pay' : 'Paid more than the price' }}</dt><dd class="font-extrabold">{{ formatKes(Math.abs(owed)) }}</dd>
+        <dt class="font-semibold">{{ owed > 0 ? 'Still to pay' : 'Paid more than the price' }}</dt><dd class="font-semibold">{{ formatKes(Math.abs(owed)) }}</dd>
       </div>
       <p v-else-if="priceCents !== null && paidCents > 0" class="flex items-center gap-1.5 border-t border-line pt-1 font-bold text-green-800"><Icon name="check" :size="18" /> Fully paid</p>
     </dl>

@@ -68,7 +68,7 @@ const holdUntil = computed(() => (props.order.expiresAt ? formatWhen(props.order
     <!-- Paying by M-Pesa -->
     <div v-if="paying" class="mt-6 rounded-3xl bg-night p-5 text-white shadow-sm sm:p-7">
       <p class="text-sm text-lavender">To pay</p>
-      <p class="text-4xl font-extrabold">{{ formatKes(owed) }}</p>
+      <p class="text-4xl font-semibold">{{ formatKes(owed) }}</p>
       <template v-if="promptOpen">
         <p class="mt-3 font-semibold">Check your phone ending {{ order.phoneEnding }}. An M-Pesa prompt is waiting: enter your PIN to pay.</p>
         <p class="mt-1 text-sm text-lavender" aria-live="polite">This page updates by itself when the payment comes through.</p>
@@ -88,7 +88,7 @@ const holdUntil = computed(() => (props.order.expiresAt ? formatWhen(props.order
     <!-- Pay at the shop -->
     <div v-else-if="order.status === 'placed'" class="mt-6 rounded-3xl bg-white p-5 shadow-sm sm:p-7">
       <p class="text-sm text-ink-soft">To pay when you collect</p>
-      <p class="text-4xl font-extrabold text-night">{{ formatKes(owed) }}</p>
+      <p class="text-4xl font-semibold text-night">{{ formatKes(owed) }}</p>
       <p class="mt-2 text-night">Bring your order number <span class="code-chip text-sm">{{ order.reference }}</span> to the shop. Pay with cash or M-Pesa at the counter.</p>
       <p v-if="holdUntil" class="mt-2 text-sm text-ink-soft">We hold your items until {{ holdUntil }}.</p>
     </div>
@@ -106,7 +106,7 @@ const holdUntil = computed(() => (props.order.expiresAt ? formatWhen(props.order
           <span>{{ i.quantity }} × {{ i.name }}</span><span class="shrink-0 font-semibold">{{ formatKes(i.unitPriceCents * i.quantity) }}</span>
         </li>
       </ul>
-      <p class="mt-3 flex justify-between border-t border-line pt-3 text-lg font-extrabold text-night"><span>Total</span><span>{{ formatKes(order.totalCents) }}</span></p>
+      <p class="mt-3 flex justify-between border-t border-line pt-3 text-lg font-semibold text-night"><span>Total</span><span>{{ formatKes(order.totalCents) }}</span></p>
       <p v-if="order.paidCents > 0" class="mt-1 flex justify-between text-ink-soft"><span>Paid</span><span>{{ formatKes(order.paidCents) }}</span></p>
     </div>
 

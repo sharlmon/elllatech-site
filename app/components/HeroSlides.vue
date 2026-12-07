@@ -1,0 +1,60 @@
+<!-- The full-width photographs at the top of the home page, one per line of work, each with its own
+     headline and next step. -->
+<script setup lang="ts">
+import type { PhotoName } from '~/data/photos'
+
+const slides: { label: string; title: string; text: string; photo: PhotoName; to: string; action: string }[] = [
+  { label: 'Carpet wash and laundry', title: 'Clean carpets, picked up and brought back.', text: 'Book a carpet wash in a minute, see the price up front and follow it until it is home again.', photo: 'laundry-4', to: '/book/carpet/', action: 'Book a carpet wash' },
+  { label: 'Phone repairs and accessories', title: 'Your phone fixed, with the price agreed first.', text: 'Book a repair, approve the quote on your phone, and order chargers, cables and covers to collect.', photo: 'ict-3', to: '/book/repair/', action: 'Book a repair' },
+  { label: 'M-Pesa and banking', title: 'M-Pesa and bank agent, at our counter.', text: 'M-Pesa deposits and withdrawals, and banking agent services, with friendly help if you are not sure how something works.', photo: 'fintech-3', to: '/services/fintech/', action: 'See agent services' },
+  { label: 'For businesses', title: 'Move your business online, step by step.', text: 'Websites, simple business tools and moving paper work to digital, explained in plain language.', photo: 'digital-2', to: '/for-business/', action: 'See how we help' }
+]
+
+const current = ref(0)
+// Only the photograph on screen is fetched at first; the next one follows once the page is ready.
+const wanted = ref(new Set([0]))
+watch(current, i => wanted.value.add(i).add((i + 1) % slides.length))
+const held = ref(false)
+const slide = computed(() => slides[current.value]!)
+const show = (i: number) => { current.value = (i + slides.length) % slides.length }
+
+let timer: ReturnType<typeof setInterval> | undefined
+onMounted(() => {
+  const fetchNext = () => { wanted.value.add(1) }
+  if (document.readyState === 'complete') setTimeout(fetchNext, 1500)
+  else window.addEventListener('load', () => setTimeout(fetchNext, 1500), { once: true })
+  // No automatic movement for people who have asked their device to reduce it.
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  timer = setInterval(() => { if (!held.value) show(current.value + 1) }, 7000)
+})
+onBeforeUnmount(() => clearInterval(timer))
+</script>
+
+<template>
+  <section class="hero-slides" aria-roledescription="carousel" aria-label="What we do" @mouseenter="held = true" @mouseleave="held = false" @focusin="held = true" @focusout="held = false">
+    <template v-for="(item, i) in slides" :key="item.photo">
+      <Photo v-if="wanted.has(i)" :name="item.photo" sizes="100vw" :priority="i === 0" class="hero-slides__photo" :class="{ 'hero-slides__photo--on': i === current }" alt="" />
+    </template>
+    <div class="hero-slides__shade" />
+    <div class="wrap relative flex min-w-0 flex-col justify-center pb-36 pt-10">
+      <p class="eyebrow">{{ slide.label }}</p>
+      <h1 class="mt-4 max-w-[17ch] text-[clamp(2.5rem,6vw,4.8rem)] !leading-[1.02]">{{ slide.title }}</h1>
+      <p class="mt-5 max-w-xl text-lg leading-relaxed text-white/90">{{ slide.text }}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <NuxtLink :to="slide.to" class="btn btn-accent">{{ slide.action }} <Icon name="arrow-up-right" :size="18" /></NuxtLink>
+        <NuxtLink to="/help-me-choose/" class="btn btn-glass">Help me choose</NuxtLink>
+      </div>
+    </div>
+    <div class="absolute inset-x-0 bottom-5 flex flex-col items-center gap-3">
+      <div class="flex gap-3">
+        <button type="button" class="hero-slides__arrow" aria-label="Previous slide" @click="show(current - 1)"><Icon name="arrow-left" :size="20" /></button>
+        <button type="button" class="hero-slides__arrow" aria-label="Next slide" @click="show(current + 1)"><Icon name="arrow-right" :size="20" /></button>
+      </div>
+      <div class="flex">
+        <button v-for="(item, i) in slides" :key="item.label" type="button" class="p-1" :aria-label="`Show slide ${i + 1}: ${item.label}`" :aria-current="i === current || undefined" @click="show(i)">
+          <span class="block h-2 rounded-full transition-all" :class="i === current ? 'w-8 bg-horizon' : 'w-2 bg-white/60'" />
+        </button>
+      </div>
+    </div>
+  </section>
+</template>

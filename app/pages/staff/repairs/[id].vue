@@ -151,7 +151,7 @@ const field = 'mt-1 block w-full rounded-xl border border-field bg-white px-3 py
           <div class="rounded-2xl border border-line bg-white p-5">
             <h2 class="text-lg">Quote</h2>
             <template v-if="r.quoteCents !== null && !editingQuote">
-              <p class="mt-2 text-2xl font-extrabold text-night">{{ formatKes(r.quoteCents) }}</p>
+              <p class="mt-2 text-2xl font-semibold text-night">{{ formatKes(r.quoteCents) }}</p>
               <p class="whitespace-pre-line text-night">{{ r.quoteText }}</p>
               <p class="mt-2">
                 <span v-if="r.quoteResponse === 'approved'" class="rounded-full bg-green-100 px-3 py-1 text-sm font-bold text-green-900">Approved</span>

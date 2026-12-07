@@ -1,17 +1,21 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/figtree';
 
-/* Design system: see docs/DESIGN.md (reviewed against Apple's Human Interface Guidelines).
-   ELLLATECH brand colours: navy, blue, sky blue and white (from the logo). The token names are kept
-   from the first version so the pages did not need rewriting; read them as:
-   night = navy, deep = button blue, purple = text blue, soft = sky, lavender = pale sky (text on navy),
-   mist = light sky background, horizon = sky accent. Text pairs keep at least 4.5:1 contrast:
-   navy, deep or purple on white and mist; white and lavender on navy; navy on sky. */
+/* Outfit is served from this site (SIL Open Font License, see assets/fonts/OFL-Outfit.txt). */
+@font-face { font-family: 'Outfit'; font-weight: 400; font-display: swap; src: url('../fonts/outfit-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Outfit'; font-weight: 500; font-display: swap; src: url('../fonts/outfit-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Outfit'; font-weight: 600; font-display: swap; src: url('../fonts/outfit-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Outfit'; font-weight: 700; font-display: swap; src: url('../fonts/outfit-latin-700-normal.woff2') format('woff2'); }
+
+/* Design system: see docs/DESIGN.md. The layout and type follow the AstraeHomes site (Outfit, large
+   light headlines, photo hero, pill buttons, a navy sidebar for staff); the colours are ELLLATECH's
+   blue and white. Token names are kept from the first version:
+   night = navy, deep = button blue, purple = text blue, soft and horizon = sky (the accent),
+   lavender = pale sky (text on navy), mist = light sky background, grouped = pale band.
+   Text pairs keep at least 4.5:1: navy, deep or purple on white and mist; white and lavender on navy;
+   navy on sky. */
 @theme {
-  /* Body text and controls in the phone's own font (Roboto on Android, San Francisco on iPhone);
-     Figtree, the brand face, only for headings. */
-  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --font-display: 'Figtree Variable', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-sans: 'Outfit', 'Avenir Next', Avenir, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Outfit', 'Avenir Next', Avenir, 'Segoe UI', Roboto, sans-serif;
   --font-mono: ui-monospace, 'SF Mono', 'Roboto Mono', Menlo, Consolas, monospace;
 
   --color-night: #0b2545;
@@ -21,11 +25,11 @@
   --color-lavender: #bfe3fc;
   --color-mist: #e6f4fe;
   --color-horizon: #4fb3f6;
-  --color-line: #d3e6f6;
+  --color-line: #dbe5f0;
   --color-ink: #0b2545;
-  --color-ink-soft: #3d5a80;
-  /* Pale blue band behind grouped lists and page titles: navy 14.3:1, secondary text 6.57:1 on it. */
-  --color-grouped: #f3f7fc;
+  --color-ink-soft: #4a5d78;
+  /* Pale blue band behind grouped lists, page titles and the staff workspace. */
+  --color-grouped: #f4f7fb;
   /* Outline of text boxes and selects: 3.65:1 on white, so fields stay visible in sunlight. */
   --color-field: #6b88ad;
 }
@@ -37,25 +41,29 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 5.5rem;
   }
 
   /* 17px at the default setting, in rem so it grows with the reader's own text size. */
   body {
+    min-width: 320px;
     font-size: 1.0625rem;
-    line-height: 1.5;
+    line-height: 1.55;
   }
 
+  /* Large, light headlines with tight spacing; small headings get their weight back. */
   h1,
   h2,
   h3 {
     text-wrap: balance;
     color: var(--color-night);
     font-family: var(--font-display);
-    font-weight: 750;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
+    letter-spacing: -0.035em;
+    line-height: 1.08;
   }
+  h1 { font-weight: 400; }
+  h2 { font-weight: 500; }
+  h3 { font-weight: 600; letter-spacing: -0.02em; }
 
   a,
   button,
@@ -82,7 +90,7 @@
   }
 }
 
-/* A short fade between pages: the only motion on the site besides press states. */
+/* A short fade between pages. */
 .page-enter-active,
 .page-leave-active {
   transition: opacity 0.18s ease;
@@ -95,46 +103,58 @@
 @media print {
   header,
   footer,
+  aside,
   .no-print {
     display: none !important;
   }
 }
 
 @layer components {
-  /* Page titles: a large navy title on a pale blue band. Branding defers to content; the only navy
-     header is the home page's (.hero-dark). */
+  .wrap {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 77.5rem;
+    padding-inline: 1.25rem;
+  }
+
+  .eyebrow {
+    color: var(--color-purple);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  /* ---- sections of the public pages ---- */
+  .section {
+    padding-block: clamp(3.5rem, 8vw, 6.5rem);
+    scroll-margin-top: 78px;
+  }
+  .section-title {
+    margin-top: 0.75rem;
+    max-width: 20ch;
+    font-size: clamp(2rem, 4.2vw, 3.3rem);
+    font-weight: 400;
+    line-height: 1.06;
+  }
+
+  /* Page titles: a large light title on a pale blue band. */
   .hero {
     position: relative;
+    border-bottom: 1px solid var(--color-line);
     background: var(--color-grouped);
     color: var(--color-ink);
+  }
+  .hero h1 {
+    font-size: clamp(2.3rem, 5vw, 3.6rem);
+    line-height: 1.04;
   }
   .hero-dark {
     background: var(--color-night);
     color: #fff;
   }
 
-  /* The page the visitor is on is marked in the menu. */
-  nav a[aria-current='page'] {
-    background: var(--color-mist);
-    color: var(--color-night);
-  }
-
-  .wrap {
-    margin-inline: auto;
-    width: 100%;
-    max-width: 72rem;
-    padding-inline: 1.25rem;
-  }
-
-  .eyebrow {
-    color: var(--color-purple);
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
-
-  /* Buttons are at least 44px tall for thumbs. */
+  /* ---- buttons: pills, at least 44px tall for thumbs ---- */
   .btn {
     display: inline-flex;
     min-height: 2.9rem;
@@ -143,7 +163,7 @@
     gap: 0.55rem;
     border-radius: 999px;
     padding: 0.7rem 1.4rem;
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1.2;
     transition:
       transform 0.1s ease,
@@ -152,7 +172,6 @@
     -webkit-user-select: none;
     user-select: none;
   }
-  /* Every button shows it was pressed. */
   .btn:active:not(:disabled) {
     transform: scale(0.97);
   }
@@ -163,6 +182,7 @@
   .btn-primary {
     background: var(--color-deep);
     color: #fff;
+    box-shadow: 0 8px 24px rgb(26 95 192 / 22%);
   }
   .btn-primary:hover {
     background: #164f9f;
@@ -179,15 +199,31 @@
     background: var(--color-mist);
   }
   .btn-outline {
-    border: 2px solid var(--color-deep);
+    border: 1.5px solid var(--color-deep);
     color: var(--color-deep);
   }
   .btn-outline:hover,
   .btn-outline:active {
     background: var(--color-mist);
   }
+  /* On photographs and navy: sky with navy text (6.68:1 sky on navy), and a see-through outline. */
+  .btn-accent {
+    background: var(--color-horizon);
+    color: var(--color-night);
+  }
+  .btn-accent:hover {
+    background: #7fc8f8;
+  }
+  .btn-glass {
+    border: 1.5px solid rgb(255 255 255 / 55%);
+    background: rgb(255 255 255 / 10%);
+    color: #fff;
+  }
+  .btn-glass:hover {
+    background: rgb(255 255 255 / 20%);
+  }
 
-  /* Booking and repair numbers, set like an M-Pesa confirmation code: the one bold element. */
+  /* Booking and repair numbers, set like an M-Pesa confirmation code. */
   .code-chip {
     display: inline-block;
     border-radius: 0.6rem;
@@ -200,16 +236,16 @@
     white-space: nowrap;
   }
 
-  /* The bars that float over content (header, phone action bar): translucent where the browser can
-     blur and the reader has not asked for less transparency, plain white otherwise. */
+  /* Bars that float over content: translucent where the browser can blur and the reader has not
+     asked for less transparency, plain white otherwise. */
   .material-bar {
     background: #fff;
   }
   @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
     .material-bar {
-      background: rgb(255 255 255 / 0.78);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
-      backdrop-filter: saturate(180%) blur(20px);
+      background: rgb(255 255 255 / 94%);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
     }
   }
   @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
@@ -222,18 +258,346 @@
 
   .card {
     border: 1px solid var(--color-line);
-    border-radius: 1.5rem;
+    border-radius: 1rem;
     background: #fff;
+  }
+
+  /* ---- icon cards ---- */
+  .kpi {
+    border: 1px solid var(--color-line);
+    border-radius: 1rem;
+    background: #fff;
+    padding: 1.25rem 1.4rem;
+  }
+  .kpi-icon {
+    display: grid;
+    width: 2.4rem;
+    height: 2.4rem;
+    flex: none;
+    place-items: center;
+    border-radius: 0.7rem;
+    background: var(--color-mist);
+    color: var(--color-deep);
+  }
+
+  /* ---- public header ---- */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    border-bottom: 1px solid rgb(11 37 69 / 9%);
+  }
+  .site-header__inner {
+    display: flex;
+    min-height: 78px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .nav-pill {
+    display: grid;
+    height: 40px;
+    place-items: center;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    padding-inline: 15px;
+    color: var(--color-ink-soft);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .nav-pill:hover {
+    color: var(--color-deep);
+  }
+  .nav-pill[aria-current='page'],
+  .nav-pill--active {
+    border-color: var(--color-deep);
+    color: var(--color-deep);
+    font-weight: 700;
+  }
+  .menu-toggle {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    flex: none;
+    place-items: center;
+    border: 1px solid var(--color-line);
+    border-radius: 11px;
+    background: #fff;
+    color: var(--color-night);
+  }
+
+  /* Rows of the menu on small screens. */
+  .sheet-link {
+    position: relative;
+    display: grid;
+    min-height: 60px;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 14px;
+    border-radius: 14px;
+    padding: 8px 10px;
+    color: var(--color-night);
+    font-weight: 600;
+  }
+  .sheet-link:hover {
+    background: var(--color-grouped);
+  }
+  .sheet-link[aria-current='page'] {
+    background: var(--color-mist);
+  }
+  .sheet-link[aria-current='page']::before {
+    position: absolute;
+    top: 14px;
+    bottom: 14px;
+    left: 0;
+    width: 3px;
+    border-radius: 3px;
+    background: var(--color-deep);
+    content: '';
+  }
+  .sheet-icon {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--color-mist);
+    color: var(--color-deep);
+  }
+  .sheet-link[aria-current='page'] .sheet-icon {
+    background: var(--color-deep);
+    color: #fff;
+  }
+
+  /* ---- home page photo slides ---- */
+  .hero-slides {
+    position: relative;
+    display: flex;
+    overflow: hidden;
+    min-height: clamp(560px, calc(100svh - 130px), 740px);
+    background: var(--color-night);
+    color: #fff;
+  }
+  .hero-slides__photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 900ms ease;
+  }
+  .hero-slides__photo--on {
+    opacity: 1;
+  }
+  .hero-slides__shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgb(5 18 38 / 84%) 0%, rgb(5 18 38 / 60%) 45%, rgb(5 18 38 / 10%) 80%);
+  }
+  .hero-slides__arrow {
+    display: grid;
+    width: 46px;
+    height: 46px;
+    place-items: center;
+    border-radius: 999px;
+    background: var(--color-horizon);
+    color: var(--color-night);
+  }
+  .hero-slides__arrow:hover {
+    background: #7fc8f8;
+  }
+  @media (max-width: 860px) {
+    .hero-slides__shade {
+      background: linear-gradient(0deg, rgb(5 18 38 / 88%) 0%, rgb(5 18 38 / 66%) 60%, rgb(5 18 38 / 36%) 100%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-slides__photo {
+      transition: none;
+    }
+  }
+
+  /* ---- closing band: a photograph with a shade and a headline ---- */
+  .hero-band {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 24px;
+    background: var(--color-night);
+    color: #fff;
+    padding: clamp(1.5rem, 4vw, 3rem);
+  }
+  .hero-band::after {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    content: '';
+    background: linear-gradient(90deg, rgb(5 18 38 / 88%) 0%, rgb(5 18 38 / 58%) 55%, rgb(26 95 192 / 12%) 100%);
+  }
+  .hero-band > img,
+  .hero-band > picture {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+  }
+
+  /* ---- staff workspace ---- */
+  .app-shell {
+    min-height: 100vh;
+    background: var(--color-grouped);
+  }
+  .app-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 60;
+    display: flex;
+    width: 266px;
+    flex-direction: column;
+    background: var(--color-night);
+    color: var(--color-lavender);
+    transform: translateX(-100%);
+    transition: transform 0.25s;
+  }
+  .app-sidebar--open {
+    transform: none;
+  }
+  .app-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    background: rgb(11 37 69 / 45%);
+  }
+  .app-nav-label {
+    display: block;
+    padding: 7px 13px;
+    color: #8fa6c4;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .app-nav-link {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 11px;
+    margin-block: 2px;
+    border-radius: 10px;
+    padding-inline: 12px;
+    font-size: 0.92rem;
+    font-weight: 500;
+  }
+  .app-nav-link:hover {
+    background: rgb(255 255 255 / 6%);
+    color: #fff;
+  }
+  .app-nav-link--active,
+  .app-nav-link--active:hover {
+    background: rgb(79 179 246 / 18%);
+    color: #fff;
+    box-shadow: inset 3px 0 0 var(--color-horizon);
+  }
+  .app-nav-link--active svg {
+    color: var(--color-horizon);
+  }
+  .app-header {
+    position: sticky;
+    top: 0;
+    z-index: 35;
+    display: flex;
+    height: 65px;
+    align-items: center;
+    gap: 0.75rem;
+    border-bottom: 1px solid var(--color-line);
+    padding-inline: 14px;
+  }
+  .app-content {
+    padding: 1.25rem 0.9rem 3rem;
+  }
+  @media (min-width: 861px) {
+    .app-sidebar {
+      transform: none;
+    }
+    .app-stage {
+      padding-left: 266px;
+    }
+    .app-header {
+      height: 74px;
+      padding-inline: 32px;
+    }
+    .app-content {
+      padding: 2rem 2rem 3rem;
+    }
+    .app-only-small {
+      display: none !important;
+    }
+  }
+
+  /* ---- sign-in ---- */
+  .auth-frame {
+    display: flex;
+    min-height: 100svh;
+    align-items: center;
+    padding: 14px;
+    background: var(--color-grouped);
+  }
+  .auth-card {
+    display: grid;
+    width: min(1180px, 100%);
+    margin: auto;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 26px 72px rgb(11 37 69 / 18%), 0 5px 18px rgb(11 37 69 / 8%);
+  }
+  .auth-visual {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    min-height: 230px;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+    background: var(--color-night);
+    color: #fff;
+    padding: 1.5rem;
+  }
+  .auth-visual > img {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+  }
+  .auth-visual::after {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    content: '';
+    background: linear-gradient(0deg, rgb(5 18 38 / 90%) 0%, rgb(5 18 38 / 62%) 45%, rgb(5 18 38 / 20%) 100%);
+  }
+  @media (min-width: 861px) {
+    .auth-frame {
+      padding: clamp(24px, 4vw, 48px);
+    }
+    .auth-card {
+      min-height: clamp(520px, calc(100svh - 96px), 640px);
+      grid-template-columns: 1.06fr 0.94fr;
+      border-radius: 28px;
+    }
+    .auth-visual {
+      padding: 3rem;
+    }
   }
 }
 
-/* Text and controls inside the dark headers. Written outside the layers so they take priority over
-   the utility classes the pages use. Only the home page header is dark; contrast on navy: white 15.4:1,
-   pale sky 11.4:1, sky 6.68:1. */
-.hero-dark h1,
-.hero-dark h2,
-.hero-dark h3 {
+/* Text and controls on navy and on photographs. Outside the layers so they outrank utility classes.
+   Contrast on navy: white 15.4:1, pale sky 11.4:1, sky 6.68:1. */
+:is(.hero-dark, .hero-slides, .hero-band, .auth-visual, .band-dark) :is(h1, h2, h3) {
   color: #fff;
+}
+:is(.hero-dark, .hero-slides, .hero-band, .auth-visual, .band-dark) .eyebrow {
+  color: var(--color-horizon);
 }
 .hero-dark .card h2,
 .hero-dark .card h3 {
@@ -247,17 +611,15 @@
 .hero-dark .card .text-ink-soft {
   color: var(--color-ink-soft);
 }
-.hero-dark .eyebrow {
-  color: var(--color-horizon);
-}
 .hero-dark nav[aria-label='Breadcrumb'] .text-night {
   color: #fff;
 }
-.hero-dark .btn-primary {
+:is(.hero-dark, .hero-slides, .hero-band, .band-dark) .btn-primary {
   background: var(--color-horizon);
   color: var(--color-night);
+  box-shadow: none;
 }
-.hero-dark .btn-primary:hover {
+:is(.hero-dark, .hero-slides, .hero-band, .band-dark) .btn-primary:hover {
   background: #7fc8f8;
 }
 .hero-dark .btn-outline {
@@ -267,7 +629,7 @@
 .hero-dark .btn-outline:hover {
   background: rgb(255 255 255 / 0.1);
 }
-.hero-dark :focus-visible {
+:is(.hero-dark, .hero-slides, .hero-band, .auth-visual, .band-dark, .app-sidebar) :focus-visible {
   outline-color: var(--color-horizon);
 }
 
@@ -280,5 +642,8 @@
   .hero-dark h1,
   .hero-dark .text-ink-soft {
     color: var(--color-night);
+  }
+  .app-stage {
+    padding-left: 0 !important;
   }
 }

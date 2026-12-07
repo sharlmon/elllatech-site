@@ -46,7 +46,7 @@ async function answer(decision: 'approved' | 'declined') {
     <!-- The quote, and the customer's answer -->
     <div v-if="repair.quoteCents !== null && repair.status !== 'cancelled'" class="mt-6 rounded-3xl p-5 shadow-sm sm:p-7" :class="waiting ? 'bg-night text-white' : 'bg-white'">
       <p class="text-sm" :class="waiting ? 'text-lavender' : 'text-ink-soft'">Our quote</p>
-      <p class="text-4xl font-extrabold">{{ formatKes(repair.quoteCents) }}</p>
+      <p class="text-4xl font-semibold">{{ formatKes(repair.quoteCents) }}</p>
       <p v-if="repair.quoteText" class="mt-2 whitespace-pre-line" :class="waiting ? 'text-white' : 'text-night'">{{ repair.quoteText }}</p>
 
       <template v-if="waiting">
@@ -88,7 +88,7 @@ async function answer(decision: 'approved' | 'declined') {
       <div><dt class="text-sm text-ink-soft">Device</dt><dd class="font-semibold text-night">{{ DEVICE_TEXT[repair.deviceType] }}, {{ [repair.brand, repair.model].filter(Boolean).join(" ") }}</dd></div>
       <div><dt class="text-sm text-ink-soft">Problem</dt><dd class="font-semibold text-night">{{ PROBLEM_TEXT[repair.problem] }}</dd></div>
       <div><dt class="text-sm text-ink-soft">Bringing it in</dt><dd class="font-semibold text-night">{{ formatDate(repair.preferredDate) }}, {{ SLOT_TEXT[repair.preferredSlot] }}</dd></div>
-      <div v-if="repair.finalPriceCents !== null"><dt class="text-sm text-ink-soft">Price</dt><dd class="text-2xl font-extrabold text-night">{{ formatKes(repair.finalPriceCents) }}</dd></div>
+      <div v-if="repair.finalPriceCents !== null"><dt class="text-sm text-ink-soft">Price</dt><dd class="text-2xl font-semibold text-night">{{ formatKes(repair.finalPriceCents) }}</dd></div>
       <div v-if="repair.paidCents > 0"><dt class="text-sm text-ink-soft">Paid</dt><dd class="font-semibold text-night">{{ formatKes(repair.paidCents) }}<template v-if="repair.finalPriceCents !== null && repair.paidCents >= repair.finalPriceCents"> · fully paid</template></dd></div>
     </dl>
 

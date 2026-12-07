@@ -21,8 +21,8 @@ pnpm generate     # static site in .output/public
 ## Where things are
 
 - `app/data/services.ts`: the wording for each service (offers, steps, questions). Edit here.
-- `app/assets/css/main.css`: brand colours and the Figtree font.
-- `app/components/TileMosaic.vue`: four photos cut into the logo's four shapes, as the home page navigation.
+- `app/assets/css/main.css`: brand colours, the Outfit font and the shared styles (header, hero slides, cards, staff sidebar).
+- `app/components/HeroSlides.vue`: the home page photo slides, one per line of work. `app/components/StaffShell.vue`: the staff sidebar.
 - `public/brand/`: logo files from the brand pack.
 - `public/photos/` and `app/data/photos.ts`: the photographs (free Unsplash photos, credited on `/credits/`). To use the owners' own photos, save a 1400 px wide `NAME.webp`, an 800 px wide `NAME-800.webp` and a `NAME.jpg` (for sharing previews) under the same name, and update the description in `photos.ts`.
 

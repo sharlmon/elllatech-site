@@ -47,7 +47,7 @@ const when = (status: string) => props.booking.events.find(e => e.kind === 'stat
       </div>
       <div class="sm:col-span-2">
         <dt class="text-sm text-ink-soft">{{ booking.finalPriceCents !== null ? 'Price' : 'Estimated price' }}</dt>
-        <dd class="text-2xl font-extrabold text-night">
+        <dd class="text-2xl font-semibold text-night">
           <template v-if="booking.finalPriceCents !== null">{{ formatKes(booking.finalPriceCents) }}</template>
           <template v-else-if="booking.estimateCents !== null">{{ formatKes(booking.estimateCents) }}</template>
           <template v-else>We will confirm the price</template>
