@@ -11,11 +11,13 @@
     "typecheck": "vue-tsc --noEmit",
     "qr": "node tools/qr.mjs",
     "brand": "python3 tools/brand_assets.py",
-    "test": "vitest run"
+    "test": "vitest run",
+    "staff": "tsx tools/staff.ts"
   },
   "dependencies": {
     "@fontsource-variable/figtree": "5.3.0",
     "@tailwindcss/vite": "4.3.3",
+    "h3": "1.15.11",
     "nuxt": "4.5.2",
     "tailwindcss": "4.3.3",
     "vue": "3.5.43",
@@ -25,6 +27,7 @@
     "@types/node": "^24.10.13",
     "@types/qrcode": "^1.5.6",
     "qrcode": "1.5.4",
+    "tsx": "4.21.0",
     "typescript": "5.9.3",
     "vitest": "3.2.7",
     "vue-tsc": "3.3.11"
