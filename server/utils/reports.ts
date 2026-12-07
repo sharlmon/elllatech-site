@@ -12,11 +12,35 @@ export const nairobiDay = (ms: number) => nairobiToday(new Date(ms))
 
 const count = (db: DatabaseSync, sql: string, ...params: (string | number)[]) => (db.prepare(sql).get(...params) as { n: number }).n
 
+/** Every payment in the business, one row each: shop orders, carpet washes and repairs. */
+const ALL_PAYMENTS = `
+  SELECT 'shop' AS line, order_id AS job_id, method, amount_cents, receipt, staff_id, created_at FROM payments
+  UNION ALL
+  SELECT CASE WHEN booking_id IS NOT NULL THEN 'carpet' ELSE 'repair' END, COALESCE(booking_id, repair_id), method, amount_cents, receipt, staff_id, created_at FROM job_payments`
+
+type Line = 'shop' | 'carpet' | 'repair'
+
+/** Money in (net of refunds) between two moments, by method and by business line. */
+function takings(db: DatabaseSync, start: number, end: number) {
+  const rows = db.prepare(`SELECT line, method, COUNT(*) AS n, SUM(amount_cents) AS cents FROM (${ALL_PAYMENTS}) WHERE created_at >= ? AND created_at < ? GROUP BY line, method`).all(start, end) as
+    { line: Line; method: string; n: number; cents: number }[]
+  const methods = new Map<string, { method: string; count: number; cents: number }>()
+  const byLine = { shop: 0, carpet: 0, repair: 0 }
+  for (const r of rows) {
+    const m = methods.get(r.method) ?? { method: r.method, count: 0, cents: 0 }
+    m.count += r.n
+    m.cents += r.cents
+    methods.set(r.method, m)
+    byLine[r.line] += r.cents
+  }
+  const byMethod = [...methods.values()].sort((a, b) => a.method.localeCompare(b.method))
+  return { byMethod, byLine, totalCents: byMethod.reduce((sum, m) => sum + m.cents, 0) }
+}
+
 /** What needs doing now, for every staff member. */
 export function todayOverview(db: DatabaseSync, now = Date.now()) {
   const today = nairobiDay(now)
   const start = nairobiDayStart(today)
-  const takings = db.prepare('SELECT method, COUNT(*) AS n, SUM(amount_cents) AS cents FROM payments WHERE created_at >= ? AND created_at < ? GROUP BY method').all(start, start + DAY_MS) as { method: string; n: number; cents: number }[]
 
   return {
     today,
@@ -44,10 +68,7 @@ export function todayOverview(db: DatabaseSync, now = Date.now()) {
       repairs: count(db, 'SELECT COUNT(*) AS n FROM repairs WHERE created_at >= ?', start),
       orders: count(db, 'SELECT COUNT(*) AS n FROM orders WHERE created_at >= ?', start)
     },
-    takingsToday: {
-      byMethod: takings.map(t => ({ method: t.method, count: t.n, cents: t.cents })),
-      totalCents: takings.reduce((sum, t) => sum + t.cents, 0)
-    }
+    takingsToday: takings(db, start, start + DAY_MS)
   }
 }
 
@@ -67,11 +88,9 @@ const bounds = (r: ReportRange) => [nairobiDayStart(r.from), nairobiDayStart(r.t
 export function businessReport(db: DatabaseSync, range: ReportRange) {
   const [start, end] = bounds(range)
 
-  // Shop money: what actually came in (and went back out) in the period.
-  const byMethod = (db.prepare('SELECT method, COUNT(*) AS n, SUM(amount_cents) AS cents FROM payments WHERE created_at >= ? AND created_at < ? GROUP BY method ORDER BY method').all(start, end) as
-    { method: string; n: number; cents: number }[]).map(t => ({ method: t.method, count: t.n, cents: t.cents }))
+  // Money that actually came in (and went back out) in the period, across the business.
   const perDay = new Map<string, number>()
-  for (const p of db.prepare('SELECT amount_cents, created_at FROM payments WHERE created_at >= ? AND created_at < ?').all(start, end) as { amount_cents: number; created_at: number }[]) {
+  for (const p of db.prepare(`SELECT amount_cents, created_at FROM (${ALL_PAYMENTS}) WHERE created_at >= ? AND created_at < ?`).all(start, end) as { amount_cents: number; created_at: number }[]) {
     const d = nairobiDay(p.created_at)
     perDay.set(d, (perDay.get(d) ?? 0) + p.amount_cents)
   }
@@ -85,8 +104,8 @@ export function businessReport(db: DatabaseSync, range: ReportRange) {
     GROUP BY i.product_id ORDER BY qty DESC, cents DESC LIMIT 10`).all(start, end) as { product_id: number; name: string; qty: number; cents: number }[])
     .map(p => ({ productId: p.product_id, name: p.name, quantity: p.qty, cents: p.cents }))
 
-  // Work finished in the period, valued at its final price. These are not payments: carpet and
-  // repair money is taken at the counter and not recorded here yet.
+  // Work finished in the period, valued at its final price (the money for it is in takings, on the
+  // day it was paid).
   const finished = (table: 'bookings' | 'repairs', done: string) => {
     const events = table === 'bookings' ? 'booking_events' : 'repair_events'
     const key = table === 'bookings' ? 'booking_id' : 'repair_id'
@@ -112,9 +131,9 @@ export function businessReport(db: DatabaseSync, range: ReportRange) {
 
   return {
     range,
+    takings: takings(db, start, end),
+    perDay: days,
     shop: {
-      takings: { byMethod, totalCents: byMethod.reduce((sum, t) => sum + t.cents, 0) },
-      perDay: days,
       ordersPlaced: created('orders'),
       ordersCollected: count(db, "SELECT COUNT(*) AS n FROM orders o WHERE o.status = 'collected' AND (SELECT MAX(e.created_at) FROM order_events e WHERE e.order_id = o.id AND e.kind = 'status' AND e.status = 'collected') BETWEEN ? AND ?", start, end - 1),
       topProducts
@@ -127,18 +146,22 @@ export function businessReport(db: DatabaseSync, range: ReportRange) {
   }
 }
 
-/** Every payment in the period, for the accountant. */
+/** Every payment in the period (shop, carpets and repairs), for the accountant. */
 export function paymentsCsv(db: DatabaseSync, range: ReportRange) {
   const [start, end] = bounds(range)
   const rows = db.prepare(`
-    SELECT p.created_at, o.reference, p.method, p.amount_cents, p.receipt, s.username
-    FROM payments p JOIN orders o ON o.id = p.order_id LEFT JOIN staff s ON s.id = p.staff_id
-    WHERE p.created_at >= ? AND p.created_at < ? ORDER BY p.id`).all(start, end) as
-    { created_at: number; reference: string; method: string; amount_cents: number; receipt: string | null; username: string | null }[]
-  const lines = [['Date and time (Nairobi)', 'Order', 'Method', 'Amount (KES)', 'Receipt', 'Recorded by']]
+    SELECT p.line, p.created_at, p.method, p.amount_cents, p.receipt, s.username,
+      CASE p.line WHEN 'shop' THEN (SELECT reference FROM orders WHERE id = p.job_id)
+                  WHEN 'carpet' THEN (SELECT reference FROM bookings WHERE id = p.job_id)
+                  ELSE (SELECT reference FROM repairs WHERE id = p.job_id) END AS reference
+    FROM (${ALL_PAYMENTS}) p LEFT JOIN staff s ON s.id = p.staff_id
+    WHERE p.created_at >= ? AND p.created_at < ? ORDER BY p.created_at`).all(start, end) as
+    { line: Line; created_at: number; reference: string; method: string; amount_cents: number; receipt: string | null; username: string | null }[]
+  const LINE_TEXT = { shop: 'Shop', carpet: 'Carpet wash', repair: 'Repair' }
+  const lines = [['Date and time (Nairobi)', 'For', 'Reference', 'Method', 'Amount (KES)', 'Receipt', 'Recorded by']]
   for (const r of rows) {
     const local = new Date(r.created_at + 3 * 3600_000).toISOString().replace('T', ' ').slice(0, 16)
-    lines.push([local, r.reference, r.method, (r.amount_cents / 100).toFixed(2), r.receipt ?? '', r.username ?? 'M-Pesa'])
+    lines.push([local, LINE_TEXT[r.line], r.reference, r.method, (r.amount_cents / 100).toFixed(2), r.receipt ?? '', r.username ?? 'M-Pesa'])
   }
   return lines.map(l => l.map(csvCell).join(',')).join('\r\n') + '\r\n'
 }

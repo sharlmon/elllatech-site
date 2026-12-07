@@ -14,7 +14,7 @@ interface Today {
   repairs: { dueToday: number; toQuote: number; waitingForCustomer: number; approved: number; ready: number }
   shop: { moneyToCheck: number; toPack: number; payAtShop: number; ready: number; lowStock: { id: number; name: string; stock: number }[] }
   newToday: { carpets: number; repairs: number; orders: number }
-  takingsToday: { byMethod: { method: string; count: number; cents: number }[]; totalCents: number }
+  takingsToday: { byMethod: { method: string; count: number; cents: number }[]; byLine: { shop: number; carpet: number; repair: number }; totalCents: number }
 }
 const t = ref<Today | null>(null)
 const error = ref('')
@@ -115,12 +115,16 @@ const METHOD_TEXT: Record<string, string> = { mpesa_prompt: 'M-Pesa prompts', mp
           </dl>
         </div>
         <div class="rounded-3xl bg-night p-5 text-white">
-          <h2 class="text-lg !text-white">Shop takings today</h2>
+          <h2 class="text-lg !text-white">Takings today</h2>
           <p class="mt-1 text-3xl font-extrabold">{{ formatKes(t.takingsToday.totalCents) }}</p>
           <dl class="mt-2 space-y-1 text-sm">
             <div v-for="m in t.takingsToday.byMethod" :key="m.method" class="flex justify-between"><dt class="text-lavender">{{ METHOD_TEXT[m.method] ?? m.method }} ({{ m.count }})</dt><dd class="font-semibold">{{ formatKes(m.cents) }}</dd></div>
           </dl>
-          <p class="mt-2 text-xs text-lavender">Shop orders only. Carpet and repair money is not recorded here yet.</p>
+          <dl class="mt-2 space-y-1 border-t border-white/20 pt-2 text-sm">
+            <div class="flex justify-between"><dt class="text-lavender">Shop</dt><dd class="font-semibold">{{ formatKes(t.takingsToday.byLine.shop) }}</dd></div>
+            <div class="flex justify-between"><dt class="text-lavender">Carpet wash</dt><dd class="font-semibold">{{ formatKes(t.takingsToday.byLine.carpet) }}</dd></div>
+            <div class="flex justify-between"><dt class="text-lavender">Repairs</dt><dd class="font-semibold">{{ formatKes(t.takingsToday.byLine.repair) }}</dd></div>
+          </dl>
         </div>
       </div>
     </template>

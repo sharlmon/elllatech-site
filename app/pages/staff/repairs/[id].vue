@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { JobPayment } from '~/components/JobPayments.vue'
 // Staff: one repair. Move it along, send the quote, record an answer given by phone, set the final
 // price, add notes, and contact the customer.
 import { formatKes } from '~~/server/utils/pricing'
@@ -14,7 +15,7 @@ const base = useRuntimeConfig().app.baseURL
 interface Repair {
   id: number; reference: string; status: RepairStatus; customerName: string; phone: string; deviceType: string; brand: string; model: string; problem: string
   description: string; preferredDate: string; preferredSlot: string; source: string; quoteCents: number | null; quoteText: string; quoteResponse: QuoteResponse
-  finalPriceCents: number | null; createdAt: number
+  finalPriceCents: number | null; paidCents: number; payments: JobPayment[]; createdAt: number
   events: { kind: string; status: string | null; priceCents: number | null; at: number; note?: string; by?: string | null }[]
 }
 const r = ref<Repair | null>(null)
@@ -205,6 +206,14 @@ const field = 'mt-1 block w-full rounded-xl border border-field bg-white px-3 py
               <button type="button" class="btn btn-primary mt-6 !min-h-0 !py-2.5" :disabled="saving" @click="savePrice">Save</button>
             </div>
           </div>
+
+          <JobPayments
+            path="repairs" :id="r.id"
+            :price-cents="r.finalPriceCents ?? (r.quoteResponse === 'approved' ? r.quoteCents : null)"
+            :price-label="r.finalPriceCents !== null ? 'Final price' : r.quoteResponse === 'approved' ? 'Approved quote (no final price yet)' : 'Price'"
+            :paid-cents="r.paidCents" :payments="r.payments" :cancelled="r.status === 'cancelled'"
+            @updated="fill($event as Repair)"
+          />
 
           <div class="rounded-2xl border border-line bg-white p-5">
             <h2 class="text-lg">Note</h2>

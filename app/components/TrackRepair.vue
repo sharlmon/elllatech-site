@@ -6,7 +6,7 @@ import { DEVICE_TEXT, PROBLEM_TEXT, REPAIR_FLOW, repairStatusText, type QuoteRes
 
 export interface TrackedRepair {
   kind: 'repair'; reference: string; status: RepairStatus; firstName: string; deviceType: string; brand: string; model: string; problem: string
-  preferredDate: string; preferredSlot: string; quoteCents: number | null; quoteText: string; quoteResponse: QuoteResponse; finalPriceCents: number | null
+  preferredDate: string; preferredSlot: string; quoteCents: number | null; quoteText: string; quoteResponse: QuoteResponse; finalPriceCents: number | null; paidCents: number
   events: { kind: string; status: string | null; priceCents: number | null; at: number }[]
 }
 
@@ -89,6 +89,7 @@ async function answer(decision: 'approved' | 'declined') {
       <div><dt class="text-sm text-ink-soft">Problem</dt><dd class="font-semibold text-night">{{ PROBLEM_TEXT[repair.problem] }}</dd></div>
       <div><dt class="text-sm text-ink-soft">Bringing it in</dt><dd class="font-semibold text-night">{{ formatDate(repair.preferredDate) }}, {{ SLOT_TEXT[repair.preferredSlot] }}</dd></div>
       <div v-if="repair.finalPriceCents !== null"><dt class="text-sm text-ink-soft">Price</dt><dd class="text-2xl font-extrabold text-night">{{ formatKes(repair.finalPriceCents) }}</dd></div>
+      <div v-if="repair.paidCents > 0"><dt class="text-sm text-ink-soft">Paid</dt><dd class="font-semibold text-night">{{ formatKes(repair.paidCents) }}<template v-if="repair.finalPriceCents !== null && repair.paidCents >= repair.finalPriceCents"> · fully paid</template></dd></div>
     </dl>
 
     <div class="mt-6 flex flex-col gap-3">
