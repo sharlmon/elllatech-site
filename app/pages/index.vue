@@ -70,7 +70,7 @@ const steps = [
             <!-- The first photo has its subject on the left, so its words sit on the right. -->
             <div class="absolute inset-0 -z-10 bg-gradient-to-t from-night via-night/45 to-transparent" :class="i === 0 ? 'lg:bg-gradient-to-l lg:via-night/55' : ''" />
             <div class="flex flex-col items-start p-6 sm:p-9" :class="i === 0 ? 'lg:ml-auto lg:max-w-[22rem] lg:items-end lg:text-right' : ''">
-              <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-horizon text-night"><Icon :name="s.icon" :size="24" /></span>
+              <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-sun text-night"><Icon :name="s.icon" :size="24" /></span>
               <h3 class="mt-4 !text-white text-[1.7rem] !font-normal sm:text-4xl">{{ s.name }}</h3>
               <p class="mt-2 max-w-md text-lavender">{{ s.summary }}</p>
               <span class="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 font-semibold text-night transition group-hover:bg-mist">Learn more <Icon name="arrow-up-right" :size="18" /></span>
