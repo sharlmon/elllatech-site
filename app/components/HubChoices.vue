@@ -8,18 +8,18 @@ defineProps<{ dark?: boolean }>()
 
 <template>
   <div>
-    <ul class="overflow-hidden rounded-3xl bg-white shadow-sm shadow-night/5" :class="dark ? '' : 'ring-1 ring-line'">
-      <li v-for="(c, i) in HUB_CHOICES" :key="c.key" :class="i > 0 ? 'border-t border-line' : ''">
-        <NuxtLink :to="c.to" class="group flex min-h-[4.75rem] items-center gap-4 px-4 py-3 transition-colors hover:bg-grouped active:bg-mist sm:px-5">
-          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-deep text-white"><Icon :name="c.icon" :size="26" /></span>
-          <span class="min-w-0 flex-1">
-            <span class="block text-lg font-bold leading-tight text-night">{{ c.title }}</span>
+    <ul class="grid grid-cols-2 gap-3">
+      <li v-for="c in HUB_CHOICES" :key="c.key">
+        <NuxtLink :to="c.to" class="tile h-full">
+          <span class="tile__icon"><Icon :name="c.icon" :size="24" /></span>
+          <span class="block">
+            <span class="block text-[1.02rem] font-semibold leading-tight text-night">{{ c.title }}</span>
+            <span class="mt-1 hidden text-sm leading-snug text-ink-soft sm:block">{{ c.text }}</span>
           </span>
-          <Icon name="chevron-right" :size="20" class="shrink-0 text-ink-soft" />
         </NuxtLink>
       </li>
     </ul>
-    <NuxtLink to="/for-business/" class="mt-3 flex min-h-12 items-center gap-3 rounded-2xl px-4 py-2 font-semibold" :class="dark ? 'text-white hover:bg-white/10' : 'text-night hover:bg-white'">
+    <NuxtLink to="/for-business/" class="mt-3 flex min-h-14 items-center gap-3 rounded-2xl px-4 py-2 font-semibold" :class="dark ? 'bg-white/10 text-white hover:bg-white/15' : 'bg-grouped text-night hover:bg-mist'">
       <Icon name="digital" :size="22" :class="dark ? 'text-horizon' : 'text-deep'" />
       <span class="flex-1">Run a business? Websites and digital tools</span>
       <Icon name="chevron-right" :size="18" :class="dark ? 'text-lavender' : 'text-ink-soft'" />
