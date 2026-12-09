@@ -63,7 +63,7 @@ onBeforeUnmount(() => clearInterval(timer))
       </div>
       <div class="flex">
         <button v-for="(item, i) in slides" :key="item.label" type="button" class="p-1" :aria-label="`Show slide ${i + 1}: ${item.label}`" :aria-current="i === current || undefined" @click="show(i)">
-          <span class="block h-2 rounded-full transition-all" :class="i === current ? 'w-8 bg-horizon' : 'w-2 bg-white/60'" />
+          <span class="block h-2 rounded-full transition-all" :class="i === current ? 'w-8 bg-sun' : 'w-2 bg-white/60'" />
         </button>
       </div>
     </div>
