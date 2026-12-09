@@ -110,6 +110,30 @@ blue and white. What was carried over, and how its colours were mapped:
   bars when the reader asks for less transparency, no automatic movement when they ask for
   reduced motion (the slides then stay still and pause on hover or focus anyway).
 
+## Horizon Counter look (December 2026)
+
+The owners asked for a unique, premium design instead of the AstraeHomes layout. The idea: a quiet
+ledger for four trades under one counter, with one bold element that only ELLLATECH has.
+
+- **Horizon:** the home page opens on deep navy (`abyss`, #061529) with a fine grid and a sky glow
+  along the foot, ending in a thin glowing horizon line. Page headers on inner pages end in the same
+  hairline. The closing band and footer reuse the glow (`.glow-band`), and the footer carries a
+  large outlined ELLLATECH wordmark.
+- **The ticket:** the home hero shows an example booking ticket (code chip, progress dots, "Follow
+  your own booking"), the code-chip idea from the earlier review made the centrepiece. It is
+  labelled "Example booking" and is an illustration only.
+- **Service index:** the four services are numbered rows (`.index-row`) with a small photo and a
+  round arrow, not cards. Phones drop the photo to save data.
+- **Type:** still Outfit. Headlines are larger and lighter with tighter spacing; eyebrows get a
+  short sky tick in front; numerals and codes use the monospace stack; the steps use large outlined
+  numerals.
+- **Lists:** guides and questions are hairline rows. Questions open with a plus that turns to a cross.
+- **Buttons:** primary is navy (blue on hover); on navy bands it stays sky with navy text.
+- **Header:** quiet text links, a sky dot under the current page, "Track" as a plain link.
+- **Kept:** contrast pairs, 17 px rem body, field outlines, press states, reduced-motion handling,
+  no automatic movement. The home photo slides are no longer used on the home page (`HeroSlides.vue`
+  remains for reuse).
+
 ## Tokens
 
 | Role | Light | Contrast |
