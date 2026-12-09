@@ -32,9 +32,6 @@
   --color-grouped: #f4f7fb;
   /* Outline of text boxes and selects: 3.65:1 on white, so fields stay visible in sunlight. */
   --color-field: #6b88ad;
-  /* Deeper navy for the hero and footer, and the glow along the horizon. */
-  --color-abyss: #061529;
-  --color-glow: #4fb3f6;
 }
 
 @layer base {
@@ -61,10 +58,10 @@
     text-wrap: balance;
     color: var(--color-night);
     font-family: var(--font-display);
-    letter-spacing: -0.04em;
-    line-height: 1.06;
+    letter-spacing: -0.035em;
+    line-height: 1.08;
   }
-  h1 { font-weight: 400; letter-spacing: -0.05em; }
+  h1 { font-weight: 400; }
   h2 { font-weight: 500; }
   h3 { font-weight: 600; letter-spacing: -0.02em; }
 
@@ -120,23 +117,12 @@
     padding-inline: 1.25rem;
   }
 
-  /* Small label with a short sky rule in front, like a tick on the horizon. */
   .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.7rem;
     color: var(--color-purple);
     font-size: 0.74rem;
-    font-weight: 600;
-    letter-spacing: 0.2em;
+    font-weight: 700;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-  }
-  .eyebrow::before {
-    width: 1.75rem;
-    height: 1.5px;
-    flex: none;
-    content: '';
-    background: var(--color-glow);
   }
 
   /* ---- sections of the public pages ---- */
@@ -155,20 +141,13 @@
   /* Page titles: a large light title on a pale blue band. */
   .hero {
     position: relative;
-    background: linear-gradient(180deg, #fff 0%, var(--color-grouped) 100%);
+    border-bottom: 1px solid var(--color-line);
+    background: var(--color-grouped);
     color: var(--color-ink);
   }
-  /* A thin horizon along the foot of every page header. */
-  .hero::after {
-    position: absolute;
-    inset: auto 0 0;
-    height: 1px;
-    content: '';
-    background: linear-gradient(90deg, var(--color-glow) 0%, rgb(79 179 246 / 25%) 38%, var(--color-line) 70%, transparent 100%);
-  }
   .hero h1 {
-    font-size: clamp(2.5rem, 5.6vw, 4.2rem);
-    line-height: 1.02;
+    font-size: clamp(2.3rem, 5vw, 3.6rem);
+    line-height: 1.04;
   }
   .hero-dark {
     background: var(--color-night);
@@ -201,15 +180,15 @@
     cursor: not-allowed;
   }
   .btn-primary {
-    background: var(--color-night);
+    background: var(--color-deep);
     color: #fff;
-    box-shadow: 0 10px 26px rgb(11 37 69 / 20%);
+    box-shadow: 0 8px 24px rgb(26 95 192 / 22%);
   }
   .btn-primary:hover {
-    background: var(--color-deep);
+    background: #164f9f;
   }
   .btn-primary:active:not(:disabled) {
-    background: var(--color-abyss);
+    background: var(--color-night);
   }
   .btn-light {
     background: #fff;
@@ -316,35 +295,24 @@
     gap: 1rem;
   }
   .nav-pill {
-    position: relative;
     display: grid;
     height: 40px;
     place-items: center;
-    padding-inline: 14px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    padding-inline: 15px;
     color: var(--color-ink-soft);
-    font-size: 0.92rem;
-    font-weight: 500;
-    transition: color 0.15s ease;
+    font-size: 0.9rem;
+    font-weight: 600;
   }
   .nav-pill:hover {
-    color: var(--color-night);
+    color: var(--color-deep);
   }
   .nav-pill[aria-current='page'],
   .nav-pill--active {
-    color: var(--color-night);
-    font-weight: 600;
-  }
-  .nav-pill[aria-current='page']::after,
-  .nav-pill--active::after {
-    position: absolute;
-    bottom: 3px;
-    left: 50%;
-    width: 5px;
-    height: 5px;
-    border-radius: 99px;
-    content: '';
-    background: var(--color-glow);
-    transform: translateX(-50%);
+    border-color: var(--color-deep);
+    color: var(--color-deep);
+    font-weight: 700;
   }
   .menu-toggle {
     display: grid;
@@ -429,210 +397,6 @@
     position: absolute;
     inset: 0;
     z-index: -2;
-  }
-
-  /* ================= Horizon Counter: the premium public look ================= */
-
-  /* The home page header: deep navy, a fine grid, and a glow along the horizon. */
-  .home-hero {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    background: var(--color-abyss);
-    color: #fff;
-  }
-  .home-hero::before {
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    content: '';
-    background:
-      radial-gradient(ellipse 85% 55% at 50% 118%, rgb(79 179 246 / 55%) 0%, rgb(26 95 192 / 28%) 38%, transparent 70%),
-      radial-gradient(ellipse 50% 40% at 85% 0%, rgb(26 95 192 / 35%) 0%, transparent 70%);
-  }
-  .home-hero::after {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    content: '';
-    background-image:
-      linear-gradient(rgb(255 255 255 / 5%) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(255 255 255 / 5%) 1px, transparent 1px);
-    background-size: 72px 72px;
-    -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 78%);
-    mask-image: linear-gradient(180deg, #000 0%, transparent 78%);
-  }
-  .horizon-line {
-    height: 1px;
-    background: linear-gradient(90deg, transparent 0%, rgb(143 207 250 / 90%) 50%, transparent 100%);
-    box-shadow: 0 0 24px 2px rgb(79 179 246 / 55%);
-  }
-
-  /* The booking ticket in the home hero: an example of what visitors can follow with a code. */
-  .ticket {
-    position: relative;
-    border-radius: 1.5rem;
-    background: #fff;
-    color: var(--color-night);
-    box-shadow: 0 40px 90px rgb(0 8 24 / 55%), 0 0 0 1px rgb(255 255 255 / 10%);
-  }
-  .ticket__perf {
-    position: relative;
-    margin-inline: -1px;
-    border-top: 2px dashed var(--color-line);
-  }
-  .ticket__perf::before,
-  .ticket__perf::after {
-    position: absolute;
-    top: -13px;
-    width: 24px;
-    height: 24px;
-    border-radius: 99px;
-    content: '';
-    background: var(--color-abyss);
-  }
-  .ticket__perf::before { left: -12px; }
-  .ticket__perf::after { right: -12px; }
-  .ticket-step {
-    position: relative;
-    display: flex;
-    gap: 0.9rem;
-    padding-bottom: 1.1rem;
-  }
-  .ticket-step:last-child { padding-bottom: 0; }
-  .ticket-step::before {
-    position: absolute;
-    top: 1.35rem;
-    bottom: -0.15rem;
-    left: 0.6rem;
-    width: 2px;
-    content: '';
-    background: var(--color-line);
-  }
-  .ticket-step:last-child::before { display: none; }
-  .ticket-step--done::before { background: var(--color-deep); }
-  .ticket-dot {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    width: 1.3rem;
-    height: 1.3rem;
-    flex: none;
-    place-items: center;
-    margin-top: 0.12rem;
-    border: 2px solid var(--color-line);
-    border-radius: 99px;
-    background: #fff;
-  }
-  .ticket-step--done .ticket-dot { border-color: var(--color-deep); background: var(--color-deep); color: #fff; }
-  .ticket-step--now .ticket-dot { border-color: var(--color-glow); box-shadow: 0 0 0 5px rgb(79 179 246 / 25%); }
-  .ticket-step--now .ticket-dot::after { width: 0.5rem; height: 0.5rem; border-radius: 99px; content: ''; background: var(--color-glow); }
-
-  /* The service index: four large numbered rows instead of a grid of cards. */
-  .index-row {
-    position: relative;
-    display: grid;
-    align-items: center;
-    gap: 0.5rem 1.5rem;
-    grid-template-columns: auto 1fr auto;
-    border-top: 1px solid var(--color-line);
-    padding-block: 1.6rem;
-    transition: background-color 0.25s ease, padding 0.25s ease;
-  }
-  .index-row:last-child { border-bottom: 1px solid var(--color-line); }
-  .index-row__num {
-    align-self: start;
-    padding-top: 0.55rem;
-    color: var(--color-ink-soft);
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    letter-spacing: 0.1em;
-  }
-  .index-row__name {
-    color: var(--color-night);
-    font-size: clamp(1.7rem, 3.6vw, 3rem);
-    font-weight: 400;
-    letter-spacing: -0.04em;
-    line-height: 1.05;
-  }
-  .index-row__photo {
-    display: none;
-    width: 13rem;
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    border-radius: 1rem;
-    transition: transform 0.4s ease;
-  }
-  .index-row__go {
-    display: grid;
-    width: 3rem;
-    height: 3rem;
-    place-items: center;
-    border: 1.5px solid var(--color-night);
-    border-radius: 99px;
-    color: var(--color-night);
-    transition: background-color 0.2s ease, color 0.2s ease, transform 0.25s ease;
-  }
-  .index-row:hover .index-row__go,
-  .index-row:focus-visible .index-row__go {
-    background: var(--color-night);
-    color: #fff;
-    transform: rotate(-45deg);
-  }
-  @media (min-width: 900px) {
-    .index-row { grid-template-columns: 3rem 1.15fr 1fr 13rem 3rem; padding-block: 1.9rem; }
-    .index-row__photo { display: block; }
-    .index-row:hover { background: linear-gradient(90deg, rgb(79 179 246 / 9%), transparent 70%); padding-inline: 1rem; }
-    .index-row:hover .index-row__photo { transform: scale(1.04) rotate(-1.5deg); }
-  }
-
-  /* Big outlined numerals for the steps. */
-  .step-num {
-    color: transparent;
-    font-size: clamp(4.5rem, 9vw, 7.5rem);
-    font-weight: 500;
-    letter-spacing: -0.06em;
-    line-height: 0.9;
-    -webkit-text-stroke: 1.5px var(--color-glow);
-  }
-
-  /* Plain rows with a rule above, for guides and lists. */
-  .rule-row {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1.5rem;
-    border-top: 1px solid var(--color-line);
-    padding-block: 1.25rem;
-    transition: padding 0.2s ease, color 0.2s ease;
-  }
-  .rule-row:last-child { border-bottom: 1px solid var(--color-line); }
-  .rule-row:hover { padding-inline: 0.75rem; }
-  .rule-row:hover .rule-row__title { color: var(--color-deep); }
-
-  /* The closing band and the footer: abyss navy with the same horizon glow. */
-  .glow-band {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    background: var(--color-abyss);
-    color: #fff;
-  }
-  .glow-band::before {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    content: '';
-    background: radial-gradient(ellipse 80% 70% at 50% 130%, rgb(79 179 246 / 45%) 0%, rgb(26 95 192 / 22%) 40%, transparent 72%);
-  }
-  .wordmark {
-    color: transparent;
-    font-size: clamp(3rem, 14.5vw, 12.5rem);
-    font-weight: 600;
-    letter-spacing: -0.05em;
-    line-height: 0.85;
-    -webkit-text-stroke: 1.5px rgb(143 207 250 / 45%);
-    user-select: none;
   }
 
   /* ---- staff workspace ---- */
@@ -790,10 +554,10 @@
 
 /* Text and controls on navy and on photographs. Outside the layers so they outrank utility classes.
    Contrast on navy: white 15.4:1, pale sky 11.4:1, sky 6.68:1. */
-:is(.hero-dark, .hero-slides, .hero-band, .auth-visual, .band-dark, .home-hero, .glow-band) :is(h1, h2, h3):not(.ticket *) {
+:is(.hero-dark, .hero-slides, .hero-band, .auth-visual, .band-dark) :is(h1, h2, h3) {
   color: #fff;
 }
-:is(.hero-dark, .hero-slides, .hero-band, .auth-visual, .band-dark, .home-hero, .glow-band) .eyebrow {
+:is(.hero-dark, .hero-slides, .hero-band, .auth-visual, .band-dark) .eyebrow {
   color: var(--color-horizon);
 }
 .hero-dark .card h2,
@@ -811,12 +575,12 @@
 .hero-dark nav[aria-label='Breadcrumb'] .text-night {
   color: #fff;
 }
-:is(.hero-dark, .hero-slides, .hero-band, .band-dark, .home-hero, .glow-band) .btn-primary {
+:is(.hero-dark, .hero-slides, .hero-band, .band-dark) .btn-primary {
   background: var(--color-horizon);
   color: var(--color-night);
   box-shadow: none;
 }
-:is(.hero-dark, .hero-slides, .hero-band, .band-dark, .home-hero, .glow-band) .btn-primary:hover {
+:is(.hero-dark, .hero-slides, .hero-band, .band-dark) .btn-primary:hover {
   background: #7fc8f8;
 }
 .hero-dark .btn-outline {
@@ -826,7 +590,7 @@
 .hero-dark .btn-outline:hover {
   background: rgb(255 255 255 / 0.1);
 }
-:is(.hero-dark, .hero-slides, .hero-band, .auth-visual, .band-dark, .app-sidebar, .home-hero, .glow-band) :focus-visible {
+:is(.hero-dark, .hero-slides, .hero-band, .auth-visual, .band-dark, .app-sidebar) :focus-visible {
   outline-color: var(--color-horizon);
 }
 

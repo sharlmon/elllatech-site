@@ -75,7 +75,7 @@ const isCurrent = (to: string) => route.path === to || (to !== '/' && route.path
 
       <div class="flex items-center gap-2">
         <NuxtLink to="/search/" class="menu-toggle hover:bg-grouped" aria-label="Search" title="Search (press /)"><Icon name="search" :size="20" /></NuxtLink>
-        <NuxtLink to="/track/" class="nav-pill hidden md:grid">Track</NuxtLink>
+        <NuxtLink to="/track/" class="btn btn-outline hidden !min-h-0 !py-2 md:inline-flex">Track</NuxtLink>
         <NuxtLink to="/quote/" class="btn btn-primary hidden !min-h-0 !py-2 sm:inline-flex">Get a quote</NuxtLink>
         <button
           type="button"
