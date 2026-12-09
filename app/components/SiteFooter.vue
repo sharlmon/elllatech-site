@@ -31,53 +31,48 @@ const columns = [
 </script>
 
 <template>
-  <footer class="glow-band band-dark text-lavender">
-    <div class="wrap grid gap-12 pb-12 pt-20 md:grid-cols-2 lg:grid-cols-[1.5fr_1.1fr_1fr_1fr_1.1fr]">
+  <footer class="border-t border-line bg-white text-ink-soft">
+    <div class="wrap grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.5fr_1.2fr_1fr_1fr_1fr]">
       <div>
-        <BrandLogo on-dark />
-        <p class="mt-5 max-w-sm leading-relaxed">Laundry and carpet wash, fintech services, ICT accessories and repair, and digital solutions, under one name. Based in Kenya.</p>
+        <BrandLogo />
+        <p class="mt-4 max-w-sm">Laundry and carpet wash, fintech services, ICT accessories and repair, and digital solutions, under one name. Based in Kenya.</p>
       </div>
 
       <div>
         <h2 class="eyebrow">Services</h2>
-        <ul class="mt-5 space-y-3">
+        <ul class="mt-3 space-y-2">
           <li v-for="s in SERVICES" :key="s.slug">
-            <NuxtLink :to="`/services/${s.slug}/`" class="transition hover:text-white">{{ s.name }}</NuxtLink>
+            <NuxtLink :to="`/services/${s.slug}/`" class="hover:text-deep">{{ s.name }}</NuxtLink>
           </li>
         </ul>
       </div>
 
       <div v-for="c in columns" :key="c.title">
         <h2 class="eyebrow">{{ c.title }}</h2>
-        <ul class="mt-5 space-y-3">
-          <li v-for="l in c.links" :key="l.to"><NuxtLink :to="l.to" class="transition hover:text-white">{{ l.label }}</NuxtLink></li>
+        <ul class="mt-3 space-y-2">
+          <li v-for="l in c.links" :key="l.to"><NuxtLink :to="l.to" class="hover:text-deep">{{ l.label }}</NuxtLink></li>
         </ul>
       </div>
 
       <div>
         <h2 class="eyebrow">Contact</h2>
-        <ul class="mt-5 space-y-3">
-          <li v-if="contact.hasWhatsapp"><a :href="contact.whatsapp()" target="_blank" rel="noopener" class="transition hover:text-white">WhatsApp</a></li>
-          <li v-if="contact.hasPhone"><a :href="contact.phoneHref" class="transition hover:text-white">{{ contact.phoneLabel }}</a></li>
-          <li v-if="contact.hasEmail"><a :href="contact.emailHref" class="transition hover:text-white">{{ contact.email }}</a></li>
+        <ul class="mt-3 space-y-2">
+          <li v-if="contact.hasWhatsapp"><a :href="contact.whatsapp()" target="_blank" rel="noopener" class="hover:text-deep">WhatsApp</a></li>
+          <li v-if="contact.hasPhone"><a :href="contact.phoneHref" class="hover:text-deep">{{ contact.phoneLabel }}</a></li>
+          <li v-if="contact.hasEmail"><a :href="contact.emailHref" class="hover:text-deep">{{ contact.email }}</a></li>
           <li v-if="contact.hasAddress">{{ contact.address }}</li>
           <li v-if="!contact.hasAny">Contact details coming soon.</li>
-          <li><NuxtLink to="/contact/" class="transition hover:text-white">Contact page</NuxtLink></li>
+          <li><NuxtLink to="/contact/" class="hover:text-deep">Contact page</NuxtLink></li>
         </ul>
       </div>
     </div>
-
-    <div class="wrap overflow-hidden" aria-hidden="true">
-      <p class="wordmark text-center">ELLLATECH</p>
-    </div>
-
-    <div class="border-t border-white/10">
-      <p class="wrap flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-5 pb-24 text-sm text-lavender/80 md:pb-5 md:!pr-24">
+    <div class="border-t border-line">
+      <p class="wrap flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-5 pb-24 text-sm md:pb-5 md:!pr-24">
         <span>&copy; {{ year }} ELLLATECH HORIZON LIMITED. All rights reserved.</span>
         <span class="flex gap-5">
-          <NuxtLink to="/privacy/" class="transition hover:text-white">Privacy</NuxtLink>
-          <NuxtLink to="/credits/" class="transition hover:text-white">Photo credits</NuxtLink>
-          <NuxtLink to="/site-map/" class="transition hover:text-white">All pages</NuxtLink>
+          <NuxtLink to="/privacy/" class="hover:text-deep">Privacy</NuxtLink>
+          <NuxtLink to="/credits/" class="hover:text-deep">Photo credits</NuxtLink>
+          <NuxtLink to="/site-map/" class="hover:text-deep">All pages</NuxtLink>
         </span>
       </p>
     </div>
