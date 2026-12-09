@@ -27,7 +27,7 @@ const state = (i: number) => (props.steps[i]!.skipped ? 'skipped' : i < props.cu
             class="grid h-8 w-8 place-items-center rounded-full sm:h-9 sm:w-9"
             :class="{
               'bg-deep text-white': state(i) === 'done',
-              'bg-horizon text-night ring-4 ring-soft/30': state(i) === 'now',
+              'bg-sun text-night ring-4 ring-soft/30': state(i) === 'now',
               'border border-line bg-white text-ink-soft': state(i) === 'later',
               'border border-dashed border-line bg-white text-ink-soft/60': state(i) === 'skipped'
             }"
@@ -42,7 +42,7 @@ const state = (i: number) => (props.steps[i]!.skipped ? 'skipped' : i < props.cu
         <span v-if="i < steps.length - 1" class="absolute left-[11px] top-7 h-[calc(100%-1.75rem)] w-0.5" :class="i < current ? 'bg-deep' : 'bg-line'" aria-hidden="true" />
         <span class="relative mt-0.5 h-6 w-6 shrink-0 rounded-full border-2" :class="{
           'border-deep bg-deep': state(i) === 'done',
-          'border-deep bg-horizon': state(i) === 'now',
+          'border-deep bg-sun': state(i) === 'now',
           'border-line bg-white': state(i) === 'later' || state(i) === 'skipped'
         }" aria-hidden="true" />
         <div class="min-w-0 flex-1">

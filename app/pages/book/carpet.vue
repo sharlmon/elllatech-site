@@ -306,7 +306,7 @@ const dayText = computed(() => preferredDate.value ? new Date(`${preferredDate.v
               </div>
               <div class="flex shrink-0 items-center gap-2">
                 <button v-if="step > 1" type="button" class="grid h-11 w-11 place-items-center rounded-full border border-white/40 text-white hover:bg-white/10" aria-label="Back to the previous step" @click="goTo(step - 1)"><Icon name="arrow-left" :size="20" /></button>
-                <button type="submit" class="btn bg-horizon text-night hover:bg-white disabled:opacity-60 sm:!py-3.5 sm:text-lg" :disabled="sending">
+                <button type="submit" class="btn bg-sun text-night hover:bg-[#ffa73d] disabled:opacity-60 sm:!py-3.5 sm:text-lg" :disabled="sending">
                   <template v-if="step < STEPS.length">Next <Icon name="arrow-right" :size="18" /></template>
                   <template v-else-if="online">{{ sending ? 'Sending...' : 'Book now' }}</template>
                   <template v-else><Icon name="whatsapp" :size="22" /> Book on WhatsApp</template>

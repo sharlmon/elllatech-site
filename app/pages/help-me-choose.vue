@@ -50,7 +50,7 @@ const needs: Record<string, string> = {
         <h2 class="text-2xl sm:text-3xl">1. What do you need?</h2>
         <div class="mt-6 grid gap-4 sm:grid-cols-2">
           <button v-for="s in SERVICES" :key="s.slug" type="button" class="card group flex items-center gap-4 p-5 text-left transition hover:border-soft active:scale-[0.99]" @click="pickService(s.slug)">
-            <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl" :class="s.tile === 'tr' ? 'bg-horizon text-night' : s.tile === 'bl' ? 'bg-deep text-white' : 'bg-soft text-night'"><Icon :name="s.icon" :size="28" /></span>
+            <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl" :class="s.tile === 'tr' ? 'bg-sun text-night' : s.tile === 'bl' ? 'bg-deep text-white' : 'bg-soft text-night'"><Icon :name="s.icon" :size="28" /></span>
             <span><span class="block text-xl font-bold text-night">{{ needs[s.slug] }}</span><span class="block text-ink-soft">{{ s.name }}</span></span>
           </button>
         </div>

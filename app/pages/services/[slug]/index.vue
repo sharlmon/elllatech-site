@@ -9,7 +9,7 @@ if (!service) throw createError({ statusCode: 404, statusMessage: 'Page not foun
 const contact = useContact()
 const others = SERVICES.filter(s => s.slug !== service.slug)
 const offerings = offeringsFor(service.slug)
-const accent = service.tile === 'tr' ? 'bg-horizon' : service.tile === 'bl' ? 'bg-deep' : 'bg-soft'
+const accent = service.tile === 'tr' ? 'bg-sun' : service.tile === 'bl' ? 'bg-deep' : 'bg-soft'
 
 usePageSeo(service.name, `${service.summary} ${service.intro}`)
 useJsonLd('faq', faqData(service.faq))
@@ -77,7 +77,7 @@ useJsonLd('service', {
         <h2 class="mt-2 text-3xl sm:text-4xl">Done properly, explained clearly</h2>
         <ul class="mt-6 space-y-3">
           <li v-for="o in service.offers" :key="o" class="flex gap-3">
-            <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-lavender text-night"><Icon name="check" :size="17" /></span>
+            <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sun-soft text-night"><Icon name="check" :size="17" /></span>
             <span class="text-lg">{{ o }}</span>
           </li>
         </ul>
@@ -99,7 +99,7 @@ useJsonLd('service', {
         <div v-if="service.safety" class="rounded-3xl bg-night p-6 text-white sm:p-8">
           <h3 class="flex items-center gap-3 !text-white text-xl"><Icon name="shield" :size="22" class="text-horizon" /> Keep your money safe</h3>
           <ul class="mt-4 space-y-3">
-            <li v-for="t in service.safety" :key="t" class="flex gap-3 text-lavender"><span class="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-horizon" aria-hidden="true" />{{ t }}</li>
+            <li v-for="t in service.safety" :key="t" class="flex gap-3 text-lavender"><span class="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-sun" aria-hidden="true" />{{ t }}</li>
           </ul>
         </div>
       </div>
@@ -121,7 +121,7 @@ useJsonLd('service', {
       <div class="wrap py-14 sm:py-20">
         <p class="eyebrow">How it works</p>
         <h2 class="mt-2 text-3xl sm:text-4xl">Three simple steps</h2>
-        <ol class="mt-8 grid gap-5 md:grid-cols-3">
+        <ol class="snap-row mt-8 lg:grid lg:grid-cols-3 lg:gap-5">
           <li v-for="(s, i) in service.steps" :key="s.title" class="rounded-3xl bg-white p-6 shadow-sm shadow-deep/5">
             <span class="flex h-11 w-11 items-center justify-center rounded-full bg-deep text-lg font-bold text-white">{{ i + 1 }}</span>
             <h3 class="mt-4 text-xl">{{ s.title }}</h3>

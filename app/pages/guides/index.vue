@@ -27,7 +27,7 @@ const [featured, ...rest] = GUIDES
         </div>
       </NuxtLink>
 
-      <div class="mt-6 grid gap-6 md:grid-cols-3">
+      <div class="snap-row mt-6 lg:grid lg:grid-cols-3 lg:gap-6">
         <NuxtLink v-for="(g, i) in rest" :key="g.slug" :to="`/guides/${g.slug}/`" class="card group flex flex-col overflow-hidden transition hover:border-soft active:scale-[0.99]">
           <div class="aspect-[16/10] overflow-hidden"><Photo :name="g.photo"  sizes="(min-width: 768px) 33vw, 100vw" /></div>
           <div class="flex flex-1 flex-col p-6">

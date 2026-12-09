@@ -26,24 +26,24 @@ usePageSeo('Contact', 'Contact ELLLATECH Horizon Limited about laundry and carpe
         <ul v-if="contact.hasAny" class="mt-6 space-y-4">
           <li v-if="contact.hasWhatsapp">
             <a :href="contact.whatsapp()" target="_blank" rel="noopener" class="card flex items-center gap-4 p-4 hover:border-soft">
-              <span class="flex h-12 w-12 items-center justify-center rounded-full bg-lavender text-night"><Icon name="whatsapp" :size="24" /></span>
+              <span class="flex h-12 w-12 items-center justify-center rounded-full bg-sun-soft text-night"><Icon name="whatsapp" :size="24" /></span>
               <span><span class="block font-bold text-night">WhatsApp</span><span class="text-ink-soft">Message us, usually the fastest way</span></span>
             </a>
           </li>
           <li v-if="contact.hasPhone">
             <a :href="contact.phoneHref" class="card flex items-center gap-4 p-4 hover:border-soft">
-              <span class="flex h-12 w-12 items-center justify-center rounded-full bg-lavender text-night"><Icon name="phone" :size="24" /></span>
+              <span class="flex h-12 w-12 items-center justify-center rounded-full bg-sun-soft text-night"><Icon name="phone" :size="24" /></span>
               <span><span class="block font-bold text-night">Call</span><span class="text-ink-soft">{{ contact.phoneLabel }}</span></span>
             </a>
           </li>
           <li v-if="contact.hasEmail">
             <a :href="contact.emailHref" class="card flex items-center gap-4 p-4 hover:border-soft">
-              <span class="flex h-12 w-12 items-center justify-center rounded-full bg-lavender text-night"><Icon name="mail" :size="24" /></span>
+              <span class="flex h-12 w-12 items-center justify-center rounded-full bg-sun-soft text-night"><Icon name="mail" :size="24" /></span>
               <span><span class="block font-bold text-night">Email</span><span class="text-ink-soft">{{ contact.email }}</span></span>
             </a>
           </li>
           <li v-if="contact.hasAddress" class="card flex items-center gap-4 p-4">
-            <span class="flex h-12 w-12 items-center justify-center rounded-full bg-lavender text-night"><Icon name="pin" :size="24" /></span>
+            <span class="flex h-12 w-12 items-center justify-center rounded-full bg-sun-soft text-night"><Icon name="pin" :size="24" /></span>
             <span><span class="block font-bold text-night">Find us</span><span class="text-ink-soft">{{ contact.address }}</span></span>
           </li>
         </ul>

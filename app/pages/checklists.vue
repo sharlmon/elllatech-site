@@ -33,7 +33,7 @@ const icon = (slug: string) => SERVICES.find(s => s.slug === slug)!.icon
     <section class="wrap grid gap-6 py-12 sm:py-16 md:grid-cols-2 print:grid-cols-2 print:gap-4 print:py-4">
       <article v-for="l in lists" :key="l.service" class="card break-inside-avoid p-6 sm:p-7 print:p-4">
         <div class="flex items-start gap-3">
-          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-lavender text-night print:hidden"><Icon :name="icon(l.service)" :size="26" /></span>
+          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-sun-soft text-night print:hidden"><Icon :name="icon(l.service)" :size="26" /></span>
           <h2 class="text-xl sm:text-2xl print:text-base">{{ l.title }}</h2>
         </div>
         <ul class="mt-5 space-y-1 print:mt-2">
