@@ -40,12 +40,12 @@ useJsonLd('faq', faqData(faq))
       <div class="mt-9 grid gap-5 md:grid-cols-2">
         <article v-for="(s, i) in SERVICES" :key="s.slug" class="card p-6 sm:p-8">
           <div class="flex items-center gap-3">
-            <span class="flex h-12 w-12 items-center justify-center rounded-2xl" :class="s.tile === 'tr' ? 'bg-horizon text-night' : s.tile === 'bl' ? 'bg-deep text-white' : 'bg-soft text-night'"><Icon :name="s.icon" :size="26" /></span>
+            <span class="flex h-12 w-12 items-center justify-center rounded-2xl" :class="s.tile === 'tr' ? 'bg-sun text-night' : s.tile === 'bl' ? 'bg-deep text-white' : 'bg-soft text-night'"><Icon :name="s.icon" :size="26" /></span>
             <h3 class="text-xl sm:text-2xl">{{ s.name }}</h3>
           </div>
           <ul class="mt-5 space-y-3">
             <li v-for="f in factors[s.slug]" :key="f" class="flex gap-3">
-              <span class="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-lavender text-night"><Icon name="check" :size="15" /></span>
+              <span class="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sun-soft text-night"><Icon name="check" :size="15" /></span>
               <span class="text-ink-soft">{{ f }}</span>
             </li>
           </ul>

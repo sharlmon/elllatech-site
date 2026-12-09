@@ -23,14 +23,14 @@ usePageSeo('Our services', 'Laundry and carpet wash, M-Pesa and banking agent se
           <Photo :name="s.photo" sizes="(min-width: 1024px) 50vw, 100vw" />
         </div>
         <div>
-          <span class="flex h-12 w-12 items-center justify-center rounded-2xl" :class="s.tile === 'tr' ? 'bg-horizon text-night' : s.tile === 'bl' ? 'bg-deep text-white' : 'bg-soft text-night'">
+          <span class="flex h-12 w-12 items-center justify-center rounded-2xl" :class="s.tile === 'tr' ? 'bg-sun text-night' : s.tile === 'bl' ? 'bg-deep text-white' : 'bg-soft text-night'">
             <Icon :name="s.icon" :size="26" />
           </span>
           <h2 class="mt-4 text-3xl sm:text-4xl">{{ s.name }}</h2>
           <p class="mt-3 text-lg text-ink-soft">{{ s.intro }}</p>
           <ul class="mt-5 space-y-2">
             <li v-for="o in s.offers" :key="o" class="flex gap-3">
-              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-lavender text-night"><Icon name="check" :size="15" /></span>
+              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sun-soft text-night"><Icon name="check" :size="15" /></span>
               <span>{{ o }}</span>
             </li>
           </ul>

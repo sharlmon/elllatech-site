@@ -28,7 +28,7 @@ const general = [
 
     <section class="wrap py-14 sm:py-20">
       <h2 class="text-3xl sm:text-4xl">Three steps, every time</h2>
-      <ol class="mt-8 grid gap-5 md:grid-cols-3">
+      <ol class="snap-row mt-8 lg:grid lg:grid-cols-3 lg:gap-5">
         <li v-for="(s, i) in general" :key="s.title" class="card overflow-hidden">
           <div class="aspect-[16/10] overflow-hidden"><Photo :name="s.photo" sizes="(min-width: 768px) 33vw, 100vw" /></div>
           <div class="p-6">

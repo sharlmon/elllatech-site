@@ -46,7 +46,7 @@ useJsonLd('article', {
 
 <template>
   <div v-if="guide">
-    <div class="fixed inset-x-0 top-16 z-30 h-1" aria-hidden="true"><div class="h-full origin-left bg-horizon" :style="{ transform: `scaleX(${progress})` }" /></div>
+    <div class="fixed inset-x-0 top-16 z-30 h-1" aria-hidden="true"><div class="h-full origin-left bg-sun" :style="{ transform: `scaleX(${progress})` }" /></div>
     <section class="hero">
       <div class="wrap grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
@@ -77,7 +77,7 @@ useJsonLd('article', {
           <p v-for="t in s.text" :key="t" class="mt-3 text-lg text-ink-soft">{{ t }}</p>
           <ul v-if="s.points" class="mt-3 space-y-2">
             <li v-for="p in s.points" :key="p" class="flex gap-3 text-lg text-ink-soft">
-              <span class="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-lavender text-night"><Icon name="check" :size="15" /></span>
+              <span class="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sun-soft text-night"><Icon name="check" :size="15" /></span>
               <span>{{ p }}</span>
             </li>
           </ul>
@@ -101,7 +101,7 @@ useJsonLd('article', {
     <section class="bg-mist">
       <div class="wrap py-12 sm:py-16">
         <h2 class="text-2xl sm:text-3xl">More guides</h2>
-        <div class="mt-6 grid gap-5 md:grid-cols-3">
+        <div class="snap-row mt-6 lg:grid lg:grid-cols-3 lg:gap-5">
           <NuxtLink v-for="g in others" :key="g.slug" :to="`/guides/${g.slug}/`" class="card group overflow-hidden bg-white hover:border-soft">
             <div class="aspect-[16/9] overflow-hidden"><Photo :name="g.photo"  sizes="(min-width: 768px) 33vw, 100vw" /></div>
             <div class="p-5">

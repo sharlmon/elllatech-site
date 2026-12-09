@@ -26,11 +26,11 @@ usePageSeo(
       <div class="mt-8 rounded-3xl bg-night p-6 text-center text-white">
         <h2 class="!text-white text-2xl">Not sure? Just ask us.</h2>
         <div class="mt-5 flex flex-col gap-3">
-          <a v-if="contact.hasWhatsapp" :href="contact.whatsapp('Hello ELLLATECH, I have a question.')" target="_blank" rel="noopener" class="btn bg-horizon !py-3.5 text-lg text-night hover:bg-white">
+          <a v-if="contact.hasWhatsapp" :href="contact.whatsapp('Hello ELLLATECH, I have a question.')" target="_blank" rel="noopener" class="btn bg-sun !py-3.5 text-lg text-night hover:bg-[#ffa73d]">
             <Icon name="whatsapp" :size="22" /> Chat on WhatsApp
           </a>
           <a v-if="contact.hasPhone" :href="contact.phoneHref" class="btn border-2 border-lavender/60 text-white hover:bg-white/10"><Icon name="phone" :size="20" /> Call {{ contact.phoneLabel }}</a>
-          <NuxtLink v-if="!contact.hasWhatsapp && !contact.hasPhone" to="/contact/" class="btn bg-horizon text-night hover:bg-white">How to reach us <Icon name="arrow" :size="18" /></NuxtLink>
+          <NuxtLink v-if="!contact.hasWhatsapp && !contact.hasPhone" to="/contact/" class="btn bg-sun text-night hover:bg-[#ffa73d]">How to reach us <Icon name="arrow" :size="18" /></NuxtLink>
         </div>
         <p v-if="contact.hours" class="mt-5 inline-flex items-center gap-2 text-sm text-lavender"><Icon name="clock" :size="17" /> Open {{ contact.hours }}</p>
         <p v-if="contact.hasAddress" class="mt-1 flex items-center justify-center gap-2 text-sm text-lavender"><Icon name="pin" :size="17" /> {{ contact.address }}</p>

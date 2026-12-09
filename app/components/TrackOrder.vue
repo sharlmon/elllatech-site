@@ -78,7 +78,7 @@ const holdUntil = computed(() => (props.order.expiresAt ? formatWhen(props.order
       <p v-else class="mt-3 font-semibold">Press the button and a prompt comes to your phone ending {{ order.phoneEnding }}.</p>
 
       <div class="mt-5 grid gap-3 sm:grid-cols-2">
-        <button type="button" class="btn bg-horizon !py-3.5 text-lg text-night hover:bg-white" :disabled="busy" @click="post('check')"><Icon name="check" :size="20" /> I have paid</button>
+        <button type="button" class="btn bg-sun !py-3.5 text-lg text-night hover:bg-[#ffa73d]" :disabled="busy" @click="post('check')"><Icon name="check" :size="20" /> I have paid</button>
         <button type="button" class="btn border border-white/40 text-white hover:bg-white/10" :disabled="busy" @click="post('pay')">Send the prompt again</button>
       </div>
       <p v-if="message" role="status" class="mt-3 rounded-xl bg-white/10 px-3 py-2 text-sm font-semibold">{{ message }}</p>

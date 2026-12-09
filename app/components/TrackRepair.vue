@@ -61,7 +61,7 @@ async function answer(decision: 'approved' | 'declined') {
 
       <template v-if="waiting">
         <div v-if="!confirmDecline" class="mt-5 grid gap-3 sm:grid-cols-2">
-          <button type="button" class="btn bg-horizon !py-3.5 text-lg text-night hover:bg-white" :disabled="sending" @click="answer('approved')"><Icon name="check" :size="20" /> Yes, repair it</button>
+          <button type="button" class="btn bg-sun !py-3.5 text-lg text-night hover:bg-[#ffa73d]" :disabled="sending" @click="answer('approved')"><Icon name="check" :size="20" /> Yes, repair it</button>
           <button type="button" class="btn border border-white/40 text-white hover:bg-white/10" :disabled="sending" @click="confirmDecline = true">No, thank you</button>
         </div>
         <div v-else class="mt-5 rounded-2xl bg-white/10 p-4">

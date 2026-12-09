@@ -47,7 +47,7 @@ useJsonLd('service', {
         <h2 class="text-2xl">What it includes</h2>
         <ul class="mt-5 space-y-3">
           <li v-for="x in offering.includes" :key="x" class="flex gap-3">
-            <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-lavender text-night"><Icon name="check" :size="17" /></span>
+            <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sun-soft text-night"><Icon name="check" :size="17" /></span>
             <span class="text-lg">{{ x }}</span>
           </li>
         </ul>
@@ -56,7 +56,7 @@ useJsonLd('service', {
         <h2 class="!text-white text-2xl">What to tell us</h2>
         <ol class="mt-5 space-y-4">
           <li v-for="(x, i) in offering.tellUs" :key="x" class="flex gap-3">
-            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-horizon font-bold text-night">{{ i + 1 }}</span>
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sun font-bold text-night">{{ i + 1 }}</span>
             <span class="text-lg text-lavender">{{ x }}</span>
           </li>
         </ol>
@@ -66,7 +66,7 @@ useJsonLd('service', {
     <section class="bg-mist">
       <div class="wrap py-14 sm:py-20">
         <h2 class="text-3xl sm:text-4xl">Good to know</h2>
-        <ul class="mt-8 grid gap-5 md:grid-cols-3">
+        <ul class="snap-row mt-8 lg:grid lg:grid-cols-3 lg:gap-5">
           <li v-for="(x, i) in offering.goodToKnow" :key="x" class="rounded-3xl bg-white p-6 shadow-sm shadow-deep/5">
             <span class="flex h-10 w-10 items-center justify-center rounded-full bg-soft text-night"><Icon :name="service.icon" :size="22" /></span>
             <p class="mt-4 text-ink-soft">{{ x }}</p>

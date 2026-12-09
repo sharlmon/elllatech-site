@@ -43,7 +43,7 @@ useJsonLd('service', {
     <section class="wrap py-14 sm:py-20">
       <p class="eyebrow">Digital solutions</p>
       <h2 class="mt-2 max-w-2xl text-3xl sm:text-4xl">What we can build with you</h2>
-      <ul class="mt-8 grid gap-5 md:grid-cols-3">
+      <ul class="snap-row mt-8 lg:grid lg:grid-cols-3 lg:gap-5">
         <li v-for="(d, i) in digital" :key="d.title" class="card p-6">
           <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-soft text-night"><Icon name="digital" :size="26" /></span>
           <h3 class="mt-4 text-xl">{{ d.title }}</h3>

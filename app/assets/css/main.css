@@ -158,8 +158,12 @@
   /* Page titles: a large light title on a pale blue band. */
   .hero {
     position: relative;
+    overflow: hidden;
     border-bottom: 1px solid var(--color-line);
-    background: var(--color-grouped);
+    background:
+      radial-gradient(60rem 22rem at 100% -20%, rgb(247 147 30 / 14%), transparent 60%),
+      radial-gradient(48rem 20rem at 0% 0%, rgb(79 179 246 / 18%), transparent 62%),
+      var(--color-grouped);
     color: var(--color-ink);
   }
   .hero h1 {

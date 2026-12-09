@@ -19,7 +19,7 @@ const label = computed(() => props.steps[props.current - 1] ?? '')
           :aria-label="i + 1 < current ? `Go back to step ${i + 1}: ${s}` : `Step ${i + 1}: ${s}`"
           @click="$emit('go', i + 1)"
         >
-          <span class="block h-1.5 rounded-full transition-colors" :class="i + 1 <= current ? 'bg-deep' : 'bg-line'" />
+          <span class="block h-1.5 rounded-full transition-colors" :class="i + 1 < current ? 'bg-deep' : i + 1 === current ? 'bg-sun' : 'bg-line'" />
           <span class="mt-1.5 hidden text-xs font-semibold sm:block" :class="i + 1 === current ? 'text-night' : i + 1 < current ? 'text-deep group-hover:underline' : 'text-ink-soft'">{{ s }}</span>
         </button>
       </li>
