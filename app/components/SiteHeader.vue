@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { SERVICES } from '~/data/services'
 
-const open = ref(false)
+const contact = useContact()
+const open = useState('menu-open', () => false)
 const route = useRoute()
 
 // Close the menu whenever the visitor moves to another page, and with Escape.
@@ -79,7 +80,7 @@ const isCurrent = (to: string) => route.path === to || (to !== '/' && route.path
         <NuxtLink to="/quote/" class="btn btn-primary hidden !min-h-0 !py-2 sm:inline-flex">Get a quote</NuxtLink>
         <button
           type="button"
-          class="menu-toggle xl:hidden"
+          class="menu-toggle hidden md:grid xl:hidden"
           :aria-expanded="open"
           aria-controls="mobile-menu"
           :aria-label="open ? 'Close menu' : 'Open menu'"
@@ -90,7 +91,7 @@ const isCurrent = (to: string) => route.path === to || (to !== '/' && route.path
       </div>
     </div>
 
-    <nav v-show="open" id="mobile-menu" class="max-h-[calc(100svh-78px)] overflow-y-auto border-t border-line bg-white xl:hidden" aria-label="Main">
+    <nav v-show="open" id="mobile-menu" class="absolute inset-x-0 top-full max-h-[calc(100svh-64px)] overflow-y-auto border-t border-line bg-white pb-28 shadow-[0_30px_50px_-20px_rgb(11_37_69/35%)] xl:hidden" aria-label="Main">
       <div class="wrap max-w-xl py-4">
         <ul class="grid grid-cols-2 gap-2">
           <li v-for="q in quick" :key="q.to">
@@ -106,6 +107,10 @@ const isCurrent = (to: string) => route.path === to || (to !== '/' && route.path
             </NuxtLink>
           </li>
         </ul>
+        <div v-if="contact.hasPhone || contact.hasWhatsapp" class="mt-4 grid grid-cols-2 gap-2 md:hidden">
+          <a v-if="contact.hasPhone" :href="contact.phoneHref" class="btn btn-outline"><Icon name="phone" :size="19" /> Call</a>
+          <a v-if="contact.hasWhatsapp" :href="contact.whatsapp()" target="_blank" rel="noopener" class="btn btn-primary"><Icon name="whatsapp" :size="19" /> WhatsApp</a>
+        </div>
         <!-- On phones the bar at the bottom of the screen already has "Get a quote". -->
         <NuxtLink to="/quote/" class="btn btn-primary mt-4 hidden w-full md:flex">Get a quote <Icon name="arrow-up-right" :size="18" /></NuxtLink>
       </div>

@@ -18,6 +18,17 @@ const held = ref(false)
 const slide = computed(() => slides[current.value]!)
 const show = (i: number) => { current.value = (i + slides.length) % slides.length }
 
+// Swipe sideways on a touch screen to change slide.
+let startX = 0
+let startY = 0
+const touchStart = (e: TouchEvent) => { startX = e.touches[0]!.clientX; startY = e.touches[0]!.clientY; held.value = true }
+const touchEnd = (e: TouchEvent) => {
+  held.value = false
+  const dx = e.changedTouches[0]!.clientX - startX
+  const dy = e.changedTouches[0]!.clientY - startY
+  if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) show(current.value + (dx < 0 ? 1 : -1))
+}
+
 let timer: ReturnType<typeof setInterval> | undefined
 onMounted(() => {
   const fetchNext = () => { wanted.value.add(1) }
@@ -31,22 +42,22 @@ onBeforeUnmount(() => clearInterval(timer))
 </script>
 
 <template>
-  <section class="hero-slides" aria-roledescription="carousel" aria-label="What we do" @mouseenter="held = true" @mouseleave="held = false" @focusin="held = true" @focusout="held = false">
+  <section class="hero-slides" aria-roledescription="carousel" aria-label="What we do" @mouseenter="held = true" @mouseleave="held = false" @focusin="held = true" @focusout="held = false" @touchstart.passive="touchStart" @touchend.passive="touchEnd">
     <template v-for="(item, i) in slides" :key="item.photo">
       <Photo v-if="wanted.has(i)" :name="item.photo" sizes="100vw" :priority="i === 0" class="hero-slides__photo" :class="{ 'hero-slides__photo--on': i === current }" alt="" />
     </template>
     <div class="hero-slides__shade" />
-    <div class="wrap relative flex min-w-0 flex-col justify-center pb-36 pt-10">
+    <div class="wrap relative flex min-w-0 flex-col justify-end pb-24 pt-10 md:justify-center md:pb-36">
       <p class="eyebrow">{{ slide.label }}</p>
-      <h1 class="mt-4 max-w-[17ch] text-[clamp(2.5rem,6vw,4.8rem)] !leading-[1.02]">{{ slide.title }}</h1>
-      <p class="mt-5 max-w-xl text-lg leading-relaxed text-white/90">{{ slide.text }}</p>
-      <div class="mt-8 flex flex-wrap gap-3">
+      <h1 class="mt-4 max-w-[16ch] text-[clamp(2.35rem,6vw,4.8rem)] !leading-[1.02]">{{ slide.title }}</h1>
+      <p class="mt-4 max-w-xl text-base leading-relaxed text-white/90 sm:mt-5 sm:text-lg">{{ slide.text }}</p>
+      <div class="mt-6 grid grid-cols-1 gap-2.5 sm:mt-8 sm:flex sm:flex-wrap sm:gap-3">
         <NuxtLink :to="slide.to" class="btn btn-accent">{{ slide.action }} <Icon name="arrow-up-right" :size="18" /></NuxtLink>
         <NuxtLink to="/help-me-choose/" class="btn btn-glass">Help me choose</NuxtLink>
       </div>
     </div>
-    <div class="absolute inset-x-0 bottom-5 flex flex-col items-center gap-3">
-      <div class="flex gap-3">
+    <div class="absolute inset-x-0 bottom-4 flex flex-col items-center gap-3 md:bottom-5">
+      <div class="hidden gap-3 md:flex">
         <button type="button" class="hero-slides__arrow" aria-label="Previous slide" @click="show(current - 1)"><Icon name="arrow-left" :size="20" /></button>
         <button type="button" class="hero-slides__arrow" aria-label="Next slide" @click="show(current + 1)"><Icon name="arrow-right" :size="20" /></button>
       </div>

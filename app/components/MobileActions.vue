@@ -1,14 +1,20 @@
 <script setup lang="ts">
-// A thumb-reach bar on phones: call and WhatsApp (or "Get a quote" until contact details exist).
+// The phone's floating dock: the places people go most, with the way to reach us in the middle.
+// "Menu" opens the same sheet as the header button.
 const contact = useContact()
+const route = useRoute()
+const menu = useState('menu-open', () => false)
+const on = (to: string) => (to === '/' ? route.path === '/' : route.path.startsWith(to))
 </script>
 
 <template>
-  <div class="fixed inset-x-0 bottom-0 z-30 material-bar border-t border-line px-3 py-2 md:hidden" style="padding-bottom: max(0.5rem, env(safe-area-inset-bottom))">
-    <div class="mx-auto flex max-w-md gap-2">
-      <a v-if="contact.hasPhone" :href="contact.phoneHref" class="btn btn-outline flex-1 !min-h-0 !py-2.5"><Icon name="phone" :size="19" /> Call</a>
-      <a v-if="contact.hasWhatsapp" :href="contact.whatsapp()" target="_blank" rel="noopener" class="btn btn-primary flex-1 !min-h-0 !py-2.5"><Icon name="whatsapp" :size="19" /> WhatsApp</a>
-      <NuxtLink v-if="!contact.hasWhatsapp" to="/quote/" class="btn btn-primary flex-1 !min-h-0 !py-2.5">Get a quote <Icon name="arrow" :size="18" /></NuxtLink>
-    </div>
-  </div>
+  <nav class="dock md:hidden" aria-label="Quick">
+    <NuxtLink to="/" class="dock__item" :aria-current="on('/') || undefined"><Icon name="home" :size="22" />Home</NuxtLink>
+    <NuxtLink to="/shop/" class="dock__item" :aria-current="on('/shop/') || undefined"><Icon name="bag" :size="22" />Shop</NuxtLink>
+    <a v-if="contact.hasWhatsapp" :href="contact.whatsapp()" target="_blank" rel="noopener" class="dock__item dock__item--main"><Icon name="whatsapp" :size="22" />Chat</a>
+    <a v-else-if="contact.hasPhone" :href="contact.phoneHref" class="dock__item dock__item--main"><Icon name="phone" :size="22" />Call</a>
+    <NuxtLink v-else to="/quote/" class="dock__item dock__item--main"><Icon name="tag" :size="22" />Quote</NuxtLink>
+    <NuxtLink to="/track/" class="dock__item" :aria-current="on('/track/') || undefined"><Icon name="clock" :size="22" />Track</NuxtLink>
+    <button type="button" class="dock__item" :aria-expanded="menu" aria-controls="mobile-menu" @click="menu = !menu"><Icon :name="menu ? 'close' : 'menu'" :size="22" />Menu</button>
+  </nav>
 </template>

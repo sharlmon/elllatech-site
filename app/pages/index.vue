@@ -58,20 +58,20 @@ const steps = [
           <div><p class="eyebrow">What we do</p><h2 class="section-title">One business, four lines of work</h2></div>
           <p class="max-w-xl text-lg leading-relaxed text-ink-soft">Everyday services for the estate and digital work for other businesses, all from one counter and one team.</p>
         </div>
-        <div class="mt-12 grid gap-5 lg:grid-cols-12">
+        <div class="snap-row mt-10 lg:mt-12 lg:grid lg:grid-cols-12 lg:gap-5">
           <NuxtLink
             v-for="(s, i) in SERVICES"
             :key="s.slug"
             :to="`/services/${s.slug}/`"
-            class="group relative isolate flex min-h-[20rem] flex-col justify-end overflow-hidden rounded-3xl bg-night transition active:scale-[0.99] sm:min-h-[24rem]"
+            class="group relative isolate flex min-h-[24rem] flex-col justify-end overflow-hidden rounded-[1.75rem] bg-night shadow-[0_22px_44px_-24px_rgb(11_37_69/60%)] transition active:scale-[0.99] sm:min-h-[26rem]"
             :class="i === 0 || i === 3 ? 'lg:col-span-7' : 'lg:col-span-5'"
           >
             <Photo :name="s.photo2" sizes="(min-width: 1024px) 55vw, 100vw" class="absolute inset-0 -z-20 transition duration-500 group-hover:scale-[1.03]" />
             <!-- The first photo has its subject on the left, so its words sit on the right. -->
             <div class="absolute inset-0 -z-10 bg-gradient-to-t from-night via-night/45 to-transparent" :class="i === 0 ? 'lg:bg-gradient-to-l lg:via-night/55' : ''" />
-            <div class="flex flex-col items-start p-7 sm:p-9" :class="i === 0 ? 'lg:ml-auto lg:max-w-[22rem] lg:items-end lg:text-right' : ''">
+            <div class="flex flex-col items-start p-6 sm:p-9" :class="i === 0 ? 'lg:ml-auto lg:max-w-[22rem] lg:items-end lg:text-right' : ''">
               <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-horizon text-night"><Icon :name="s.icon" :size="24" /></span>
-              <h3 class="mt-4 !text-white text-3xl !font-normal sm:text-4xl">{{ s.name }}</h3>
+              <h3 class="mt-4 !text-white text-[1.7rem] !font-normal sm:text-4xl">{{ s.name }}</h3>
               <p class="mt-2 max-w-md text-lavender">{{ s.summary }}</p>
               <span class="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 font-semibold text-night transition group-hover:bg-mist">Learn more <Icon name="arrow-up-right" :size="18" /></span>
             </div>
@@ -85,11 +85,11 @@ const steps = [
       <div class="wrap">
         <p class="eyebrow">Getting started</p>
         <h2 class="section-title">Three steps from message to done</h2>
-        <ol class="mt-12 grid gap-8 md:grid-cols-3">
+        <ol class="mt-10 grid gap-6 md:mt-12 md:grid-cols-3 md:gap-8">
           <li v-for="(s, i) in steps" :key="s.title" class="border-t-2 border-deep pt-5">
             <p class="text-sm font-bold tracking-[0.2em] text-purple">0{{ i + 1 }}</p>
-            <div class="mt-4 aspect-[16/10] overflow-hidden rounded-2xl"><Photo :name="s.photo" sizes="(min-width: 768px) 33vw, 100vw" /></div>
-            <h3 class="mt-5 text-xl">{{ s.title }}</h3>
+            <div class="mt-4 hidden aspect-[16/10] overflow-hidden rounded-2xl md:block"><Photo :name="s.photo" sizes="(min-width: 768px) 33vw, 100vw" /></div>
+            <h3 class="mt-3 text-xl md:mt-5">{{ s.title }}</h3>
             <p class="mt-2 leading-relaxed text-ink-soft">{{ s.text }}</p>
           </li>
         </ol>
@@ -103,7 +103,7 @@ const steps = [
           <div><p class="eyebrow">For businesses</p><h2 class="section-title">Move your business online, step by step</h2></div>
           <p class="max-w-xl text-lg leading-relaxed text-lavender">Websites, simple business tools, and moving paper and spreadsheet work to digital, explained in plain language and delivered in steps you can see.</p>
         </div>
-        <div class="mt-12 grid gap-5 md:grid-cols-3">
+        <div class="snap-row mt-10 md:mt-12 lg:grid lg:grid-cols-3 lg:gap-5">
           <article v-for="b in business" :key="b.title" class="rounded-2xl border border-white/15 bg-white/5 p-6">
             <Icon :name="b.icon" :size="28" class="text-horizon" />
             <h3 class="mt-4 text-lg">{{ b.title }}</h3>
@@ -124,7 +124,7 @@ const steps = [
           </div>
           <NuxtLink to="/guides/" class="inline-flex items-center gap-2 font-semibold text-deep">All guides <Icon name="arrow" :size="18" /></NuxtLink>
         </div>
-        <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        <div class="snap-row mt-10 md:mt-12 lg:grid lg:grid-cols-4 lg:gap-5">
           <NuxtLink v-for="g in GUIDES.slice(0, 4)" :key="g.slug" :to="`/guides/${g.slug}/`" class="card group flex flex-col overflow-hidden transition hover:border-soft active:scale-[0.99]">
             <div class="aspect-[16/10] overflow-hidden"><Photo :name="g.photo" sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw" /></div>
             <div class="flex flex-1 flex-col p-5">
