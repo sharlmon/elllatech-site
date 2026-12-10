@@ -48,7 +48,6 @@ onBeforeUnmount(() => clearInterval(timer))
     </template>
     <div class="hero-slides__shade" />
     <div class="wrap relative flex min-w-0 flex-col justify-end pb-24 pt-10 md:justify-center md:pb-36">
-      <p class="eyebrow">{{ slide.label }}</p>
       <h1 class="mt-4 max-w-[16ch] text-[clamp(2.35rem,6vw,4.8rem)] !leading-[1.02]">{{ slide.title }}</h1>
       <p class="mt-4 max-w-xl text-base leading-relaxed text-white/90 sm:mt-5 sm:text-lg">{{ slide.text }}</p>
       <div class="mt-6 grid grid-cols-1 gap-2.5 sm:mt-8 sm:flex sm:flex-wrap sm:gap-3">
