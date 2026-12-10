@@ -16,8 +16,8 @@ function scrypt(password: string, salt: Buffer, n: number, r: number, p: number)
   )
 }
 
-export async function hashPassword(password: string) {
-  if (password.length < MIN_PASSWORD_LENGTH) throw new Error(`Passwords need at least ${MIN_PASSWORD_LENGTH} characters`)
+export async function hashPassword(password: string, min = MIN_PASSWORD_LENGTH) {
+  if (password.length < min) throw new Error(`Passwords need at least ${min} characters`)
   const salt = randomBytes(16)
   const key = await scrypt(password, salt, N, R, P)
   return ['scrypt', N, R, P, salt.toString('base64'), key.toString('base64')].join('$')

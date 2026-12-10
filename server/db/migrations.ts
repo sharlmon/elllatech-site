@@ -304,5 +304,53 @@ CREATE TRIGGER job_payments_no_delete BEFORE DELETE ON job_payments
 BEGIN SELECT RAISE(ABORT, 'job_payments is append-only'); END;
 CREATE INDEX payments_created ON payments(created_at);
 `
+  },
+  {
+    id: 5,
+    name: 'customer accounts',
+    sql: `
+CREATE TABLE customers (
+  id INTEGER PRIMARY KEY,
+  email TEXT NOT NULL UNIQUE COLLATE NOCASE,
+  name TEXT NOT NULL,
+  phone TEXT,
+  password_hash TEXT,
+  google_sub TEXT UNIQUE,
+  email_verified_at INTEGER,
+  active INTEGER NOT NULL DEFAULT 1,
+  failed_logins INTEGER NOT NULL DEFAULT 0,
+  locked_until INTEGER,
+  created_at INTEGER NOT NULL,
+  last_login_at INTEGER,
+  CHECK (password_hash IS NOT NULL OR google_sub IS NOT NULL)
+);
+
+-- Like staff sessions: the cookie holds a random id, the database holds only its hash.
+CREATE TABLE customer_sessions (
+  id_hash TEXT PRIMARY KEY,
+  customer_id INTEGER NOT NULL REFERENCES customers(id) ON DELETE CASCADE,
+  csrf_token TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  last_seen_at INTEGER NOT NULL,
+  expires_at INTEGER NOT NULL
+);
+CREATE INDEX customer_sessions_customer ON customer_sessions(customer_id);
+
+-- One-time links by email (verify the address, reset the password). Only the hash is stored.
+CREATE TABLE customer_tokens (
+  token_hash TEXT PRIMARY KEY,
+  customer_id INTEGER NOT NULL REFERENCES customers(id) ON DELETE CASCADE,
+  purpose TEXT NOT NULL CHECK (purpose IN ('verify', 'reset')),
+  expires_at INTEGER NOT NULL,
+  used_at INTEGER
+);
+
+ALTER TABLE bookings ADD COLUMN customer_id INTEGER REFERENCES customers(id);
+ALTER TABLE repairs ADD COLUMN customer_id INTEGER REFERENCES customers(id);
+ALTER TABLE orders ADD COLUMN customer_id INTEGER REFERENCES customers(id);
+CREATE INDEX bookings_customer ON bookings(customer_id);
+CREATE INDEX repairs_customer ON repairs(customer_id);
+CREATE INDEX orders_customer ON orders(customer_id);
+`
   }
 ]

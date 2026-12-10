@@ -27,10 +27,12 @@ const steps = [
   { title: 'We confirm', text: 'You get the details and a clear price before we start.', photo: 'fintech-4' as const },
   { title: 'We deliver', text: 'We do the work and let you know when it is done.', photo: 'step-deliver' as const }
 ]
+const online = useRuntimeConfig().public.bookingApi
 </script>
 
 <template>
-  <div>
+  <AppHome v-if="online" />
+  <div v-else>
     <HeroSlides />
 
     <!-- The counter question, answered by the four everyday services, as on the QR page. -->

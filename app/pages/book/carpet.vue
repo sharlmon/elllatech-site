@@ -1,4 +1,6 @@
 <script setup lang="ts">
+definePageMeta({ middleware: 'account' })
+const customerSession = useCustomer()
 // Carpet wash booking. On the Node server it saves the booking and gives a reference and a private
 // tracking link. On GitHub Pages (no server) it sends the same details by WhatsApp instead.
 import { estimateCents, formatKes, totalSqft, type CarpetRates } from '~~/server/utils/pricing'
@@ -150,7 +152,7 @@ async function submit() {
   }
   sending.value = true
   try {
-    done.value = await $fetch('/api/bookings', { method: 'POST', body: payload() })
+    done.value = await customerSession.api('/api/bookings', { method: 'POST', body: payload() })
     window.scrollTo({ top: 0, behavior: 'smooth' })
   } catch (err: unknown) {
     const data = (err as { data?: { data?: { message?: string; fields?: Record<string, string> } } }).data?.data

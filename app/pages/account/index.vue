@@ -1,0 +1,185 @@
+<script setup lang="ts">
+// One screen for everything about an account. Signed out: sign in, sign up, forgot password (Google
+// too). Signed in: my jobs, my details, sign out.
+const route = useRoute()
+const customer = useCustomer()
+usePageSeo('Your account', 'Sign in or make an ELLLATECH account to book a carpet wash, a repair or order from the shop, and follow it here.')
+useHead({ meta: [{ name: 'robots', content: 'noindex' }] })
+
+type Mode = 'signin' | 'signup' | 'forgot'
+const mode = ref<Mode>(route.query.mode === 'signup' ? 'signup' : 'signin')
+const name = ref('')
+const email = ref('')
+const phone = ref('')
+const password = ref('')
+const error = ref('')
+const notice = ref('')
+const busy = ref(false)
+
+if (!customer.checked.value) await customer.load()
+
+const next = computed(() => {
+  const n = String(route.query.next ?? '')
+  return n.startsWith('/') && !n.startsWith('//') ? n : ''
+})
+
+async function arrive() {
+  if (next.value) await navigateTo(next.value)
+}
+if (customer.user.value && next.value) await arrive()
+
+async function run(fn: () => Promise<void>) {
+  error.value = ''
+  notice.value = ''
+  busy.value = true
+  try {
+    await fn()
+  } catch (err) {
+    error.value = apiMessage(err)
+  } finally {
+    busy.value = false
+  }
+}
+
+const submit = () =>
+  run(async () => {
+    if (mode.value === 'forgot') {
+      await $fetch('/api/account/forgot', { method: 'POST', body: { email: email.value } })
+      notice.value = 'If that email has an account, we have sent a link to reset the password. It works for one hour.'
+      return
+    }
+    const url = mode.value === 'signup' ? '/api/account/register' : '/api/account/login'
+    const body = mode.value === 'signup'
+      ? { name: name.value, email: email.value, password: password.value, ...(phone.value.trim() ? { phone: phone.value } : {}) }
+      : { email: email.value, password: password.value }
+    customer.set(await $fetch(url, { method: 'POST', body }))
+    password.value = ''
+    await arrive()
+    if (!next.value) await loadJobs()
+  })
+
+const withGoogle = (credential: string) =>
+  run(async () => {
+    customer.set(await $fetch('/api/account/google', { method: 'POST', body: { credential } }))
+    await arrive()
+    if (!next.value) await loadJobs()
+  })
+
+// ---- signed in ----
+interface Job { kind: 'carpet' | 'repair' | 'order'; id: number; reference: string; status: string; createdAt: number }
+const jobs = ref<Job[]>([])
+const KIND = { carpet: 'Carpet wash', repair: 'Repair', order: 'Shop order' } as const
+async function loadJobs() {
+  if (!customer.user.value) return
+  try {
+    jobs.value = (await customer.api<{ jobs: Job[] }>('/api/account/jobs')).jobs
+  } catch {
+    jobs.value = []
+  }
+}
+onMounted(loadJobs)
+
+async function openJob(j: Job) {
+  await run(async () => {
+    const { token } = await customer.api<{ token: string }>('/api/account/jobs/open', { method: 'POST', body: { kind: j.kind, id: j.id } })
+    await navigateTo(`/track/${token}/`)
+  })
+}
+
+const editName = ref(customer.user.value?.name ?? '')
+const editPhone = ref(customer.user.value?.phone ?? '')
+const saved = ref(false)
+const save = () =>
+  run(async () => {
+    const res = await customer.api<{ customer: CustomerUser }>('/api/account/me', { method: 'PATCH', body: { name: editName.value, phone: editPhone.value } })
+    customer.user.value = res.customer
+    saved.value = true
+  })
+const resend = () =>
+  run(async () => {
+    await customer.api('/api/account/resend-verification', { method: 'POST' })
+    notice.value = 'We have sent the confirmation email again.'
+  })
+
+const field = 'mt-1 block w-full rounded-xl border border-field bg-white px-4 py-3 text-night outline-none focus:border-deep focus:ring-2 focus:ring-soft/40'
+const date = (t: number) => new Date(t).toLocaleDateString('en-KE', { day: 'numeric', month: 'short', year: 'numeric' })
+</script>
+
+<template>
+  <div class="bg-mist">
+    <section class="wrap max-w-md pb-24 pt-8 sm:pt-12">
+      <!-- Signed in -->
+      <template v-if="customer.user.value">
+        <h1 class="text-3xl">Hello, {{ customer.user.value.name.split(' ')[0] }}</h1>
+        <p class="mt-1 text-ink-soft">{{ customer.user.value.email }}</p>
+        <p v-if="!customer.user.value.verified" class="mt-4 rounded-2xl bg-sun-soft p-4 text-sm text-night">
+          Please confirm your email: we sent you a link.
+          <button type="button" class="font-semibold underline" :disabled="busy" @click="resend">Send it again</button>
+        </p>
+        <p v-if="notice" role="status" class="mt-3 text-sm font-semibold text-deep">{{ notice }}</p>
+
+        <div class="mt-6 grid grid-cols-3 gap-2">
+          <NuxtLink to="/book/carpet/" class="tile"><span class="tile__icon"><Icon name="carpet" :size="22" /></span><span class="text-sm font-semibold text-night">Carpet wash</span></NuxtLink>
+          <NuxtLink to="/book/repair/" class="tile"><span class="tile__icon"><Icon name="wrench" :size="22" /></span><span class="text-sm font-semibold text-night">Repair</span></NuxtLink>
+          <NuxtLink to="/shop/" class="tile"><span class="tile__icon"><Icon name="bag" :size="22" /></span><span class="text-sm font-semibold text-night">Shop</span></NuxtLink>
+        </div>
+
+        <h2 class="mt-8 text-xl">My bookings and orders</h2>
+        <ul v-if="jobs.length" class="mt-3 space-y-2">
+          <li v-for="j in jobs" :key="`${j.kind}${j.id}`">
+            <button type="button" class="flex w-full items-center justify-between rounded-2xl bg-white p-4 text-left shadow-sm active:scale-[0.99]" :disabled="busy" @click="openJob(j)">
+              <span><span class="block font-semibold text-night">{{ KIND[j.kind] }} · {{ j.reference }}</span><span class="block text-sm capitalize text-ink-soft">{{ j.status.replace('_', ' ') }} · {{ date(j.createdAt) }}</span></span>
+              <Icon name="chevron-right" :size="18" class="text-ink-soft" />
+            </button>
+          </li>
+        </ul>
+        <p v-else class="mt-3 rounded-2xl bg-white p-4 text-ink-soft shadow-sm">Nothing yet. Pick a service above to make your first booking.</p>
+
+        <h2 class="mt-8 text-xl">My details</h2>
+        <form class="mt-3 space-y-4 rounded-3xl bg-white p-6 shadow-sm" novalidate @submit.prevent="save">
+          <label class="block text-sm font-semibold text-ink-soft">Name<input v-model="editName" type="text" maxlength="80" autocomplete="name" :class="field" /></label>
+          <label class="block text-sm font-semibold text-ink-soft">Phone number<input v-model="editPhone" type="tel" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="0712 345 678" :class="field" /></label>
+          <p v-if="error" role="alert" class="text-sm font-semibold text-red-700">{{ error }}</p>
+          <p v-if="saved" role="status" class="text-sm font-semibold text-deep">Saved.</p>
+          <button type="submit" class="btn btn-primary w-full" :disabled="busy">Save</button>
+        </form>
+        <button type="button" class="btn btn-outline mt-4 w-full" @click="customer.logout()">Sign out</button>
+      </template>
+
+      <!-- Signed out -->
+      <template v-else>
+        <h1 class="text-3xl">{{ mode === 'signup' ? 'Make an account' : mode === 'forgot' ? 'Forgot your password?' : 'Welcome back' }}</h1>
+        <p class="mt-2 text-ink-soft">
+          <template v-if="route.query.why === 'book'">Sign in first, then we will take you straight back to your booking.</template>
+          <template v-else-if="mode === 'forgot'">Enter your email and we will send you a link to choose a new one.</template>
+          <template v-else>One account for carpet wash, repairs and the shop. Browsing needs no account.</template>
+        </p>
+
+        <div class="mt-6 rounded-3xl bg-white p-6 shadow-sm">
+          <template v-if="mode !== 'forgot'">
+            <GoogleButton @credential="withGoogle" @failed="error = 'Google sign-in could not start. Use your email and password instead.'" />
+            <p v-if="$config.public.googleClientId" class="my-4 text-center text-sm text-ink-soft">or with your email</p>
+          </template>
+          <form class="space-y-4" novalidate @submit.prevent="submit">
+            <label v-if="mode === 'signup'" class="block text-sm font-semibold text-ink-soft">Name<input v-model="name" type="text" maxlength="80" autocomplete="name" :class="field" /></label>
+            <label class="block text-sm font-semibold text-ink-soft">Email<input v-model="email" type="email" maxlength="254" autocomplete="email" inputmode="email" :class="field" /></label>
+            <label v-if="mode === 'signup'" class="block text-sm font-semibold text-ink-soft">Phone number (optional)<input v-model="phone" type="tel" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="0712 345 678" :class="field" /></label>
+            <label v-if="mode !== 'forgot'" class="block text-sm font-semibold text-ink-soft">Password
+              <input v-model="password" type="password" maxlength="200" :autocomplete="mode === 'signup' ? 'new-password' : 'current-password'" :class="field" />
+              <span v-if="mode === 'signup'" class="mt-1 block text-xs font-normal">At least 10 characters. A few words together works well.</span>
+            </label>
+            <p v-if="error" role="alert" class="text-sm font-semibold text-red-700">{{ error }}</p>
+            <p v-if="notice" role="status" class="text-sm font-semibold text-deep">{{ notice }}</p>
+            <button type="submit" class="btn btn-primary w-full" :disabled="busy">{{ busy ? 'Please wait...' : mode === 'signup' ? 'Sign up' : mode === 'forgot' ? 'Send the link' : 'Sign in' }}</button>
+          </form>
+        </div>
+
+        <p class="mt-5 text-center text-ink-soft">
+          <template v-if="mode === 'signin'">New here? <button type="button" class="font-semibold text-deep underline" @click="mode = 'signup'; error = ''">Make an account</button><br />
+            <button type="button" class="mt-2 font-semibold text-deep underline" @click="mode = 'forgot'; error = ''">Forgot your password?</button></template>
+          <template v-else>Already have an account? <button type="button" class="font-semibold text-deep underline" @click="mode = 'signin'; error = ''; notice = ''">Sign in</button></template>
+        </p>
+      </template>
+    </section>
+  </div>
+</template>

@@ -42,7 +42,9 @@ export default defineNuxtConfig({
       // '1' on the Node server, where the booking API runs. On GitHub Pages (no server) the booking
       // form sends the details by WhatsApp instead, and tracking and the staff pages are unavailable.
       bookingApi: process.env.NUXT_PUBLIC_BOOKING_API === '1',
-      googleVerification: process.env.NUXT_PUBLIC_GOOGLE_VERIFICATION ?? ''
+      googleVerification: process.env.NUXT_PUBLIC_GOOGLE_VERIFICATION ?? '',
+      // The Google "web" client id for Sign in with Google. Empty hides the Google button.
+      googleClientId: process.env.NUXT_PUBLIC_GOOGLE_CLIENT_ID ?? ''
     }
   },
   app: {
