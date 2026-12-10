@@ -47,6 +47,18 @@
     -webkit-font-smoothing: antialiased;
     scroll-behavior: smooth;
     scroll-padding-top: 5.5rem;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+  /* Taps respond at once (no double-tap-to-zoom wait). */
+  a,
+  button,
+  summary,
+  label {
+    touch-action: manipulation;
+  }
+  body {
+    overscroll-behavior-y: none;
   }
 
   /* 17px at the default setting, in rem so it grows with the reader's own text size. */
@@ -764,5 +776,56 @@
   }
   .app-stage {
     padding-left: 0 !important;
+  }
+}
+
+
+/* ---- app feel: the "Book" sheet ---- */
+@layer components {
+  .sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    background: rgb(11 37 69 / 45%);
+    animation: sheet-fade 0.18s ease-out;
+  }
+  .sheet {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 71;
+    margin-inline: auto;
+    max-width: 30rem;
+    border-radius: 28px 28px 0 0;
+    background: #fff;
+    padding: 0.75rem 1.25rem max(1.25rem, env(safe-area-inset-bottom));
+    box-shadow: 0 -20px 50px -12px rgb(11 37 69 / 40%);
+    animation: sheet-up 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .sheet__grip {
+    margin: 0 auto 0.9rem;
+    height: 5px;
+    width: 2.5rem;
+    border-radius: 999px;
+    background: var(--color-line);
+  }
+  @keyframes sheet-up {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+  @keyframes sheet-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sheet,
+    .sheet-backdrop {
+      animation: none;
+    }
+  }
+  /* In the installed app there is no browser bar, so keep the header clear of the notch. */
+  @media (display-mode: standalone) {
+    .site-header {
+      padding-top: env(safe-area-inset-top);
+    }
   }
 }

@@ -102,6 +102,9 @@ const isCurrent = (to: string) => route.path === to || (to !== '/' && route.path
 
     <nav v-show="open" id="mobile-menu" class="absolute inset-x-0 top-full max-h-[calc(100svh-64px)] overflow-y-auto border-t border-line bg-white pb-28 shadow-[0_30px_50px_-20px_rgb(11_37_69/35%)] xl:hidden" aria-label="Main">
       <div class="wrap max-w-xl py-4">
+        <NuxtLink v-if="online" to="/account/" class="mb-3 flex min-h-14 items-center gap-3 rounded-2xl bg-night px-4 font-semibold text-white active:opacity-90">
+          <Icon name="user" :size="22" /><span class="flex-1">{{ customer.user.value ? `My account · ${customer.user.value.name.split(' ')[0]}` : 'Sign in or make an account' }}</span><Icon name="chevron-right" :size="18" />
+        </NuxtLink>
         <ul class="grid grid-cols-2 gap-2">
           <li v-for="q in quick" :key="q.to">
             <NuxtLink :to="q.to" class="flex min-h-[5.5rem] flex-col justify-center gap-2 rounded-2xl bg-grouped px-4 py-3 font-semibold text-night active:bg-mist" :class="{ 'ring-2 ring-deep': isCurrent(q.to) }">

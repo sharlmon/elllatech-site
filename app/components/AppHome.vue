@@ -41,6 +41,7 @@ const first = computed(() => customer.user.value?.name.split(' ')[0])
           </NuxtLink>
         </li>
       </ul>
+      <InstallHint />
       <p class="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-semibold">
         <NuxtLink to="/faq/" class="text-deep underline underline-offset-4">Help</NuxtLink>
         <NuxtLink to="/contact/" class="text-deep underline underline-offset-4">Contact</NuxtLink>
