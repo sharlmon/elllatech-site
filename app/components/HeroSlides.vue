@@ -47,24 +47,32 @@ onBeforeUnmount(() => clearInterval(timer))
       <Photo v-if="wanted.has(i)" :name="item.photo" sizes="100vw" :priority="i === 0" class="hero-slides__photo" :class="{ 'hero-slides__photo--on': i === current }" alt="" />
     </template>
     <div class="hero-slides__shade" />
-    <div class="wrap relative flex min-w-0 flex-col justify-end pb-24 pt-10 md:justify-center md:pb-36">
-      <p class="eyebrow">{{ slide.label }}</p>
-      <h1 class="mt-4 max-w-[16ch] text-[clamp(2.35rem,6vw,4.8rem)] !leading-[1.02]">{{ slide.title }}</h1>
-      <p class="mt-4 max-w-xl text-base leading-relaxed text-white/90 sm:mt-5 sm:text-lg">{{ slide.text }}</p>
-      <div class="mt-6 grid grid-cols-1 gap-2.5 sm:mt-8 sm:flex sm:flex-wrap sm:gap-3">
+    <div class="wrap relative flex min-w-0 flex-col justify-end pb-28 pt-10 md:justify-center md:pb-36">
+      <!-- A quiet slide counter gives the headline a clear starting line. -->
+      <p class="flex items-center gap-3 text-xs font-semibold tracking-[0.28em] text-white/70" aria-hidden="true">
+        <span class="tabular-nums text-white">{{ String(current + 1).padStart(2, '0') }}</span>
+        <span class="h-px w-10 bg-sun" />
+        <span class="tabular-nums">{{ String(slides.length).padStart(2, '0') }}</span>
+      </p>
+      <h1 class="mt-5 max-w-[15ch] text-[clamp(2.1rem,5.2vw,4.1rem)] !leading-[1.04] !tracking-[-0.04em]">{{ slide.title }}</h1>
+      <p class="mt-5 max-w-[30rem] text-[0.98rem] leading-[1.65] text-white/75 sm:text-lg sm:leading-relaxed">{{ slide.text }}</p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 sm:mt-10">
         <NuxtLink :to="slide.to" class="btn btn-accent">{{ slide.action }} <Icon name="arrow-up-right" :size="18" /></NuxtLink>
-        <NuxtLink to="/help-me-choose/" class="btn btn-glass">Help me choose</NuxtLink>
+        <NuxtLink to="/help-me-choose/" class="inline-flex min-h-12 items-center gap-2 font-semibold text-white underline decoration-white/40 decoration-1 underline-offset-[6px] transition hover:decoration-sun">Help me choose</NuxtLink>
       </div>
     </div>
-    <div class="absolute inset-x-0 bottom-4 flex flex-col items-center gap-3 md:bottom-5">
-      <div class="hidden gap-3 md:flex">
-        <button type="button" class="hero-slides__arrow" aria-label="Previous slide" @click="show(current - 1)"><Icon name="arrow-left" :size="20" /></button>
-        <button type="button" class="hero-slides__arrow" aria-label="Next slide" @click="show(current + 1)"><Icon name="arrow-right" :size="20" /></button>
-      </div>
-      <div class="flex">
-        <button v-for="(item, i) in slides" :key="item.label" type="button" class="p-1" :aria-label="`Show slide ${i + 1}: ${item.label}`" :aria-current="i === current || undefined" @click="show(i)">
-          <span class="block h-2 rounded-full transition-all" :class="i === current ? 'w-8 bg-sun' : 'w-2 bg-white/60'" />
-        </button>
+    <!-- Slide controls sit on the same left edge as the words, not in the middle. -->
+    <div class="absolute inset-x-0 bottom-5 md:bottom-8">
+      <div class="wrap flex items-center justify-between gap-4">
+        <div class="flex gap-2">
+          <button v-for="(item, i) in slides" :key="item.label" type="button" class="group py-3" :aria-label="`Show slide ${i + 1}: ${item.label}`" :aria-current="i === current || undefined" @click="show(i)">
+            <span class="block h-[3px] rounded-full transition-all duration-500" :class="i === current ? 'w-12 bg-sun' : 'w-6 bg-white/35 group-hover:bg-white/60'" />
+          </button>
+        </div>
+        <div class="hidden gap-3 md:flex">
+          <button type="button" class="hero-slides__arrow" aria-label="Previous slide" @click="show(current - 1)"><Icon name="arrow-left" :size="20" /></button>
+          <button type="button" class="hero-slides__arrow" aria-label="Next slide" @click="show(current + 1)"><Icon name="arrow-right" :size="20" /></button>
+        </div>
       </div>
     </div>
   </section>
