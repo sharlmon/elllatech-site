@@ -35,29 +35,18 @@ const online = useRuntimeConfig().public.bookingApi
   <div v-else>
     <HeroSlides />
 
-    <!-- The counter question, answered by the four everyday services, as on the QR page. -->
-    <section class="section">
-      <div class="wrap grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-        <div>
-          <h2 class="section-title">What do you need today?</h2>
-          <p class="mt-5 max-w-lg text-lg leading-relaxed text-ink-soft">
-            M-Pesa and banking at our counter, phone accessories and repairs, carpet wash and laundry, and digital tools for your business. One shop, people you know.
-          </p>
-          <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-semibold">
-            <NuxtLink to="/help-me-choose/" class="text-deep underline decoration-soft decoration-2 underline-offset-4">Help me choose</NuxtLink>
-            <NuxtLink to="/track/" class="text-deep underline decoration-soft decoration-2 underline-offset-4">Track a booking or order</NuxtLink>
-          </p>
-        </div>
-        <HubChoices />
-      </div>
-    </section>
-
     <!-- Services -->
     <section id="services" class="section bg-grouped">
       <div class="wrap">
         <div class="grid gap-6 lg:grid-cols-2 lg:items-end">
-          <div><h2 class="section-title">One business, four lines of work</h2></div>
-          <p class="max-w-xl text-lg leading-relaxed text-ink-soft">Everyday services for the estate and digital work for other businesses, all from one counter and one team.</p>
+          <h2 class="section-title">What do you need today?</h2>
+          <div>
+            <p class="max-w-xl text-lg leading-relaxed text-ink-soft">Everyday services for the estate and digital work for other businesses, all from one counter and one team. Not sure where to start?</p>
+            <p class="mt-4 flex flex-wrap gap-x-6 gap-y-2 font-semibold">
+              <NuxtLink to="/help-me-choose/" class="text-deep underline decoration-soft decoration-2 underline-offset-4">Help me choose</NuxtLink>
+              <NuxtLink to="/track/" class="text-deep underline decoration-soft decoration-2 underline-offset-4">Track a booking or order</NuxtLink>
+            </p>
+          </div>
         </div>
         <div class="snap-row mt-10 lg:mt-12 lg:grid lg:grid-cols-12 lg:gap-5">
           <NuxtLink
