@@ -13,7 +13,6 @@ useSeoMeta({ title: 'Page not found | ELLLATECH', robots: 'noindex' })
     <main class="flex-1">
       <section class="hero">
         <div class="wrap py-16 sm:py-24">
-          <p class="eyebrow">{{ notFound ? 'Error 404' : 'Something went wrong' }}</p>
           <h1 class="mt-2 max-w-2xl text-4xl sm:text-5xl">{{ notFound ? 'We could not find that page' : 'Please try again' }}</h1>
           <p class="mt-4 max-w-xl text-lg text-ink-soft">The page may have moved. Pick a service below, or start again from the home page.</p>
           <div class="mt-8 flex flex-col gap-3 sm:flex-row">

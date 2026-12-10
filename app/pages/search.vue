@@ -16,7 +16,6 @@ const suggestions = ['carpet', 'M-Pesa', 'repair', 'website', 'price', 'backup']
   <div>
     <section class="hero">
       <div class="wrap py-12 sm:py-16">
-        <p class="eyebrow">Search</p>
         <h1 class="mt-2 text-4xl sm:text-5xl">What are you looking for?</h1>
         <form class="mt-7 max-w-2xl" role="search" @submit.prevent>
           <label for="site-search" class="sr-only">Search this website</label>

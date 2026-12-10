@@ -22,7 +22,6 @@ useJsonLd('faq', faqData(groups.flatMap(g => g.items)))
     <section class="hero">
       <div class="wrap grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
-          <p class="eyebrow">Questions</p>
           <h1 class="mt-2 text-4xl sm:text-5xl">Good to know</h1>
           <p class="mt-4 max-w-2xl text-lg text-ink-soft">Short answers to the things people ask us most. If yours is not here, send us a message.</p>
           <div class="mt-6 flex flex-wrap gap-2">

@@ -7,7 +7,6 @@ const contact = useContact()
   <div>
     <section class="hero">
       <div class="wrap py-12 sm:py-16">
-        <p class="eyebrow">Privacy</p>
         <h1 class="mt-2 text-4xl sm:text-5xl">Your information</h1>
         <p class="mt-4 max-w-2xl text-lg text-ink-soft">A short, plain explanation of what happens to your information when you use this website or contact us.</p>
       </div>

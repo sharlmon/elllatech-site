@@ -18,7 +18,6 @@ const values = [
     <section class="hero">
       <div class="wrap grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.2fr_0.8fr]">
         <div>
-          <p class="eyebrow">About us</p>
           <h1 class="mt-2 max-w-3xl text-4xl sm:text-5xl">Everyday services and digital work, under one name</h1>
           <p class="mt-5 max-w-2xl text-lg text-ink-soft">
             ELLLATECH HORIZON LIMITED brings services people use every day together with digital work for other businesses. Our logo shows a phone with a repair gear that rolls out into a freshly cleaned carpet: technology and everyday services, side by side in one place.
@@ -48,7 +47,6 @@ const values = [
         <Photo name="people-1" />
       </div>
       <div>
-        <p class="eyebrow">What we stand for</p>
         <h2 class="mt-2 text-3xl sm:text-4xl">Say what we do, say what it costs</h2>
         <p class="mt-4 text-lg text-ink-soft">We would rather be clear than clever. You get the details and the price before we start, and we only promise what we can deliver.</p>
         <NuxtLink to="/how-it-works/" class="mt-6 inline-flex items-center gap-2 font-bold text-deep">How it works <Icon name="arrow" :size="18" /></NuxtLink>

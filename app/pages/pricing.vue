@@ -23,7 +23,6 @@ useJsonLd('faq', faqData(faq))
     <section class="hero">
       <div class="wrap grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-2">
         <div>
-          <p class="eyebrow">Pricing</p>
           <h1 class="mt-2 text-4xl sm:text-5xl">A clear price before we start</h1>
           <p class="mt-4 max-w-xl text-lg text-ink-soft">Every job is a little different, so we price each one for you, in plain words, before any work begins. No surprises.</p>
           <NuxtLink to="/quote/" class="btn btn-primary mt-8">Ask for a price <Icon name="arrow" :size="18" /></NuxtLink>
@@ -35,7 +34,6 @@ useJsonLd('faq', faqData(faq))
     </section>
 
     <section class="wrap py-14 sm:py-20">
-      <p class="eyebrow">What affects the price</p>
       <h2 class="mt-2 max-w-2xl text-3xl sm:text-4xl">What we look at, service by service</h2>
       <div class="mt-9 grid gap-5 md:grid-cols-2">
         <article v-for="(s, i) in SERVICES" :key="s.slug" class="card p-6 sm:p-8">
@@ -57,7 +55,6 @@ useJsonLd('faq', faqData(faq))
     <section class="bg-mist">
       <div class="wrap grid items-start gap-10 py-14 sm:py-20 lg:grid-cols-[1fr_1fr]">
         <div>
-          <p class="eyebrow">Our promise</p>
           <h2 class="mt-2 text-3xl sm:text-4xl">Three things you can count on</h2>
           <ol class="mt-8 space-y-5">
             <li class="flex gap-4"><span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-deep font-bold text-white">1</span><span><strong class="text-night">You know the price first.</strong> <span class="text-ink-soft">We tell you before we start.</span></span></li>

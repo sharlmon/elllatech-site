@@ -35,7 +35,6 @@ const needs: Record<string, string> = {
   <div>
     <section class="hero">
       <div class="wrap py-12 sm:py-16">
-        <p class="eyebrow">Help me choose</p>
         <h1 class="mt-2 text-4xl sm:text-5xl">Two quick questions</h1>
         <p class="mt-4 max-w-2xl text-lg text-ink-soft">Tell us roughly what you need and we will point you to the right place.</p>
       </div>
@@ -72,7 +71,6 @@ const needs: Record<string, string> = {
         <div class="mt-4 grid overflow-hidden rounded-[2rem] bg-night text-white lg:grid-cols-2">
           <div class="relative min-h-64"><Photo :name="choice.photo" class="absolute inset-0" /></div>
           <div class="p-7 sm:p-10">
-            <p class="eyebrow !text-horizon">We suggest</p>
             <h2 class="mt-2 !text-white text-3xl">{{ choice.title }}</h2>
             <p class="mt-3 text-lavender">{{ choice.intro }}</p>
             <div class="mt-7 flex flex-col gap-3 sm:flex-row">

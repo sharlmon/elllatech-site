@@ -40,7 +40,6 @@ async function copy() {
   <div>
     <section class="hero">
       <div class="wrap py-12 sm:py-16">
-        <p class="eyebrow">Get a quote</p>
         <h1 class="mt-2 text-4xl sm:text-5xl">Tell us what you need</h1>
         <p class="mt-4 max-w-2xl text-lg text-ink-soft">Choose a service, add a few details, and we will write the message for you. You send it, and we reply with the details and a clear price.</p>
       </div>
@@ -85,7 +84,6 @@ async function copy() {
         <div class="card overflow-hidden">
           <div class="aspect-[16/9] overflow-hidden bg-mist"><Photo :name="service.photo" sizes="(min-width: 1024px) 40vw, 100vw" /></div>
           <div class="p-6">
-            <p class="eyebrow">Your message</p>
             <p class="mt-3 whitespace-pre-line rounded-2xl bg-mist p-4 text-ink" data-test="message">{{ message }}</p>
             <div class="mt-5 flex flex-col gap-3">
               <a v-if="contact.hasWhatsapp" :href="link" target="_blank" rel="noopener" class="btn btn-primary"><Icon name="whatsapp" :size="20" /> Send on WhatsApp</a>

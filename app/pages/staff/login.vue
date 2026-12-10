@@ -34,7 +34,6 @@ const field = 'mt-1.5 block w-full rounded-[11px] border border-field bg-white p
       <div class="auth-visual">
         <Photo name="team-1" sizes="(min-width: 861px) 55vw, 100vw" priority alt="" />
         <div>
-          <p class="eyebrow">ELLLATECH staff</p>
           <h1 class="mt-3 max-w-[14ch] text-[clamp(1.9rem,3.9vw,3.6rem)] !leading-none">Bookings, repairs and orders in one place.</h1>
         </div>
       </div>

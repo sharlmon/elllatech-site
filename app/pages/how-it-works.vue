@@ -15,7 +15,6 @@ const general = [
     <section class="hero">
       <div class="wrap grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-2">
         <div>
-          <p class="eyebrow">How it works</p>
           <h1 class="mt-2 text-4xl sm:text-5xl">Clear from the first message</h1>
           <p class="mt-4 max-w-xl text-lg text-ink-soft">Whatever you need, the way we work is the same: simple, honest and friendly. You always know the price before we start.</p>
           <NuxtLink to="/quote/" class="btn btn-primary mt-8">Get a quote <Icon name="arrow" :size="18" /></NuxtLink>

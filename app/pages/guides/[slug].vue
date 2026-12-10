@@ -64,7 +64,6 @@ useJsonLd('article', {
     <section class="wrap grid gap-12 py-12 sm:py-16 lg:grid-cols-[1fr_20rem]">
       <article ref="article" class="max-w-2xl">
         <nav aria-label="In this guide" class="mb-10 rounded-3xl bg-mist p-6">
-          <p class="eyebrow">In this guide</p>
           <ol class="mt-3 space-y-2">
             <li v-for="(s, i) in guide.sections" :key="s.heading"><a :href="`#${anchor(i)}`" class="font-semibold text-deep hover:underline">{{ i + 1 }}. {{ s.heading }}</a></li>
           </ol>
@@ -88,7 +87,6 @@ useJsonLd('article', {
         <div class="card overflow-hidden">
           <div class="aspect-[16/10] overflow-hidden"><Photo :name="service.photo" sizes="20rem" /></div>
           <div class="p-6">
-            <p class="eyebrow">Need help?</p>
             <h2 class="mt-1 text-xl">{{ service.name }}</h2>
             <p class="mt-2 text-ink-soft">{{ service.summary }}</p>
             <NuxtLink :to="`/quote/?service=${service.slug}`" class="btn btn-primary mt-5 w-full">Get a quote <Icon name="arrow" :size="18" /></NuxtLink>

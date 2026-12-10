@@ -16,7 +16,6 @@ const message = 'Hello ELLLATECH, I would like to work or partner with you.'
     <section class="hero">
       <div class="wrap grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-2">
         <div>
-          <p class="eyebrow">Work with us</p>
           <h1 class="mt-2 text-4xl sm:text-5xl">Let us grow together</h1>
           <p class="mt-4 max-w-xl text-lg text-ink-soft">Whether you want to partner with us, supply us or join us, we would like to hear from you.</p>
           <div class="mt-8 flex flex-col gap-3 sm:flex-row">
