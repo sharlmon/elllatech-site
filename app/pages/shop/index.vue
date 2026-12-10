@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const customerSession = useCustomer()
 // The accessories shop: order online, collect at the shop, pay by M-Pesa prompt or at the counter.
 // Needs the Node server (prices and stock live in the database). On GitHub Pages it invites people
 // to ask on WhatsApp instead.
@@ -77,9 +78,13 @@ async function placeOrder() {
     formError.value = 'Please check the highlighted fields.'
     return
   }
+  if (useRuntimeConfig().public.bookingApi) {
+    if (!customerSession.checked.value) await customerSession.load()
+    if (!customerSession.user.value) return navigateTo({ path: '/account/', query: { next: '/shop/', why: 'book' } })
+  }
   sending.value = true
   try {
-    const res = await $fetch<{ token: string }>('/api/shop/orders', {
+    const res = await customerSession.api<{ token: string }>('/api/shop/orders', {
       method: 'POST',
       body: {
         name: name.value.trim(),

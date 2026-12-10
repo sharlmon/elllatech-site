@@ -45,6 +45,29 @@ NUXT_PUBLIC_WHATSAPP_NUMBER=+2547XXXXXXXX
 `HOST=127.0.0.1` keeps the app off the internet; only Caddy talks to it. `TRUST_PROXY=1` is right
 only because Caddy runs on the same machine.
 
+### Customer accounts: email and Google (needed for booking)
+
+Booking a carpet wash or repair, and ordering from the shop, need a customer account. Email and
+password works with no setup; these two add the emails and the Google button:
+
+```ini
+# Our own mail server (Mailcow). Mailbox such as no-reply@the-domain, SMTP over TLS on port 465.
+MAIL_HOST=mail.the-domain
+MAIL_PORT=465
+MAIL_USER=no-reply@the-domain
+MAIL_PASS=...
+MAIL_FROM=ELLLATECH <no-reply@the-domain>
+# Sign in with Google: an OAuth "Web application" client id (Google Cloud console > APIs and
+# Services > Credentials). Authorised JavaScript origin: https://the-domain. No secret is needed.
+NUXT_PUBLIC_GOOGLE_CLIENT_ID=....apps.googleusercontent.com
+```
+
+- The client id is public (it is in the page); it is baked in at build time, so set it before building.
+- Without `MAIL_HOST`, nobody gets the confirmation or reset emails (the account still works, but
+  "forgot password" cannot help). The domain needs SPF, DKIM and DMARC records in Mailcow or the
+  emails land in spam.
+- Customer sessions last 30 days. Accounts live in the same SQLite file as everything else.
+
 ### M-Pesa for the shop (optional)
 
 Without these the shop still works, with "pay when I collect" only. Add them to the same file:

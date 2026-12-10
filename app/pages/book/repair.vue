@@ -1,4 +1,6 @@
 <script setup lang="ts">
+definePageMeta({ middleware: 'account' })
+const customerSession = useCustomer()
 // Device repair booking. On the Node server it saves the repair and gives a reference and a private
 // tracking link, where the customer later approves or declines the quote. On GitHub Pages (no
 // server) it sends the same details by WhatsApp instead.
@@ -114,7 +116,7 @@ async function submit() {
   }
   sending.value = true
   try {
-    done.value = await $fetch('/api/repairs', { method: 'POST', body: payload() })
+    done.value = await customerSession.api('/api/repairs', { method: 'POST', body: payload() })
     window.scrollTo({ top: 0, behavior: 'smooth' })
   } catch (err: unknown) {
     const data = (err as { data?: { data?: { message?: string; fields?: Record<string, string> } } }).data?.data
