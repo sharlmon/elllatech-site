@@ -1,74 +1,40 @@
 <script setup lang="ts">
-import { SERVICES } from '~/data/services'
-
+// A short footer: the name, one row of the pages people look for, and how to reach us. Everything
+// else is one tap away on "All pages" and in search.
 const contact = useContact()
 const year = new Date().getFullYear()
 
-const columns = [
-  {
-    title: 'Company',
-    links: [
-      { to: '/about/', label: 'About us' },
-      { to: '/for-business/', label: 'For business' },
-      { to: '/how-it-works/', label: 'How it works' },
-      { to: '/pricing/', label: 'Pricing' },
-      { to: '/gallery/', label: 'Gallery' },
-      { to: '/work-with-us/', label: 'Work with us' }
-    ]
-  },
-  {
-    title: 'Help',
-    links: [
-      { to: '/help-me-choose/', label: 'Help me choose' },
-      { to: '/quote/', label: 'Get a quote' },
-      { to: '/faq/', label: 'Questions' },
-      { to: '/guides/', label: 'Guides' },
-      { to: '/checklists/', label: 'Checklists' },
-      { to: '/glossary/', label: 'Glossary' }
-    ]
-  }
+const links = [
+  { to: '/services/', label: 'Services' },
+  { to: '/pricing/', label: 'Pricing' },
+  { to: '/shop/', label: 'Shop' },
+  { to: '/track/', label: 'Track' },
+  { to: '/faq/', label: 'Questions' },
+  { to: '/about/', label: 'About' },
+  { to: '/contact/', label: 'Contact' }
 ]
 </script>
 
 <template>
   <footer class="border-t border-line bg-white text-ink-soft">
-    <div class="wrap grid grid-cols-2 gap-x-6 gap-y-9 py-12 md:grid-cols-2 md:gap-10 md:py-14 lg:grid-cols-[1.5fr_1.2fr_1fr_1fr_1fr]">
-      <div class="col-span-2 md:col-span-1">
-        <BrandLogo />
-        <p class="mt-4 max-w-sm">Laundry and carpet wash, fintech services, ICT accessories and repair, and digital solutions, under one name. Based in Kenya.</p>
-      </div>
+    <div class="wrap flex flex-col gap-6 py-8 md:flex-row md:items-center md:justify-between md:py-9">
+      <NuxtLink to="/" class="shrink-0" aria-label="ELLLATECH Horizon Limited, home"><BrandLogo /></NuxtLink>
 
-      <div>
-        <h2 class="eyebrow">Services</h2>
-        <ul class="mt-3 space-y-2">
-          <li v-for="s in SERVICES" :key="s.slug">
-            <NuxtLink :to="`/services/${s.slug}/`" class="hover:text-deep">{{ s.name }}</NuxtLink>
-          </li>
+      <nav aria-label="Footer" class="md:order-none">
+        <ul class="flex flex-wrap gap-x-6 gap-y-2 font-medium">
+          <li v-for="l in links" :key="l.to"><NuxtLink :to="l.to" class="hover:text-deep">{{ l.label }}</NuxtLink></li>
         </ul>
-      </div>
+      </nav>
 
-      <div v-for="c in columns" :key="c.title">
-        <h2 class="eyebrow">{{ c.title }}</h2>
-        <ul class="mt-3 space-y-2">
-          <li v-for="l in c.links" :key="l.to"><NuxtLink :to="l.to" class="hover:text-deep">{{ l.label }}</NuxtLink></li>
-        </ul>
-      </div>
-
-      <div class="col-span-2 md:col-span-1">
-        <h2 class="eyebrow">Contact</h2>
-        <ul class="mt-3 space-y-2">
-          <li v-if="contact.hasWhatsapp"><a :href="contact.whatsapp()" target="_blank" rel="noopener" class="hover:text-deep">WhatsApp</a></li>
-          <li v-if="contact.hasPhone"><a :href="contact.phoneHref" class="hover:text-deep">{{ contact.phoneLabel }}</a></li>
-          <li v-if="contact.hasEmail"><a :href="contact.emailHref" class="hover:text-deep">{{ contact.email }}</a></li>
-          <li v-if="contact.hasAddress">{{ contact.address }}</li>
-          <li v-if="!contact.hasAny">Contact details coming soon.</li>
-          <li><NuxtLink to="/contact/" class="hover:text-deep">Contact page</NuxtLink></li>
-        </ul>
-      </div>
+      <ul v-if="contact.hasAny" class="flex gap-2" aria-label="Contact">
+        <li v-if="contact.hasWhatsapp"><a :href="contact.whatsapp()" target="_blank" rel="noopener" class="grid h-11 w-11 place-items-center rounded-full bg-grouped text-night transition hover:bg-mist" aria-label="WhatsApp"><Icon name="whatsapp" :size="20" /></a></li>
+        <li v-if="contact.hasPhone"><a :href="contact.phoneHref" class="grid h-11 w-11 place-items-center rounded-full bg-grouped text-night transition hover:bg-mist" :aria-label="`Call ${contact.phoneLabel}`"><Icon name="phone" :size="20" /></a></li>
+        <li v-if="contact.hasEmail"><a :href="contact.emailHref" class="grid h-11 w-11 place-items-center rounded-full bg-grouped text-night transition hover:bg-mist" aria-label="Email us"><Icon name="mail" :size="20" /></a></li>
+      </ul>
     </div>
     <div class="border-t border-line">
-      <p class="wrap flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-5 pb-32 text-sm md:pb-5 md:!pr-24">
-        <span>&copy; {{ year }} ELLLATECH HORIZON LIMITED. All rights reserved.</span>
+      <p class="wrap flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-4 pb-28 text-sm md:pb-4 md:!pr-24">
+        <span>&copy; {{ year }} ELLLATECH HORIZON LIMITED</span>
         <span class="flex gap-5">
           <NuxtLink to="/privacy/" class="hover:text-deep">Privacy</NuxtLink>
           <NuxtLink to="/credits/" class="hover:text-deep">Photo credits</NuxtLink>
