@@ -6,7 +6,6 @@ const open = useState('menu-open', () => false)
 const route = useRoute()
 const customer = useCustomer()
 const online = useRuntimeConfig().public.bookingApi
-onMounted(() => { if (online && !customer.checked.value) customer.load() })
 
 // Close the menu whenever the visitor moves to another page, and with Escape.
 watch(() => route.fullPath, () => (open.value = false))
@@ -78,12 +77,12 @@ const isCurrent = (to: string) => route.path === to || (to !== '/' && route.path
       </nav>
 
       <div class="flex items-center gap-2">
-        <NuxtLink to="/search/" class="menu-toggle hover:bg-grouped" aria-label="Search" title="Search (press /)"><Icon name="search" :size="20" /></NuxtLink>
+        <NuxtLink to="/search/" class="menu-toggle hidden hover:bg-grouped sm:grid" aria-label="Search" title="Search (press /)"><Icon name="search" :size="20" /></NuxtLink>
         <template v-if="online">
-          <NuxtLink v-if="customer.user.value" to="/account/" class="btn btn-outline !min-h-0 !py-2">{{ customer.user.value.name.split(' ')[0] }}</NuxtLink>
+          <NuxtLink v-if="customer.user.value" to="/account/" class="btn btn-outline !min-h-0 !px-3 !py-2 whitespace-nowrap text-sm sm:text-base">{{ customer.user.value.name.split(' ')[0] }}</NuxtLink>
           <template v-else>
-            <NuxtLink to="/account/" class="btn btn-outline !min-h-0 !py-2">Sign in</NuxtLink>
-            <NuxtLink :to="{ path: '/account/', query: { mode: 'signup' } }" class="btn btn-primary !min-h-0 !py-2">Sign up</NuxtLink>
+            <NuxtLink to="/account/" class="btn btn-outline !min-h-0 !px-3 !py-2 whitespace-nowrap text-sm sm:text-base">Sign in</NuxtLink>
+            <NuxtLink :to="{ path: '/account/', query: { mode: 'signup' } }" class="btn btn-primary !min-h-0 !px-3 !py-2 whitespace-nowrap text-sm sm:text-base">Sign up</NuxtLink>
           </template>
         </template>
         <NuxtLink to="/track/" class="btn btn-outline hidden !min-h-0 !py-2 md:inline-flex">Track</NuxtLink>

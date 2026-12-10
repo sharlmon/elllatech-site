@@ -8,8 +8,10 @@ export function useCustomer() {
   const checked = useState('customer-checked', () => false)
 
   async function load() {
+    // On the server, the browser's cookie must be passed along by hand, or everyone looks signed out.
+    const request = useRequestFetch()
     try {
-      const res = await $fetch<{ customer: CustomerUser | null; csrf: string | null }>('/api/account/me')
+      const res = await request<{ customer: CustomerUser | null; csrf: string | null }>('/api/account/me')
       user.value = res.customer
       csrf.value = res.csrf
     } catch {
