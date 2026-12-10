@@ -8,7 +8,6 @@ usePageSeo('Our services', 'Laundry and carpet wash, M-Pesa and banking agent se
   <div>
     <section class="hero">
       <div class="wrap py-12 sm:py-16">
-        <p class="eyebrow">Our services</p>
         <h1 class="mt-2 max-w-3xl text-4xl sm:text-5xl">Four lines of work, one friendly team</h1>
         <p class="mt-4 max-w-2xl text-lg text-ink-soft">Pick the service you need. Each page explains what we offer and how it works, and you can ask for a price at any time.</p>
         <div class="mt-6 flex flex-wrap gap-2">

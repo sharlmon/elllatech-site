@@ -19,7 +19,6 @@ const help = [
   <div>
     <section class="hero">
       <div class="wrap py-12 sm:py-16">
-        <p class="eyebrow">Site map</p>
         <h1 class="mt-2 text-4xl sm:text-5xl">Every page, in one place</h1>
       </div>
     </section>

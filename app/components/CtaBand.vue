@@ -13,7 +13,6 @@ const link = computed(() => contact.whatsapp(props.message ?? 'Hello ELLLATECH,'
       <div class="hero-band">
         <Photo :name="props.photo ?? 'step-message-2'" sizes="(min-width: 1240px) 1200px, 100vw" alt="" />
         <div class="py-6">
-          <p class="eyebrow">Get in touch</p>
           <h2 class="mt-3 max-w-[18ch] text-[clamp(2rem,4.5vw,3.3rem)] !font-normal !leading-[1.05]">{{ title ?? 'Tell us what you need' }}</h2>
           <p class="mt-4 max-w-lg text-lg text-white/90">{{ text ?? 'Send a message and we will reply with the details and the price.' }}</p>
           <div class="mt-7 flex flex-wrap gap-3">

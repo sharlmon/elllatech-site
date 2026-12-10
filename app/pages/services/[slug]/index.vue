@@ -53,7 +53,6 @@ useJsonLd('service', {
 
     <!-- Detail pages -->
     <section class="wrap pt-14 sm:pt-20">
-      <p class="eyebrow">Choose what you need</p>
       <h2 class="mt-2 text-3xl sm:text-4xl">Two ways we can help</h2>
       <div class="mt-8 grid gap-6 md:grid-cols-2">
         <NuxtLink v-for="(o, i) in offerings" :key="o.slug" :to="`/services/${service.slug}/${o.slug}/`" class="card group grid overflow-hidden transition hover:border-soft active:scale-[0.99] sm:grid-cols-[0.9fr_1.1fr]">
@@ -73,7 +72,6 @@ useJsonLd('service', {
         <Photo :name="service.photo2" />
       </div>
       <div>
-        <p class="eyebrow">What we offer</p>
         <h2 class="mt-2 text-3xl sm:text-4xl">Done properly, explained clearly</h2>
         <ul class="mt-6 space-y-3">
           <li v-for="o in service.offers" :key="o" class="flex gap-3">
@@ -86,7 +84,6 @@ useJsonLd('service', {
 
     <!-- At the counter: what to bring, staying safe, opening hours (agent services) -->
     <section v-if="service.bring || service.safety" class="wrap pb-14 sm:pb-20">
-      <p class="eyebrow">At the counter</p>
       <h2 class="mt-2 text-3xl sm:text-4xl">Before you come in</h2>
       <div class="mt-8 grid gap-5 md:grid-cols-2">
         <div v-if="service.bring" class="card p-6 sm:p-8">
@@ -109,7 +106,6 @@ useJsonLd('service', {
       <div class="grid items-center gap-8 overflow-hidden rounded-[2rem] bg-mist lg:grid-cols-2">
         <div class="relative aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-80"><Photo :name="service.photo3" class="absolute inset-0" /></div>
         <div class="p-8 sm:p-12">
-          <p class="eyebrow">Carpets and soft furnishings</p>
           <h2 class="mt-2 text-3xl">Automatic carpet wash</h2>
           <p class="mt-3 text-ink-soft">Tell us what needs cleaning and roughly how big it is, and we will give you a price before we start.</p>
         </div>
@@ -119,7 +115,6 @@ useJsonLd('service', {
     <!-- How it works -->
     <section class="bg-mist">
       <div class="wrap py-14 sm:py-20">
-        <p class="eyebrow">How it works</p>
         <h2 class="mt-2 text-3xl sm:text-4xl">Three simple steps</h2>
         <ol class="snap-row mt-8 lg:grid lg:grid-cols-3 lg:gap-5">
           <li v-for="(s, i) in service.steps" :key="s.title" class="rounded-3xl bg-white p-6 shadow-sm shadow-deep/5">

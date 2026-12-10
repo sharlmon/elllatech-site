@@ -9,7 +9,6 @@ const [featured, ...rest] = GUIDES
   <div>
     <section class="hero">
       <div class="wrap py-12 sm:py-16">
-        <p class="eyebrow">Guides</p>
         <h1 class="mt-2 max-w-3xl text-4xl sm:text-5xl">Helpful advice, in plain language</h1>
         <p class="mt-4 max-w-2xl text-lg text-ink-soft">Short, practical guides to help you look after your carpets, stay safe with mobile money, decide on repairs, and get your business online.</p>
         <NuxtLink to="/glossary/" class="btn btn-outline mt-6">Look up a word in the glossary</NuxtLink>
@@ -20,7 +19,6 @@ const [featured, ...rest] = GUIDES
       <NuxtLink v-if="featured" :to="`/guides/${featured.slug}/`" class="card group grid overflow-hidden transition hover:border-soft hover:shadow-xl hover:shadow-deep/10 lg:grid-cols-2">
         <div class="relative aspect-[16/10] overflow-hidden lg:aspect-auto lg:min-h-80"><Photo :name="featured.photo"  sizes="(min-width: 1024px) 50vw, 100vw" /></div>
         <div class="flex flex-col justify-center p-6 sm:p-10">
-          <p class="eyebrow">Latest guide · {{ featured.minutes }} min read</p>
           <h2 class="mt-2 text-3xl">{{ featured.title }}</h2>
           <p class="mt-3 text-ink-soft">{{ featured.summary }}</p>
           <span class="mt-5 inline-flex items-center gap-2 font-bold text-deep">Read the guide <Icon name="arrow" :size="18" class="transition group-hover:translate-x-1" /></span>

@@ -26,7 +26,6 @@ useJsonLd('service', {
     <section class="hero">
       <div class="wrap grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-2">
         <div>
-          <p class="eyebrow">For business</p>
           <h1 class="mt-2 text-4xl sm:text-5xl">Run your business with simple digital tools</h1>
           <p class="mt-4 max-w-xl text-lg text-ink-soft">We help businesses move their work online and keep their equipment working, and we explain everything in plain language.</p>
           <div class="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -41,7 +40,6 @@ useJsonLd('service', {
     </section>
 
     <section class="wrap py-14 sm:py-20">
-      <p class="eyebrow">Digital solutions</p>
       <h2 class="mt-2 max-w-2xl text-3xl sm:text-4xl">What we can build with you</h2>
       <ul class="snap-row mt-8 lg:grid lg:grid-cols-3 lg:gap-5">
         <li v-for="(d, i) in digital" :key="d.title" class="card p-6">
@@ -56,7 +54,6 @@ useJsonLd('service', {
       <div class="wrap grid items-center gap-10 py-14 sm:py-20 lg:grid-cols-2">
         <div class="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-3xl"><Photo name="notes-2" sizes="(min-width: 1024px) 35vw, 100vw" /></div>
         <div>
-          <p class="eyebrow">Our approach</p>
           <h2 class="mt-2 text-3xl sm:text-4xl">Plain language, clear steps</h2>
           <ul class="mt-6 space-y-4">
             <li v-for="a in approach" :key="a.title" class="flex gap-3">
@@ -70,7 +67,6 @@ useJsonLd('service', {
 
     <section class="wrap grid items-center gap-10 py-14 sm:py-20 lg:grid-cols-2">
       <div>
-        <p class="eyebrow">Equipment</p>
         <h2 class="mt-2 text-3xl sm:text-4xl">Keep your office equipment working</h2>
         <p class="mt-4 text-lg text-ink-soft">We supply ICT accessories and repair equipment when it stops working, and we tell you the likely cost before we start.</p>
         <NuxtLink to="/services/ict/" class="mt-6 inline-flex items-center gap-2 font-bold text-deep">ICT accessories and repair <Icon name="arrow" :size="18" /></NuxtLink>

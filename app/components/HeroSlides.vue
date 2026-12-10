@@ -48,13 +48,7 @@ onBeforeUnmount(() => clearInterval(timer))
     </template>
     <div class="hero-slides__shade" />
     <div class="wrap relative flex min-w-0 flex-col justify-end pb-28 pt-10 md:justify-center md:pb-36">
-      <!-- A quiet slide counter gives the headline a clear starting line. -->
-      <p class="flex items-center gap-3 text-xs font-semibold tracking-[0.28em] text-white/70" aria-hidden="true">
-        <span class="tabular-nums text-white">{{ String(current + 1).padStart(2, '0') }}</span>
-        <span class="h-px w-10 bg-sun" />
-        <span class="tabular-nums">{{ String(slides.length).padStart(2, '0') }}</span>
-      </p>
-      <h1 class="mt-5 max-w-[15ch] text-[clamp(2.1rem,5.2vw,4.1rem)] !leading-[1.04] !tracking-[-0.04em]">{{ slide.title }}</h1>
+      <h1 class="max-w-[15ch] text-[clamp(2.1rem,5.2vw,4.1rem)] !leading-[1.04] !tracking-[-0.04em]">{{ slide.title }}</h1>
       <p class="mt-5 max-w-[30rem] text-[0.98rem] leading-[1.65] text-white/75 sm:text-lg sm:leading-relaxed">{{ slide.text }}</p>
       <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 sm:mt-10">
         <NuxtLink :to="slide.to" class="btn btn-accent">{{ slide.action }} <Icon name="arrow-up-right" :size="18" /></NuxtLink>

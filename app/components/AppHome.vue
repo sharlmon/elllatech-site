@@ -19,7 +19,6 @@ const first = computed(() => customer.user.value?.name.split(' ')[0])
   <div class="bg-mist">
     <section class="hero hero-dark">
       <div class="wrap max-w-2xl pb-10 pt-8 sm:pt-12">
-        <p class="eyebrow">ELLLATECH Horizon Limited</p>
         <h1 class="mt-2 text-4xl !text-white sm:text-5xl">{{ first ? `Hello, ${first}` : 'What do you need today?' }}</h1>
         <p class="mt-3 max-w-md text-lavender">Choose a service. You make a free account when you book or order, so we can keep it all in one place for you.</p>
         <div v-if="customer.checked.value && !customer.user.value" class="mt-6 flex gap-3">

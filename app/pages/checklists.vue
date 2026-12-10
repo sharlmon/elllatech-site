@@ -23,7 +23,6 @@ const icon = (slug: string) => SERVICES.find(s => s.slug === slug)!.icon
   <div>
     <section class="hero print:!bg-white">
       <div class="wrap py-12 sm:py-16 print:py-4">
-        <p class="eyebrow print:hidden">Checklists</p>
         <h1 class="mt-2 text-4xl sm:text-5xl print:text-2xl">Get ready in a minute</h1>
         <p class="mt-4 max-w-2xl text-lg text-ink-soft print:hidden">Tick things off as you go, or print the lists. Your ticks stay on this device and are not sent anywhere.</p>
         <button type="button" class="btn btn-primary mt-7 print:hidden" @click="printPage">Print these lists</button>

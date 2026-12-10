@@ -39,7 +39,6 @@ const online = useRuntimeConfig().public.bookingApi
     <section class="section">
       <div class="wrap grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
         <div>
-          <p class="eyebrow">ELLLATECH Horizon Limited</p>
           <h2 class="section-title">What do you need today?</h2>
           <p class="mt-5 max-w-lg text-lg leading-relaxed text-ink-soft">
             M-Pesa and banking at our counter, phone accessories and repairs, carpet wash and laundry, and digital tools for your business. One shop, people you know.
@@ -57,7 +56,7 @@ const online = useRuntimeConfig().public.bookingApi
     <section id="services" class="section bg-grouped">
       <div class="wrap">
         <div class="grid gap-6 lg:grid-cols-2 lg:items-end">
-          <div><p class="eyebrow">What we do</p><h2 class="section-title">One business, four lines of work</h2></div>
+          <div><h2 class="section-title">One business, four lines of work</h2></div>
           <p class="max-w-xl text-lg leading-relaxed text-ink-soft">Everyday services for the estate and digital work for other businesses, all from one counter and one team.</p>
         </div>
         <div class="snap-row mt-10 lg:mt-12 lg:grid lg:grid-cols-12 lg:gap-5">
@@ -85,7 +84,6 @@ const online = useRuntimeConfig().public.bookingApi
     <!-- Steps -->
     <section class="section">
       <div class="wrap">
-        <p class="eyebrow">Getting started</p>
         <h2 class="section-title">Three steps from message to done</h2>
         <ol class="mt-10 grid gap-6 md:mt-12 md:grid-cols-3 md:gap-8">
           <li v-for="(s, i) in steps" :key="s.title" class="border-t-2 border-deep pt-5">
@@ -102,7 +100,7 @@ const online = useRuntimeConfig().public.bookingApi
     <section class="section band-dark bg-night text-white">
       <div class="wrap">
         <div class="grid gap-6 lg:grid-cols-2 lg:items-end">
-          <div><p class="eyebrow">For businesses</p><h2 class="section-title">Move your business online, step by step</h2></div>
+          <div><h2 class="section-title">Move your business online, step by step</h2></div>
           <p class="max-w-xl text-lg leading-relaxed text-lavender">Websites, simple business tools, and moving paper and spreadsheet work to digital, explained in plain language and delivered in steps you can see.</p>
         </div>
         <div class="snap-row mt-10 md:mt-12 lg:grid lg:grid-cols-3 lg:gap-5">
@@ -121,7 +119,6 @@ const online = useRuntimeConfig().public.bookingApi
       <div class="wrap">
         <div class="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p class="eyebrow">Guides</p>
             <h2 class="section-title">Helpful advice, in plain language</h2>
           </div>
           <NuxtLink to="/guides/" class="inline-flex items-center gap-2 font-semibold text-deep">All guides <Icon name="arrow" :size="18" /></NuxtLink>
@@ -141,7 +138,6 @@ const online = useRuntimeConfig().public.bookingApi
     <!-- FAQ -->
     <section class="section pt-0">
       <div class="wrap">
-        <p class="eyebrow">Questions</p>
         <h2 class="section-title">Good to know</h2>
         <div class="mt-10"><FaqList :items="faq" columns /></div>
         <NuxtLink to="/faq/" class="mt-6 inline-flex items-center gap-2 font-semibold text-deep">All questions <Icon name="arrow" :size="18" /></NuxtLink>
