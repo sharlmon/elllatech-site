@@ -64,6 +64,13 @@ deliberately not stated until the owners confirm them.
 
 ## Booking, repairs and the shop
 
+Booking a carpet wash or a repair, and ordering from the shop, need a customer account:
+
+- `/account/`: sign up or sign in with email and password, or with Google. Shows the customer's
+  bookings and orders and their details. Confirmation and password-reset links are sent through our own
+  mail server. Browsing and tracking need no account.
+- The Google button and the emails need settings: see [docs/DEPLOY.md](docs/DEPLOY.md).
+
 - `/book/carpet/`: booking form with a live estimate (price per square foot, minimum charge,
   collection fee). Gives a booking number such as `CW-7K3MPQ` and a private tracking link.
 - `/book/repair/`: repair booking for phones, tablets and laptops. Gives a number such as `RP-7K3MPQ`.
@@ -90,5 +97,5 @@ the static site the form falls back to sending the booking by WhatsApp. Set-up:
 ```bash
 NUXT_PUBLIC_BOOKING_API=1 pnpm dev   # booking, tracking and staff area on localhost:3400
 pnpm staff add owner --admin         # make a staff account (asks for a password)
-pnpm test                            # pricing, booking, repair, shop, M-Pesa and sign-in tests
+pnpm test                            # pricing, booking, repair, shop, M-Pesa, account and sign-in tests
 ```
