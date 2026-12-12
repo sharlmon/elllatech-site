@@ -77,11 +77,10 @@ export const bookingInputSchema = z
 
 export type BookingInput = z.infer<typeof bookingInputSchema>
 
-export function createBooking(db: DatabaseSync, input: BookingInput) {
+export function createBooking(db: DatabaseSync, input: BookingInput, token = randomToken()) {
   const rates = getCarpetRates(db)
   const items = input.items.map(i => ({ lengthDft: i.length, widthDft: i.width, label: i.label ?? '' }))
   const estimate = estimateCents(items, rates, input.handover as Handover)
-  const token = randomToken()
   const now = Date.now()
 
   return transaction(db, () => {

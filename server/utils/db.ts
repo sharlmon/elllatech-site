@@ -44,6 +44,8 @@ export function setDb(database: DatabaseSync | null) {
 
 /** Runs fn inside a transaction and rolls back if it throws. */
 export function transaction<T>(database: DatabaseSync, fn: () => T): T {
+  // Job creation can join the outer submission transaction. Errors propagate to its owner.
+  if (database.isTransaction) return fn()
   database.exec('BEGIN IMMEDIATE')
   try {
     const result = fn()

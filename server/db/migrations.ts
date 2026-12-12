@@ -352,5 +352,21 @@ CREATE INDEX bookings_customer ON bookings(customer_id);
 CREATE INDEX repairs_customer ON repairs(customer_id);
 CREATE INDEX orders_customer ON orders(customer_id);
 `
+  },
+  {
+    id: 6,
+    name: 'customer submission retries',
+    sql: `
+CREATE TABLE submissions (
+  customer_id INTEGER NOT NULL REFERENCES customers(id) ON DELETE CASCADE,
+  kind TEXT NOT NULL CHECK (kind IN ('bookings','repairs','orders')),
+  key_hash TEXT NOT NULL,
+  input_hash TEXT NOT NULL,
+  nonce TEXT NOT NULL,
+  job_id INTEGER NOT NULL,
+  estimate_cents INTEGER,
+  PRIMARY KEY (customer_id, kind, key_hash)
+);
+`
   }
 ]

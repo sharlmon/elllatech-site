@@ -154,7 +154,7 @@ async function submit() {
   }
   sending.value = true
   try {
-    done.value = await customerSession.api('/api/bookings', { method: 'POST', body: payload() })
+    done.value = await customerSession.submit('/api/bookings', payload())
     window.scrollTo({ top: 0, behavior: 'auto' })
   } catch (err: unknown) {
     const data = (err as { data?: { data?: { message?: string; fields?: Record<string, string> } } }).data?.data

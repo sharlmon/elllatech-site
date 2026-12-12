@@ -40,8 +40,7 @@ export const repairInputSchema = z
 
 export type RepairInput = z.infer<typeof repairInputSchema>
 
-export function createRepair(db: DatabaseSync, input: RepairInput) {
-  const token = randomToken()
+export function createRepair(db: DatabaseSync, input: RepairInput, token = randomToken()) {
   const now = Date.now()
   return transaction(db, () => {
     let reference = bookingReference('RP')

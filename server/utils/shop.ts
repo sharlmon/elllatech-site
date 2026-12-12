@@ -127,7 +127,7 @@ type OrderProblem = { productId: number; available: number }
  * Places an order at today's prices from the database (the browser's prices are never used) and
  * holds the stock. Returns the problems instead when something is no longer on sale or not in stock.
  */
-export function createOrder(db: DatabaseSync, input: OrderInput, now = Date.now()) {
+export function createOrder(db: DatabaseSync, input: OrderInput, now = Date.now(), token = randomToken()) {
   const wanted = new Map<number, number>()
   for (const i of input.items) wanted.set(i.productId, (wanted.get(i.productId) ?? 0) + i.quantity)
 
@@ -143,7 +143,6 @@ export function createOrder(db: DatabaseSync, input: OrderInput, now = Date.now(
     if (problems.length) return { error: 'unavailable' as const, problems }
 
     const total = lines.reduce((sum, l) => sum + l.product.price_cents * l.quantity, 0)
-    const token = randomToken()
     const reference = uniqueReference(db)
     const status: OrderStatus = input.paymentMethod === 'mpesa' ? 'awaiting_payment' : 'placed'
     const expires = now + (input.paymentMethod === 'mpesa' ? HOLD_MPESA_MS : HOLD_SHOP_MS)
