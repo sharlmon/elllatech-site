@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs'
+import { existsSync, statSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { PHOTOS } from '../app/data/photos'
 
@@ -9,4 +9,12 @@ describe('photos', () => {
     )
     expect(missing).toEqual([])
   })
+})
+
+it('ships both water encodings smaller than the original VP9 loop', () => {
+  for (const extension of ['webm', 'mp4']) {
+    const bytes = statSync(`public/lagoon/light.${extension}`).size
+    expect(bytes).toBeGreaterThan(0)
+    expect(bytes).toBeLessThan(491328)
+  }
 })
