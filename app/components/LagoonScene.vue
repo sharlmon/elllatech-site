@@ -20,8 +20,13 @@ onMounted(() => {
   let inView = false
   function sync() {
     allowed.value = !motion.matches && !transparency.matches && !data.matches && !connection?.saveData && !['3g', '2g', 'slow-2g'].includes(connection?.effectiveType ?? '')
-    visible.value = inView && !document.hidden
+    visible.value = settled && inView && !document.hidden
   }
+  // The words and buttons come first: the video is fetched only once the page has finished loading.
+  const settle = () => ('requestIdleCallback' in window ? requestIdleCallback(sync, { timeout: 2000 }) : setTimeout(sync, 300))
+  let settled = document.readyState === 'complete'
+  const onLoad = () => { settled = true; settle() }
+  if (!settled) window.addEventListener('load', onLoad, { once: true })
   const observer = new IntersectionObserver(([entry]) => {
     inView = !!entry?.isIntersecting
     sync()
@@ -34,6 +39,7 @@ onMounted(() => {
   document.addEventListener('visibilitychange', sync)
   onBeforeUnmount(() => {
     observer.disconnect()
+    window.removeEventListener('load', onLoad)
     motion.removeEventListener('change', sync)
     transparency.removeEventListener('change', sync)
     data.removeEventListener('change', sync)

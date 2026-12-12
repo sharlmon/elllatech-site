@@ -13,21 +13,26 @@ const props = defineProps<{
 const base = useRuntimeConfig().app.baseURL
 const info = computed(() => PHOTOS[props.name])
 const src = computed(() => `${base}photos/${props.name}.webp`)
-const srcset = computed(() => `${base}photos/${props.name}-800.webp 800w, ${base}photos/${props.name}.webp 1400w`)
+const set = (type: string) => `${base}photos/${props.name}-800.${type} 800w, ${base}photos/${props.name}.${type} 1400w`
+const sizes = computed(() => props.sizes ?? '(min-width: 1024px) 50vw, 100vw')
 </script>
 
 <template>
-  <img
-    :src="src"
-    :srcset="srcset"
-    :sizes="sizes ?? '(min-width: 1024px) 50vw, 100vw'"
-    :alt="info.alt"
-    :width="info.w"
-    :height="info.h"
-    :loading="priority ? 'eager' : 'lazy'"
-    :fetchpriority="priority ? 'high' : undefined"
-    decoding="async"
-    class="h-full w-full object-cover"
-    :style="{ objectPosition: info.position }"
-  />
+  <!-- AVIF is about a fifth smaller; older phones take the WebP. The picture element adds no box. -->
+  <picture class="contents">
+    <source type="image/avif" :srcset="set('avif')" :sizes="sizes" />
+    <img
+      :src="src"
+      :srcset="set('webp')"
+      :sizes="sizes"
+      :alt="info.alt"
+      :width="info.w"
+      :height="info.h"
+      :loading="priority ? 'eager' : 'lazy'"
+      :fetchpriority="priority ? 'high' : undefined"
+      decoding="async"
+      class="h-full w-full object-cover"
+      :style="{ objectPosition: info.position }"
+    />
+  </picture>
 </template>
