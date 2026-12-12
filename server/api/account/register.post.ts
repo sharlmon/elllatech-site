@@ -5,7 +5,7 @@ import { createError, defineEventHandler, setResponseStatus } from 'h3'
 import { useDb } from '../../utils/db'
 import { clientIp, rateLimit, readValid, securityLog } from '../../utils/http'
 import { CUSTOMER_MIN_PASSWORD, createEmailToken, registerCustomer, startCustomerSession } from '../../utils/customers'
-import { sendMail, verifyMail } from '../../utils/mailer'
+import { mailConfigured, sendMail, verifyMail } from '../../utils/mailer'
 import { normaliseKenyanPhone } from '../../utils/tokens'
 
 const schema = z.strictObject({
@@ -23,7 +23,7 @@ export default defineEventHandler(async event => {
   if (!customer) {
     throw createError({ statusCode: 409, statusMessage: 'Conflict', data: { message: 'There is already an account with that email. Try signing in, or reset your password.' } })
   }
-  void sendMail({ to: customer.email, ...verifyMail(customer.name, createEmailToken(db, customer.id, 'verify')) })
+  if (mailConfigured()) void sendMail({ to: customer.email, ...verifyMail(customer.name, createEmailToken(db, customer.id, 'verify')) })
   const csrf = startCustomerSession(db, event, customer)
   securityLog('customer_registered', { customer: customer.id, ip: clientIp(event) })
   setResponseStatus(event, 201)
