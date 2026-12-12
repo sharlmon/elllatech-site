@@ -110,7 +110,7 @@ async function placeOrder() {
 
 const whatsappAsk = 'Hello ELLLATECH, which phone and computer accessories do you have in stock?'
 const field = 'mt-1 block w-full rounded-xl border border-field bg-white px-4 py-3 text-night outline-none focus:border-deep focus:ring-2 focus:ring-soft/40'
-const scrollToCheckout = () => document.getElementById('checkout')?.scrollIntoView({ behavior: 'smooth' })
+const scrollToCheckout = () => document.getElementById('checkout')?.scrollIntoView({ behavior: 'auto' })
 
 // The phone bar that jumps to the order hides while the order itself is on screen.
 const checkoutVisible = ref(false)
@@ -127,41 +127,44 @@ onBeforeUnmount(() => observer?.disconnect())
 </script>
 
 <template>
-  <div class="bg-grouped">
-    <section class="wrap pb-6 pt-8 sm:pt-12">
-      <Breadcrumbs :items="[{ label: 'ICT accessories and repairs', to: '/services/ict/' }, { label: 'Shop' }]" />
-      <h1 class="mt-4 text-4xl sm:text-5xl">Phone and computer accessories</h1>
-      <p class="mt-3 max-w-2xl text-lg text-ink-soft">Order here and collect at the shop. Pay with M-Pesa on your phone, or with cash or M-Pesa at the counter.</p>
-    </section>
-
+  <LagoonPage eyebrow="Accessories shop" icon="bag">
+    <template #intro>
+      <h1>Phone &amp; computer <em>accessories</em></h1>
+      <p v-if="products.length">Order online and collect at the shop. Pay {{ mpesa ? 'by M-Pesa on your phone or ' : '' }}at the counter.</p>
+      <p v-else>Find the right fit for your device.</p>
+    </template>
     <!-- No server (GitHub Pages): ask on WhatsApp -->
-    <section v-if="!online" class="wrap pb-16">
-      <div class="rounded-3xl bg-white p-6 shadow-sm sm:p-8">
-        <h2 class="text-2xl">Online ordering opens soon</h2>
-        <p class="mt-2 text-ink-soft">Until then, ask us what is in stock and we will put it aside for you.</p>
+    <section v-if="!online" class="lagoon-panel">
+      <div class="space-y-3">
+        <h2 class="text-2xl">Check availability at the counter</h2>
+        <p class="mt-2 text-ink-soft">Ask us which accessories fit your phone or computer.</p>
         <ul class="mt-5 grid gap-2 sm:grid-cols-2">
           <li v-for="(c, k) in CATEGORY_TEXT" :key="k" class="flex items-center gap-3 rounded-2xl bg-grouped px-4 py-3 font-semibold text-night">
             <Icon name="bag" :size="20" class="text-deep" /> {{ c.label }}
           </li>
         </ul>
         <a v-if="contact.hasWhatsapp" :href="contact.whatsapp(whatsappAsk)" target="_blank" rel="noopener" class="btn btn-primary mt-6"><Icon name="whatsapp" :size="20" /> Ask what is in stock</a>
+        <NuxtLink v-else to="/services/ict/" class="btn btn-primary">Explore ICT services</NuxtLink>
       </div>
     </section>
 
-    <section v-else class="wrap grid gap-8 pb-28 lg:grid-cols-[1fr_22rem] lg:items-start lg:pb-16">
+    <section v-else class="lagoon-panel lagoon-stock">
       <div>
         <p v-if="state === 'loading'" class="py-16 text-center text-ink-soft">Loading the shop...</p>
         <div v-else-if="state === 'error'" class="rounded-3xl bg-white p-6 text-center shadow-sm">
           <p class="font-semibold text-night">The shop did not load.</p>
           <button type="button" class="btn btn-outline mt-4" @click="state = 'loading'; load()">Try again</button>
         </div>
-        <div v-else-if="!products.length" class="rounded-3xl bg-white p-6 shadow-sm">
-          <p class="font-semibold text-night">Nothing on sale online right now.</p>
+        <div v-else-if="!products.length" class="space-y-4">
+          <p class="font-semibold text-night">No accessories are listed online today.</p>
+          <p>Tell us your device’s make and model at the counter so we can check compatibility.</p>
           <a v-if="contact.hasWhatsapp" :href="contact.whatsapp(whatsappAsk)" target="_blank" rel="noopener" class="btn btn-primary mt-4"><Icon name="whatsapp" :size="20" /> Ask what is in stock</a>
+          <NuxtLink v-else class="btn btn-primary" to="/services/ict/">Explore ICT services <Icon name="arrow-right" :size="18" /></NuxtLink>
+          <NuxtLink no-prefetch class="lagoon-alt" to="/book/repair/">Book a device repair</NuxtLink>
         </div>
 
         <template v-else>
-          <div class="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1" role="group" aria-label="Show">
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Show">
             <button type="button" class="shrink-0 rounded-full px-4 py-2 text-sm font-semibold" :class="category === '' ? 'bg-night text-white' : 'bg-white text-night ring-1 ring-line'" :aria-pressed="category === ''" @click="category = ''">All</button>
             <button v-for="c in categories" :key="c" type="button" class="shrink-0 rounded-full px-4 py-2 text-sm font-semibold" :class="category === c ? 'bg-night text-white' : 'bg-white text-night ring-1 ring-line'" :aria-pressed="category === c" @click="category = c">
               {{ CATEGORY_TEXT[c]!.label }}
@@ -195,7 +198,7 @@ onBeforeUnmount(() => observer?.disconnect())
       </div>
 
       <!-- Checkout -->
-      <aside id="checkout" class="scroll-mt-20 lg:sticky lg:top-20">
+      <aside v-show="products.length" id="checkout" class="mt-6 scroll-mt-6">
         <div class="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-line sm:p-6">
           <h2 class="text-xl">Your order</h2>
           <p v-if="!chosen.length" class="mt-2 text-ink-soft">Nothing yet. Press Add next to what you want.</p>
@@ -245,11 +248,11 @@ onBeforeUnmount(() => observer?.disconnect())
       </aside>
     </section>
 
-    <!-- Phones: a bar to jump to the order, above the Call and WhatsApp bar -->
-    <div v-if="online && count > 0 && !checkoutVisible" class="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 lg:hidden">
+    <!-- Jump to checkout while it is outside the viewport. -->
+    <div v-if="online && count > 0 && !checkoutVisible" class="lagoon-jump">
       <button type="button" class="btn btn-primary w-full !py-3.5 shadow-lg shadow-night/20" @click="scrollToCheckout">
         View order · {{ count }} {{ count === 1 ? 'item' : 'items' }} · {{ formatKes(totalCents) }}
       </button>
     </div>
-  </div>
+  </LagoonPage>
 </template>

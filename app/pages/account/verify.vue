@@ -18,12 +18,14 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="bg-mist">
-    <section class="wrap max-w-md pb-24 pt-12 text-center">
+  <LagoonPage eyebrow="Your account" icon="user">
+    <template #intro>
       <h1 class="text-3xl">{{ state === 'ok' ? 'Email confirmed' : state === 'bad' ? 'Link not working' : 'Checking...' }}</h1>
+    </template>
+    <section class="lagoon-panel">
       <p v-if="state === 'bad'" class="mt-3 text-ink-soft">{{ message }}</p>
       <p v-else-if="state === 'ok'" class="mt-3 text-ink-soft">Thank you. Your account is ready.</p>
       <NuxtLink to="/account/" class="btn btn-primary mt-6">Go to my account</NuxtLink>
     </section>
-  </div>
+  </LagoonPage>
 </template>

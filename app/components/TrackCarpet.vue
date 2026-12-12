@@ -33,7 +33,7 @@ function when(status: string) {
 <template>
   <div>
     <p class="eyebrow flex flex-wrap items-center gap-2">Carpet wash <span class="code-chip text-sm">{{ booking.reference }}</span></p>
-    <h1 class="mt-2 text-3xl sm:text-4xl">Hello {{ booking.firstName }}, {{ statusText(booking.status, booking.handover).title.toLowerCase() }}.</h1>
+    <h2 class="mt-3">Hello {{ booking.firstName }}, {{ statusText(booking.status, booking.handover).title.toLowerCase() }}.</h2>
     <p class="mt-2 text-lg text-ink-soft">{{ statusText(booking.status, booking.handover).text }}</p>
 
     <!-- Progress -->
