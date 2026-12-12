@@ -7,6 +7,9 @@ import tailwindcss from '@tailwindcss/vite'
 // is live) every page asks search engines not to index it.
 const baseURL = process.env.NUXT_APP_BASE_URL ?? '/'
 const siteUrl = (process.env.NUXT_PUBLIC_SITE_URL ?? '').replace(/\/$/, '')
+// The Node server, where bookings and accounts live. Its pages show who is signed in, so none of them
+// can be built ahead of time (that would freeze them as signed out). GitHub Pages has no accounts.
+const bookingServer = process.env.NUXT_PUBLIC_BOOKING_API === '1'
 
 // Security headers for every response from the Node server, pages built ahead of time included
 // (those are served as static files and skip server middleware). GitHub Pages cannot set headers.
@@ -30,6 +33,9 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       siteUrl,
+      // Decided when the site is built: a test build stays hidden from search engines even on a server
+      // whose settings already name the real address.
+      indexable: Boolean(siteUrl),
       // Public contact details. Anything left empty is simply not shown.
       whatsappNumber: process.env.NUXT_PUBLIC_WHATSAPP_NUMBER ?? '',
       phone: process.env.NUXT_PUBLIC_PHONE ?? '',
@@ -41,7 +47,7 @@ export default defineNuxtConfig({
       estate: process.env.NUXT_PUBLIC_ESTATE ?? '',
       // '1' on the Node server, where the booking API runs. On GitHub Pages (no server) the booking
       // form sends the details by WhatsApp instead, and tracking and the staff pages are unavailable.
-      bookingApi: process.env.NUXT_PUBLIC_BOOKING_API === '1',
+      bookingApi: bookingServer,
       googleVerification: process.env.NUXT_PUBLIC_GOOGLE_VERIFICATION ?? '',
       // The Google "web" client id for Sign in with Google. Empty hides the Google button.
       googleClientId: process.env.NUXT_PUBLIC_GOOGLE_CLIENT_ID ?? ''
@@ -81,8 +87,8 @@ export default defineNuxtConfig({
   },
   nitro: {
     prerender: {
-      crawlLinks: true,
-      routes: ['/', '/karibu', '/posters', '/book/carpet', '/book/repair', '/shop', '/track', '/services', '/for-business', '/how-it-works', '/about', '/contact', '/quote', '/faq', '/privacy', '/credits', '/pricing', '/guides', '/glossary', '/checklists', '/sw', '/help-me-choose', '/search', '/site-map', '/gallery', '/work-with-us', '/sitemap.xml', '/robots.txt'],
+      crawlLinks: !bookingServer,
+      routes: bookingServer ? [] : ['/', '/karibu', '/posters', '/book/carpet', '/book/repair', '/shop', '/track', '/services', '/for-business', '/how-it-works', '/about', '/contact', '/quote', '/faq', '/privacy', '/credits', '/pricing', '/guides', '/glossary', '/checklists', '/sw', '/help-me-choose', '/search', '/site-map', '/gallery', '/work-with-us', '/sitemap.xml', '/robots.txt'],
       failOnError: true
     }
   },

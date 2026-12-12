@@ -34,7 +34,7 @@ export function usePageSeo(title: string, summary: string, path?: string) {
     twitterCard: 'summary_large_image',
     ...(address ? { ogUrl: address } : {}),
     ...(image ? { ogImage: image, twitterImage: image } : {}),
-    robots: site ? 'index, follow' : 'noindex, nofollow'
+    robots: site && useRuntimeConfig().public.indexable ? 'index, follow' : 'noindex, nofollow'
   })
   if (address) useHead({ link: [{ rel: 'canonical', href: address }] })
 }

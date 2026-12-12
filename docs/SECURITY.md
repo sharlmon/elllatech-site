@@ -31,6 +31,8 @@ Keep this file current when a decision changes.
   old link stops working). 5 tries per 15 minutes per address. The answer is the same whether the
   number or the phone was wrong.
 - Tracking and staff pages send `x-robots-tag: noindex` and are never prerendered.
+- On the booking server no page is prerendered: each shows who is signed in. A page drawn for a
+  signed-in customer is sent with `cache-control: private, no-store`.
 
 **Repairs**
 - Same protections as carpet bookings: checked fields (unknown fields refused), hidden bot field,
