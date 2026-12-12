@@ -8,6 +8,10 @@ const verification = String(useRuntimeConfig().public.googleVerification || '')
 const route = useRoute()
 const staffArea = computed(() => route.path.startsWith('/staff'))
 const staffSignIn = computed(() => /^\/staff\/login\/?$/.test(route.path))
+// Screens where something is being done have their own buttons at the bottom, so the phone's bar
+// appears only on the pages people read.
+const online = useRuntimeConfig().public.bookingApi
+const taskScreen = computed(() => /^\/(book|shop|account|track|karibu)(\/|$)/.test(route.path) || (online && route.path === '/'))
 useHead({ link: [{ rel: 'manifest', href: `${base}site.webmanifest` }] })
 if (verification) useSeoMeta({ googleSiteVerification: verification })
 useJsonLd('organization', organizationData(site, { phone: contact.hasPhone ? contact.phoneLabel : '', email: contact.email }))
@@ -29,5 +33,9 @@ useJsonLd('organization', organizationData(site, { phone: contact.hasPhone ? con
       </main>
     </template>
     <SiteFooter v-if="!staffArea" />
+    <div v-if="!staffArea && !taskScreen" class="print:hidden">
+      <MobileActions />
+      <BookSheet v-if="online" />
+    </div>
   </div>
 </template>

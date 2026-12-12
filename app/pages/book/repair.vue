@@ -21,8 +21,8 @@ const description = ref('')
 const nairobiDate = (offsetDays = 0) => new Date(Date.now() + 3 * 3600_000 + offsetDays * 86400_000).toISOString().slice(0, 10)
 const preferredDate = ref(nairobiDate(0))
 const preferredSlot = ref<'morning' | 'afternoon' | 'evening'>('morning')
-const name = ref('')
-const phone = ref('')
+const name = ref(customerSession.user.value?.name ?? '')
+const phone = ref(customerSession.user.value?.phone ?? '')
 const website = ref('') // honeypot
 
 const sending = ref(false)

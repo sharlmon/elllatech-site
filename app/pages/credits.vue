@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { PHOTOS, type PhotoName } from '~/data/photos'
 
-usePageSeo('Photo and video credits', 'Credits for the photographs used on the ELLLATECH website.')
+usePageSeo('Photo and video credits', 'Credits for the photographs and the water animation used on the ELLLATECH website.')
 const entries = Object.entries(PHOTOS) as [PhotoName, (typeof PHOTOS)[PhotoName]][]
 const base = useRuntimeConfig().app.baseURL
 </script>

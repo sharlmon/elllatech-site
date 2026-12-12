@@ -7,7 +7,8 @@ usePageSeo('Your account', 'Sign in or make an ELLLATECH account to book a carpe
 useHead({ meta: [{ name: 'robots', content: 'noindex' }] })
 
 type Mode = 'signin' | 'signup' | 'forgot'
-const mode = ref<Mode>(route.query.mode === 'signup' ? 'signup' : 'signin')
+// Someone sent here on the way to booking is most often new: start them on sign-up.
+const mode = ref<Mode>(route.query.mode === 'signup' || route.query.why === 'book' ? 'signup' : 'signin')
 const name = ref('')
 const email = ref('')
 const phone = ref('')
@@ -94,8 +95,12 @@ async function openJob(j: Job) {
   })
 }
 
-const editName = ref(customer.user.value?.name ?? '')
-const editPhone = ref(customer.user.value?.phone ?? '')
+const editName = ref('')
+const editPhone = ref('')
+watch(() => customer.user.value, u => {
+  editName.value = u?.name ?? ''
+  editPhone.value = u?.phone ?? ''
+}, { immediate: true })
 const saved = ref(false)
 const save = () =>
   run(async () => {
@@ -167,6 +172,7 @@ const date = (t: number) => new Date(t).toLocaleDateString('en-KE', { day: 'nume
       <!-- Signed out -->
       <template v-else>
         <div class="space-y-4">
+          <p v-if="destination && mode === 'signup'" class="text-center text-ink-soft">Already have an account? <button type="button" class="font-semibold text-deep underline" @click="mode = 'signin'; error = ''">Sign in</button></p>
           <template v-if="mode !== 'forgot'">
             <GoogleButton @credential="withGoogle" @failed="error = 'Google sign-in could not start. Use your email and password instead.'" />
             <p v-if="$config.public.googleClientId" class="my-4 text-center text-sm text-ink-soft">or with your email</p>
@@ -185,7 +191,7 @@ const date = (t: number) => new Date(t).toLocaleDateString('en-KE', { day: 'nume
           </form>
         </div>
 
-        <p class="mt-5 text-center text-ink-soft">
+        <p v-if="!(destination && mode === 'signup')" class="mt-5 text-center text-ink-soft">
           <template v-if="mode === 'signin'">New here? <button type="button" class="font-semibold text-deep underline" @click="mode = 'signup'; error = ''">Make an account</button><br />
             <button type="button" class="mt-2 font-semibold text-deep underline" @click="mode = 'forgot'; error = ''">Forgot your password?</button></template>
           <template v-else>Already have an account? <button type="button" class="font-semibold text-deep underline" @click="mode = 'signin'; error = ''; notice = ''">Sign in</button></template>

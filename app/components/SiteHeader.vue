@@ -66,7 +66,7 @@ onBeforeUnmount(() => {
       </div>
     </div>
     <nav v-show="open" id="service-menu" aria-label="All services and pages" @click="open = false">
-      <NuxtLink no-prefetch v-for="link in more" :key="link.to" :to="link.to">{{ link.label }} <Icon name="arrow-up-right" :size="18" /></NuxtLink>
+      <NuxtLink no-prefetch v-for="link in more" :key="link.to" :to="link.to">{{ link.label }} <Icon name="arrow-right" :size="18" /></NuxtLink>
     </nav>
   </header>
 </template>

@@ -55,8 +55,12 @@ const count = computed(() => chosen.value.reduce((n, l) => n + l.quantity, 0))
 const totalCents = computed(() => chosen.value.reduce((n, l) => n + l.priceCents * l.quantity, 0))
 
 // Checkout
-const name = ref('')
-const phone = ref('')
+const name = useState('checkout-name', () => '')
+const phone = useState('checkout-phone', () => '')
+watch(() => customerSession.user.value, u => {
+  name.value ||= u?.name ?? ''
+  phone.value ||= u?.phone ?? ''
+}, { immediate: true })
 const paymentMethod = ref<'mpesa' | 'shop'>('mpesa')
 const website = ref('') // honeypot
 const sending = ref(false)
@@ -174,8 +178,8 @@ onBeforeUnmount(() => observer?.disconnect())
           <div v-for="g in groups" :key="g.key" class="mt-6">
             <h2 class="text-xl">{{ g.label }}</h2>
             <ul class="mt-3 overflow-hidden rounded-3xl bg-white ring-1 ring-line">
-              <li v-for="(p, i) in g.items" :key="p.id" class="flex items-center gap-4 px-4 py-4 sm:px-5" :class="i > 0 ? 'border-t border-line' : ''">
-                <div class="min-w-0 flex-1">
+              <li v-for="(p, i) in g.items" :key="p.id" class="flex flex-wrap items-center gap-4 px-4 py-4 sm:px-5" :class="i > 0 ? 'border-t border-line' : ''">
+                <div class="min-w-0 flex-[1_1_9em]">
                   <p class="font-bold leading-tight text-night">{{ p.name }}</p>
                   <p v-if="p.description" class="mt-0.5 text-sm text-ink-soft">{{ p.description }}</p>
                   <p class="mt-1 font-bold text-night">{{ formatKes(p.priceCents) }}

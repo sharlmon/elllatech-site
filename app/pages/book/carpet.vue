@@ -17,11 +17,13 @@ interface Carpet { length: number | null; width: number | null; label: string }
 const carpets = ref<Carpet[]>([{ length: null, width: null, label: '' }])
 const handover = ref<'pickup' | 'dropoff'>(useRoute().query.handover === 'dropoff' ? 'dropoff' : 'pickup')
 const location = ref('')
+// Already chosen on the previous screen: show the choice, with a way to change it, instead of asking again.
+const askHandover = ref(!useRoute().query.handover)
 const nairobiDate = (offsetDays = 0) => new Date(Date.now() + 3 * 3600_000 + offsetDays * 86400_000).toISOString().slice(0, 10)
 const preferredDate = ref(nairobiDate(1))
 const preferredSlot = ref<'morning' | 'afternoon' | 'evening'>('morning')
-const name = ref('')
-const phone = ref('')
+const name = ref(customerSession.user.value?.name ?? '')
+const phone = ref(customerSession.user.value?.phone ?? '')
 const notes = ref('')
 const website = ref('') // honeypot
 
@@ -232,7 +234,11 @@ const dayText = computed(() => preferredDate.value ? new Date(`${preferredDate.v
           <fieldset v-show="step === 2" data-step="2" class="booking-step">
             <legend class="sr-only">Collection or drop-off, and the day</legend>
             <h2 class="text-xl">Collection and day</h2>
-            <div class="mt-4 grid gap-3 sm:grid-cols-2">
+            <p v-if="!askHandover" class="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-mist px-4 py-2 font-semibold text-night">
+              {{ handover === 'pickup' ? 'We collect from your house' : 'You drop them off at our shop' }}
+              <button type="button" class="font-semibold text-deep underline" @click="askHandover = true">Change</button>
+            </p>
+            <div v-else class="mt-4 grid gap-3 sm:grid-cols-2">
               <label class="flex cursor-pointer items-start gap-3 rounded-2xl border-2 p-4" :class="handover === 'pickup' ? 'border-deep bg-mist' : 'border-line'">
                 <input v-model="handover" type="radio" value="pickup" class="mt-1 accent-[#1a5fc0]" />
                 <span><span class="block font-semibold text-night">Collect from my house</span><span class="text-sm text-ink-soft">We pick up and bring them back<template v-if="rates?.pickupFeeCents"> ({{ formatKes(rates.pickupFeeCents) }})</template>.</span></span>
@@ -280,14 +286,14 @@ const dayText = computed(() => preferredDate.value ? new Date(`${preferredDate.v
             <label class="absolute -left-[9999px]" aria-hidden="true">Website <input v-model="website" type="text" tabindex="-1" autocomplete="off" /></label>
 
             <dl class="mt-6 divide-y divide-line rounded-2xl bg-grouped px-4 text-sm">
-              <div class="flex items-start justify-between gap-4 py-3">
-                <dt class="text-ink-soft">Carpets</dt>
-                <dd class="text-right font-semibold text-night">{{ carpets.map(c => `${c.length ?? '?'} x ${c.width ?? '?'} ft`).join(', ') }}</dd>
+              <div class="flex flex-wrap items-start justify-between gap-x-4 gap-y-1 py-3">
+                <dt class="shrink-0 text-ink-soft">Carpets</dt>
+                <dd class="flex-[1_1_8em] text-right font-semibold text-night">{{ carpets.map(c => `${c.length ?? '?'} x ${c.width ?? '?'} ft`).join(', ') }}</dd>
                 <button type="button" class="shrink-0 font-semibold text-deep underline" @click="goTo(1)">Change<span class="sr-only"> carpets</span></button>
               </div>
-              <div class="flex items-start justify-between gap-4 py-3">
-                <dt class="text-ink-soft">{{ handover === 'pickup' ? 'Collect' : 'Drop off' }}</dt>
-                <dd class="text-right font-semibold text-night">{{ dayText }}, {{ SLOT_TEXT[preferredSlot] }}<template v-if="handover === 'pickup' && location.trim()"><br />{{ location.trim() }}</template></dd>
+              <div class="flex flex-wrap items-start justify-between gap-x-4 gap-y-1 py-3">
+                <dt class="shrink-0 text-ink-soft">{{ handover === 'pickup' ? 'Collect' : 'Drop off' }}</dt>
+                <dd class="flex-[1_1_8em] text-right font-semibold text-night">{{ dayText }}, {{ SLOT_TEXT[preferredSlot] }}<template v-if="handover === 'pickup' && location.trim()"><br />{{ location.trim() }}</template></dd>
                 <button type="button" class="shrink-0 font-semibold text-deep underline" @click="goTo(2)">Change<span class="sr-only"> collection and day</span></button>
               </div>
             </dl>

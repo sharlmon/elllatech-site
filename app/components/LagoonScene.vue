@@ -1,7 +1,8 @@
 <script setup lang="ts">
 const base = useRuntimeConfig().app.baseURL
 const video = ref<HTMLVideoElement>()
-const paused = ref(false)
+// One setting for the whole visit: pausing on one page keeps the water still on the next.
+const paused = useState('water-paused', () => false)
 const ready = ref(false)
 const visible = ref(false)
 const allowed = ref(false)
@@ -9,6 +10,7 @@ const loaded = ref(false)
 const playing = computed(() => allowed.value && visible.value && !paused.value)
 
 onMounted(() => {
+  try { paused.value ||= localStorage.getItem('water') === 'paused' } catch { /* storage blocked */ }
   const el = video.value
   if (!el || !('IntersectionObserver' in window) || !el.canPlayType('video/webm; codecs="vp9"')) return
   const motion = matchMedia('(prefers-reduced-motion: reduce)')
@@ -17,7 +19,7 @@ onMounted(() => {
   const connection = (navigator as Navigator & { connection?: EventTarget & { saveData?: boolean, effectiveType?: string } }).connection
   let inView = false
   function sync() {
-    allowed.value = !motion.matches && !transparency.matches && !data.matches && !connection?.saveData && !['2g', 'slow-2g'].includes(connection?.effectiveType ?? '')
+    allowed.value = !motion.matches && !transparency.matches && !data.matches && !connection?.saveData && !['3g', '2g', 'slow-2g'].includes(connection?.effectiveType ?? '')
     visible.value = inView && !document.hidden
   }
   const observer = new IntersectionObserver(([entry]) => {
@@ -40,6 +42,11 @@ onMounted(() => {
     el.pause()
   })
 })
+
+function toggle() {
+  paused.value = !paused.value
+  try { localStorage.setItem('water', paused.value ? 'paused' : 'playing') } catch { /* storage blocked */ }
+}
 
 watch([playing, allowed], async () => {
   const el = video.value
@@ -72,7 +79,7 @@ watch([playing, allowed], async () => {
       <video ref="video" aria-hidden="true" muted playsinline loop preload="none" :poster="base + 'lagoon/light.webp'" @error="ready = false" @playing="ready = true" />
     </div>
     <slot />
-    <button v-if="allowed && ready" type="button" class="lagoon-motion" :aria-label="paused ? 'Play water animation' : 'Pause water animation'" @click="paused = !paused">
+    <button v-if="allowed && ready" type="button" class="lagoon-motion" :aria-label="paused ? 'Play water animation' : 'Pause water animation'" @click="toggle">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="currentColor">
         <path :d="paused ? 'M4 2L16 9 4 16Z' : 'M4 3h3v12H4zM11 3h3v12h-3z'" />
       </svg>

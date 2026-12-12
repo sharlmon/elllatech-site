@@ -145,3 +145,10 @@ Type: Outfit; headlines 400, section headings 500, card titles 600; body 17 px w
 height; small print 14 px; no text under 12 px. Codes in the system monospace font.
 
 Motion: press states, a short fade between pages, and the home page slides (every 7 seconds, not at all with reduced motion, paused on hover or focus).
+
+## Rules for the water screens
+
+- Text at 200% must still read: rows wrap (icon above text) instead of squeezing words into a column.
+- A sticky bar never covers the field being typed in.
+- Screens where something is being done have their own buttons; the phone's bottom bar is for reading pages.
+- The pause button's setting is remembered; 3G, data saver and reduced motion get the still picture.

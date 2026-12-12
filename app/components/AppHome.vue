@@ -21,7 +21,7 @@ const services = [
     <nav aria-label="Choose a service" class="lagoon-panel lagoon-list">
       <NuxtLink v-for="service in services" :key="service.to" :to="service.to" no-prefetch>
         <span class="service-icon"><Icon :name="service.icon" :size="26" /></span>
-        <span><strong>{{ service.title }}</strong>{{ service.text }}</span>
+        <span class="service-text"><strong>{{ service.title }}</strong>{{ service.text }}</span>
         <span class="service-arrow"><Icon name="arrow-right" :size="21" /></span>
       </NuxtLink>
     </nav>
