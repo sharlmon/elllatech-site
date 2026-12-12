@@ -53,8 +53,10 @@ async function run(fn: () => Promise<void>) {
 const submit = () =>
   run(async () => {
     if (mode.value === 'forgot') {
-      await $fetch('/api/account/forgot', { method: 'POST', body: { email: email.value } })
-      notice.value = 'If that email has an account, we have sent a link to reset the password. It works for one hour.'
+      const result = await $fetch('/api/account/forgot', { method: 'POST', body: { email: email.value } })
+      notice.value = result.available
+        ? 'If you have an account, check your inbox and spam folder. Reset links work for one hour. If nothing arrives, contact the shop.'
+        : 'Password reset by email is unavailable. Please contact the shop.'
       return
     }
     const url = mode.value === 'signup' ? '/api/account/register' : '/api/account/login'
@@ -110,8 +112,10 @@ const save = () =>
   })
 const resend = () =>
   run(async () => {
-    await customer.api('/api/account/resend-verification', { method: 'POST' })
-    notice.value = 'We have sent the confirmation email again.'
+    const result = await customer.api<{ accepted: boolean }>('/api/account/resend-verification', { method: 'POST' })
+    notice.value = result.accepted
+      ? 'Check your inbox and spam folder for the confirmation link.'
+      : 'We could not send a confirmation link. Please try later or contact the shop.'
   })
 
 const field = 'mt-1 block w-full rounded-xl border border-field bg-white px-4 py-3 text-night outline-none focus:border-deep focus:ring-2 focus:ring-soft/40'
@@ -127,7 +131,7 @@ const date = (t: number) => new Date(t).toLocaleDateString('en-KE', { day: 'nume
       </template>
       <template v-else>
         <h1>{{ mode === 'signup' ? 'Make an account' : mode === 'forgot' ? 'Reset your password' : 'Sign in' }}</h1>
-        <p v-if="mode === 'forgot'">Enter your email and we’ll send you a reset link.</p>
+        <p v-if="mode === 'forgot'">Enter your email to request a reset link.</p>
         <p v-else-if="destination">Continue with your {{ destination }}. Your account keeps your bookings and orders together.</p>
         <p v-else>Manage your bookings, repair quotes and shop orders in one place.</p>
       </template>
@@ -136,8 +140,8 @@ const date = (t: number) => new Date(t).toLocaleDateString('en-KE', { day: 'nume
       <!-- Signed in -->
       <template v-if="customer.user.value">
         <p v-if="!customer.user.value.verified" class="mt-4 rounded-2xl bg-sun-soft p-4 text-sm text-night">
-          Please confirm your email: we sent you a link.
-          <button type="button" class="font-semibold underline" :disabled="busy" @click="resend">Send it again</button>
+          Your email is unconfirmed. Check your inbox or request a link.
+          <button type="button" class="font-semibold underline" :disabled="busy" @click="resend">Request link</button>
         </p>
         <p v-if="notice" role="status" class="mt-3 text-sm font-semibold text-deep">{{ notice }}</p>
 

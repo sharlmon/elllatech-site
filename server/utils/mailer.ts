@@ -80,19 +80,30 @@ function smtpSend(mail: Mail) {
   })
 }
 
+export function mailConfigured() {
+  if (override) return true
+  const { MAIL_HOST, MAIL_USER, MAIL_PASS, MAIL_FROM, MAIL_PORT, NUXT_PUBLIC_SITE_URL } = process.env
+  const port = Number(MAIL_PORT || 465)
+  if (!MAIL_HOST || !(MAIL_FROM || MAIL_USER) || (MAIL_USER && !MAIL_PASS)) return false
+  if (!Number.isInteger(port) || port < 1 || port > 65535) return false
+  try {
+    const url = new URL(NUXT_PUBLIC_SITE_URL || '')
+    return url.protocol === 'https:' && !url.search && !url.hash && !url.username && !url.password
+  } catch { return false }
+}
+
 /** Sends one email. Never throws: a mail problem must not break sign-up. Returns whether it was handed to the mail server. */
 export async function sendMail(mail: Mail): Promise<boolean> {
   try {
     if (override) { await override(mail); return true }
-    if (!process.env.MAIL_HOST) {
+    if (!mailConfigured()) {
       securityLog('mail_not_configured', { subject: mail.subject })
-      if (process.env.NODE_ENV !== 'production') console.log(`[dev mail to ${mail.to}] ${mail.subject}\n${mail.text}`)
       return false
     }
     await smtpSend(mail)
     return true
-  } catch (error) {
-    securityLog('mail_failed', { subject: mail.subject, reason: error instanceof Error ? error.message.slice(0, 80) : 'unknown' })
+  } catch {
+    securityLog('mail_failed', { subject: mail.subject })
     return false
   }
 }

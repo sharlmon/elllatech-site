@@ -63,8 +63,11 @@ NUXT_PUBLIC_GOOGLE_CLIENT_ID=....apps.googleusercontent.com
 ```
 
 - The client id is public (it is in the page); it is baked in at build time, so set it before building.
-- Without `MAIL_HOST`, nobody gets the confirmation or reset emails (the account still works, but
-  "forgot password" cannot help). The domain needs SPF, DKIM and DMARC records in Mailcow or the
+- Set the public HTTPS site URL and SMTP host, sender and credentials before
+  relying on recovery. In staging, use a test inbox to confirm the verification
+  and password reset links open the intended domain and expire after use.
+  Test a disconnected mailbox too. The reset response avoids disclosing
+  account membership and cannot guarantee delivery. The domain needs SPF, DKIM and DMARC records in Mailcow or the
   emails land in spam.
 - Customer sessions last 30 days. Accounts live in the same SQLite file as everything else.
 
