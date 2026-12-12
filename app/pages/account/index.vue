@@ -189,6 +189,7 @@ const date = (t: number) => new Date(t).toLocaleDateString('en-KE', { day: 'nume
               <input v-model="password" type="password" maxlength="200" :autocomplete="mode === 'signup' ? 'new-password' : 'current-password'" :class="field" />
               <span v-if="mode === 'signup'" class="mt-1 block text-xs font-normal">At least 10 characters. A few words together works well.</span>
             </label>
+            <p v-if="mode === 'signup'" class="text-sm text-ink-soft">How we use your details: <NuxtLink to="/privacy/" class="font-semibold text-deep underline">privacy notice</NuxtLink>.</p>
             <p v-if="error" role="alert" class="text-sm font-semibold text-red-700">{{ error }}</p>
             <p v-if="notice" role="status" class="text-sm font-semibold text-deep">{{ notice }}</p>
             <button type="submit" class="btn btn-primary w-full" :disabled="busy">{{ busy ? 'Please wait...' : mode === 'signup' ? 'Sign up' : mode === 'forgot' ? 'Send the link' : 'Sign in' }}</button>
