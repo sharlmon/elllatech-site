@@ -18,6 +18,13 @@ pnpm typecheck
 pnpm generate     # static site in .output/public
 ```
 
+## Phone app feel
+
+With the booking server on, the home page is an app-style list of services (`app/components/AppHome.vue`)
+and the bottom bar has a Book button. The site can be added to a phone's home screen
+(`public/site.webmanifest`). Sections fade in on scroll (`app/plugins/reveal.client.ts`); visitors who
+ask for reduced motion get none.
+
 ## Where things are
 
 - `app/data/services.ts`: the wording for each service (offers, steps, questions). Edit here.
