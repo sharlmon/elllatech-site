@@ -439,8 +439,7 @@
     content: '';
     background: linear-gradient(90deg, rgb(5 18 38 / 88%) 0%, rgb(5 18 38 / 58%) 55%, rgb(26 95 192 / 12%) 100%);
   }
-  .hero-band > img,
-  .hero-band > picture {
+  .hero-band > picture > img {
     position: absolute;
     inset: 0;
     z-index: -2;
@@ -696,7 +695,7 @@
     color: #fff;
     padding: 1.5rem;
   }
-  .auth-visual > img {
+  .auth-visual > picture > img {
     position: absolute;
     inset: 0;
     z-index: -2;

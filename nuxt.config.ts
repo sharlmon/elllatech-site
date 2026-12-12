@@ -79,6 +79,8 @@ export default defineNuxtConfig({
   // Tracking and staff pages are built in the browser only: nothing private is ever prerendered.
   routeRules: {
     '/**': { headers: securityHeaders },
+    // Pictures and the water keep their names when replaced, so phones hold them for a week, not for ever.
+    ...Object.fromEntries(['/photos/**', '/brand/**', '/lagoon/**', '/qr/**'].map(path => [path, { headers: { 'cache-control': 'public, max-age=604800, stale-while-revalidate=86400' } }])),
     '/api/**': { headers: { 'cache-control': 'no-store' } },
     '/track/**': { ssr: false, headers: { 'x-robots-tag': 'noindex' } },
     '/staff/**': { ssr: false, headers: { 'x-robots-tag': 'noindex' } },
@@ -86,6 +88,8 @@ export default defineNuxtConfig({
     '/sw/': { redirect: baseURL }
   },
   nitro: {
+    // Scripts and styles are squeezed once at build time and sent that way.
+    compressPublicAssets: { gzip: true, brotli: true },
     prerender: {
       crawlLinks: !bookingServer,
       routes: bookingServer ? [] : ['/', '/karibu', '/posters', '/book/carpet', '/book/repair', '/shop', '/track', '/services', '/for-business', '/how-it-works', '/about', '/contact', '/quote', '/faq', '/privacy', '/credits', '/pricing', '/guides', '/glossary', '/checklists', '/sw', '/help-me-choose', '/search', '/site-map', '/gallery', '/work-with-us', '/sitemap.xml', '/robots.txt'],
