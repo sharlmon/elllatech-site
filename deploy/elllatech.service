@@ -1,0 +1,20 @@
+# /etc/systemd/system/elllatech.service
+[Unit]
+Description=ELLLATECH website, bookings and shop
+After=network.target
+
+[Service]
+User=elllatech
+Group=elllatech
+EnvironmentFile=/etc/elllatech.env
+ExecStart=/usr/local/bin/node /srv/elllatech/app/server/index.mjs
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ReadWritePaths=/var/lib/elllatech
+
+[Install]
+WantedBy=multi-user.target

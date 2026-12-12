@@ -4,6 +4,16 @@ The public pages can stay on GitHub Pages, but carpet wash booking, tracking and
 need this Node server. One small Linux VPS (1 GB RAM) is enough. These steps assume Ubuntu 24.04,
 a domain pointing at the server, and Caddy in front for HTTPS.
 
+## The shared ASUDI server (nginx)
+
+elllatech.com runs on a server that already has nginx in front of other sites, with Node 22. Use the
+files in `deploy/` instead of sections 1, 3, 4 and 5 below: build on your own machine with
+`NUXT_PUBLIC_BOOKING_API=1 pnpm build`, bundle the staff tool with esbuild
+(`tools/staff.ts --bundle --platform=node --format=esm --target=node22 --outfile=staff.mjs`), upload
+`.output/` as `app/` with `staff.mjs` and `deploy/*` to one folder, and run `sudo bash install.sh`
+there. It gets the certificate, adds the nginx site and a nightly backup, and is safe to run again
+for updates. Staff accounts: `cd /srv/elllatech && sudo -u elllatech env DATA_DIR=/var/lib/elllatech node staff.mjs add owner --admin`.
+
 ## 1. Prepare the server
 
 ```bash
