@@ -88,16 +88,13 @@ async function placeOrder() {
   }
   sending.value = true
   try {
-    const res = await customerSession.api<{ token: string }>('/api/shop/orders', {
-      method: 'POST',
-      body: {
-        name: name.value.trim(),
-        phone: phone.value.trim(),
-        paymentMethod: paymentMethod.value,
-        items: cart.lines.value,
-        ...(source.value ? { source: source.value } : {}),
-        ...(website.value ? { website: website.value } : {})
-      }
+    const res = await customerSession.submit<{ token: string }>('/api/shop/orders', {
+      name: name.value.trim(),
+      phone: phone.value.trim(),
+      paymentMethod: paymentMethod.value,
+      items: cart.lines.value,
+      ...(source.value ? { source: source.value } : {}),
+      ...(website.value ? { website: website.value } : {})
     })
     cart.clear()
     await navigateTo(`/track/${res.token}/`)

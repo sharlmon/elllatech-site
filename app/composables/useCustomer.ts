@@ -29,12 +29,15 @@ export function useCustomer() {
   }
 
   /** Fetch for signed-in calls. A 401 clears the session and sends the person to sign in. */
-  async function api<T>(url: string, options: { method?: 'GET' | 'POST' | 'PATCH'; body?: Record<string, unknown> } = {}): Promise<T> {
+  async function api<T>(url: string, options: { method?: 'GET' | 'POST' | 'PATCH'; body?: Record<string, unknown>; submissionKey?: string } = {}): Promise<T> {
     try {
       return await $fetch<T>(url, {
         method: options.method ?? 'GET',
         body: options.body,
-        headers: csrf.value && options.method && options.method !== 'GET' ? { 'x-csrf-token': csrf.value } : undefined
+        headers: csrf.value && options.method && options.method !== 'GET' ? {
+          'x-csrf-token': csrf.value,
+          ...(options.submissionKey ? { 'idempotency-key': options.submissionKey } : {})
+        } : undefined
       })
     } catch (err: unknown) {
       if ((err as { statusCode?: number }).statusCode === 401) {
@@ -46,6 +49,20 @@ export function useCustomer() {
     }
   }
 
+  // Retain the key across retries of this form only. Never persist contact details or keys.
+  let pending: { payload: string; key: string } | undefined
+  async function submit<T>(url: string, body: Record<string, unknown>): Promise<T> {
+    const payload = JSON.stringify([user.value?.id, url, body])
+    if (pending?.payload !== payload) {
+      const key = Array.from(crypto.getRandomValues(new Uint8Array(32)), b => b.toString(16).padStart(2, '0')).join('')
+      pending = { payload, key }
+    }
+    const attempt = pending
+    const result = await api<T>(url, { method: 'POST', body, submissionKey: attempt.key })
+    if (pending === attempt) pending = undefined
+    return result
+  }
+
   async function logout() {
     await api('/api/account/logout', { method: 'POST' }).catch(() => undefined)
     user.value = null
@@ -53,7 +70,7 @@ export function useCustomer() {
     await navigateTo('/')
   }
 
-  return { user, csrf, checked, load, set, api, logout }
+  return { user, csrf, checked, load, set, api, submit, logout }
 }
 
 /** The error text the server sent (ours, safe to show), or a plain fallback. */
