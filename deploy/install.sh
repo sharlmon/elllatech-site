@@ -18,7 +18,7 @@ install -m 755 "$here/backup.sh" /etc/cron.daily/elllatech-backup
 systemctl daemon-reload
 systemctl enable --quiet elllatech
 systemctl restart elllatech
-for _ in $(seq 20); do curl -fsS -o /dev/null http://127.0.0.1:3400/ && break; sleep 1; done
+for _ in $(seq 20); do curl -fs -o /dev/null http://127.0.0.1:3400/ && break; sleep 1; done
 curl -fsS -o /dev/null http://127.0.0.1:3400/ || { echo "The app did not start: journalctl -u elllatech -n 30"; exit 1; }
 echo "App is running."
 
@@ -26,7 +26,9 @@ conf=/etc/nginx/sites-available/elllatech.conf
 link=/etc/nginx/sites-enabled/elllatech.conf
 if [ ! -f /etc/letsencrypt/live/elllatech.com/fullchain.pem ]; then
   for name in elllatech.com www.elllatech.com; do
-    got=$(getent ahostsv4 "$name" | awk 'NR==1{print $1}' || true)
+    # ask the domain's own nameserver: this server's resolver can remember "no record" for a while
+    ns=$(dig +short NS elllatech.com | head -1)
+    got=$(dig +short A "$name" @"$ns" | head -1 || true)
     [ "$got" = "$ip" ] || { echo "$name does not point here yet (${got:-no record}). Run this again when it does."; exit 1; }
   done
   printf 'server {\n  listen 80;\n  listen [::]:80;\n  server_name elllatech.com www.elllatech.com;\n  location / { return 404; }\n}\n' > "$conf"
