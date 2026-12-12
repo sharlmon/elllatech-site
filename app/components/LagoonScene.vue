@@ -6,13 +6,18 @@ const paused = useState('water-paused', () => false)
 const ready = ref(false)
 const visible = ref(false)
 const allowed = ref(false)
+let format: 'webm' | 'mp4' = 'webm'
 const loaded = ref(false)
 const playing = computed(() => allowed.value && visible.value && !paused.value)
 
 onMounted(() => {
   try { paused.value ||= localStorage.getItem('water') === 'paused' } catch { /* storage blocked */ }
   const el = video.value
-  if (!el || !('IntersectionObserver' in window) || !el.canPlayType('video/webm; codecs="vp9"')) return
+  if (!el || !('IntersectionObserver' in window)) return
+  if (!el.canPlayType('video/webm; codecs="vp9"')) {
+    if (!el.canPlayType('video/mp4; codecs="avc1.42001E"')) return
+    format = 'mp4'
+  }
   const motion = matchMedia('(prefers-reduced-motion: reduce)')
   const transparency = matchMedia('(prefers-reduced-transparency: reduce)')
   const data = matchMedia('(prefers-reduced-data: reduce)')
@@ -67,7 +72,7 @@ watch([playing, allowed], async () => {
     return
   }
   if (!loaded.value) {
-    el.src = base + 'lagoon/light.webm'
+    el.src = base + 'lagoon/light.' + format
     loaded.value = true
   }
   try {
