@@ -15,13 +15,15 @@ usePageSeo('Book a carpet wash', 'Book a carpet wash with ELLLATECH: enter your 
 
 interface Carpet { length: number | null; width: number | null; label: string }
 const carpets = ref<Carpet[]>([{ length: null, width: null, label: '' }])
-const handover = ref<'pickup' | 'dropoff'>('pickup')
+const handover = ref<'pickup' | 'dropoff'>(useRoute().query.handover === 'dropoff' ? 'dropoff' : 'pickup')
 const location = ref('')
+// Already chosen on the previous screen: show the choice, with a way to change it, instead of asking again.
+const askHandover = ref(!useRoute().query.handover)
 const nairobiDate = (offsetDays = 0) => new Date(Date.now() + 3 * 3600_000 + offsetDays * 86400_000).toISOString().slice(0, 10)
 const preferredDate = ref(nairobiDate(1))
 const preferredSlot = ref<'morning' | 'afternoon' | 'evening'>('morning')
-const name = ref('')
-const phone = ref('')
+const name = ref(customerSession.user.value?.name ?? '')
+const phone = ref(customerSession.user.value?.phone ?? '')
 const notes = ref('')
 const website = ref('') // honeypot
 
@@ -96,7 +98,7 @@ async function goTo(n: number, focusSelector = 'input, select, textarea') {
   step.value = n
   formError.value = ''
   await nextTick()
-  formTop.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  formTop.value?.scrollIntoView({ behavior: 'auto', block: 'start' })
   document.querySelector(`[data-step="${n}"]`)?.querySelector<HTMLElement>(focusSelector)?.focus({ preventScroll: true })
 }
 
@@ -153,7 +155,7 @@ async function submit() {
   sending.value = true
   try {
     done.value = await customerSession.api('/api/bookings', { method: 'POST', body: payload() })
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    window.scrollTo({ top: 0, behavior: 'auto' })
   } catch (err: unknown) {
     const data = (err as { data?: { data?: { message?: string; fields?: Record<string, string> } } }).data?.data
     errors.value = data?.fields ?? {}
@@ -171,12 +173,15 @@ const dayText = computed(() => preferredDate.value ? new Date(`${preferredDate.v
 </script>
 
 <template>
-  <div class="bg-mist">
-    <section class="wrap max-w-2xl pb-16 pt-8 sm:pt-12">
+  <LagoonPage eyebrow="Automatic carpet washing" icon="carpet">
+    <template #intro>
+      <h1>{{ done ? 'Booking received' : 'Book a carpet wash' }}</h1>
+      <p v-if="!done">Enter the size of each carpet, then choose a day for {{ handover === 'pickup' ? 'pick-up' : 'drop-off' }}.</p>
+    </template>
+    <section class="lagoon-panel">
       <!-- Done -->
-      <div v-if="done" class="rounded-3xl bg-white p-6 text-center shadow-sm sm:p-10">
+      <div v-if="done" class="text-center">
         <span class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-deep text-white"><Icon name="check" :size="34" /></span>
-        <h1 class="mt-5 text-3xl sm:text-4xl">Booking received</h1>
         <p class="mt-3 text-lg text-ink-soft">Your booking number is</p>
         <p class="mt-2"><span class="code-chip text-3xl sm:text-4xl">{{ done.reference }}</span></p>
         <p v-if="done.estimateCents !== null" class="mt-4 text-lg">Estimated price: <strong>{{ formatKes(done.estimateCents) }}</strong></p>
@@ -196,15 +201,11 @@ const dayText = computed(() => preferredDate.value ? new Date(`${preferredDate.v
 
       <!-- Form -->
       <template v-else>
-        <Breadcrumbs :items="[{ label: 'Laundry and carpet wash', to: '/services/laundry/' }, { label: 'Book a carpet wash' }]" />
-        <h1 class="mt-4 text-4xl sm:text-5xl">Book a carpet wash</h1>
-        <p class="mt-3 text-lg text-ink-soft">Tell us your carpet sizes and when suits you. It takes about a minute.</p>
+        <div ref="formTop" class="scroll-mt-4"><StepProgress :steps="STEPS" :current="step" @go="goTo" /></div>
 
-        <div ref="formTop" class="mt-8 scroll-mt-24"><StepProgress :steps="STEPS" :current="step" @go="goTo" /></div>
-
-        <form class="mt-6 space-y-6" novalidate @submit.prevent="submit">
+        <form class="mt-4 space-y-5" novalidate @submit.prevent="submit">
           <!-- Step 1: carpets -->
-          <fieldset v-show="step === 1" data-step="1" class="rounded-3xl bg-white p-5 shadow-sm sm:p-7">
+          <fieldset v-show="step === 1" data-step="1" class="booking-step">
             <legend class="sr-only">Your carpets</legend>
             <h2 class="text-xl">Your carpets</h2>
             <p class="mt-1 text-sm text-ink-soft">Length and width in feet. A rough size is fine: we measure when we receive them.</p>
@@ -230,10 +231,14 @@ const dayText = computed(() => preferredDate.value ? new Date(`${preferredDate.v
           </fieldset>
 
           <!-- Step 2: collection and day -->
-          <fieldset v-show="step === 2" data-step="2" class="rounded-3xl bg-white p-5 shadow-sm sm:p-7">
+          <fieldset v-show="step === 2" data-step="2" class="booking-step">
             <legend class="sr-only">Collection or drop-off, and the day</legend>
             <h2 class="text-xl">Collection and day</h2>
-            <div class="mt-4 grid gap-3 sm:grid-cols-2">
+            <p v-if="!askHandover" class="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-mist px-4 py-2 font-semibold text-night">
+              {{ handover === 'pickup' ? 'We collect from your house' : 'You drop them off at our shop' }}
+              <button type="button" class="font-semibold text-deep underline" @click="askHandover = true">Change</button>
+            </p>
+            <div v-else class="mt-4 grid gap-3 sm:grid-cols-2">
               <label class="flex cursor-pointer items-start gap-3 rounded-2xl border-2 p-4" :class="handover === 'pickup' ? 'border-deep bg-mist' : 'border-line'">
                 <input v-model="handover" type="radio" value="pickup" class="mt-1 accent-[#1a5fc0]" />
                 <span><span class="block font-semibold text-night">Collect from my house</span><span class="text-sm text-ink-soft">We pick up and bring them back<template v-if="rates?.pickupFeeCents"> ({{ formatKes(rates.pickupFeeCents) }})</template>.</span></span>
@@ -261,7 +266,7 @@ const dayText = computed(() => preferredDate.value ? new Date(`${preferredDate.v
           </fieldset>
 
           <!-- Step 3: details, with a summary of the booking -->
-          <fieldset v-show="step === 3" data-step="3" class="rounded-3xl bg-white p-5 shadow-sm sm:p-7">
+          <fieldset v-show="step === 3" data-step="3" class="booking-step">
             <legend class="sr-only">Your details</legend>
             <h2 class="text-xl">Your details</h2>
             <div class="mt-4 grid gap-3 sm:grid-cols-2">
@@ -281,24 +286,24 @@ const dayText = computed(() => preferredDate.value ? new Date(`${preferredDate.v
             <label class="absolute -left-[9999px]" aria-hidden="true">Website <input v-model="website" type="text" tabindex="-1" autocomplete="off" /></label>
 
             <dl class="mt-6 divide-y divide-line rounded-2xl bg-grouped px-4 text-sm">
-              <div class="flex items-start justify-between gap-4 py-3">
-                <dt class="text-ink-soft">Carpets</dt>
-                <dd class="text-right font-semibold text-night">{{ carpets.map(c => `${c.length ?? '?'} x ${c.width ?? '?'} ft`).join(', ') }}</dd>
+              <div class="flex flex-wrap items-start justify-between gap-x-4 gap-y-1 py-3">
+                <dt class="shrink-0 text-ink-soft">Carpets</dt>
+                <dd class="flex-[1_1_8em] text-right font-semibold text-night">{{ carpets.map(c => `${c.length ?? '?'} x ${c.width ?? '?'} ft`).join(', ') }}</dd>
                 <button type="button" class="shrink-0 font-semibold text-deep underline" @click="goTo(1)">Change<span class="sr-only"> carpets</span></button>
               </div>
-              <div class="flex items-start justify-between gap-4 py-3">
-                <dt class="text-ink-soft">{{ handover === 'pickup' ? 'Collect' : 'Drop off' }}</dt>
-                <dd class="text-right font-semibold text-night">{{ dayText }}, {{ SLOT_TEXT[preferredSlot] }}<template v-if="handover === 'pickup' && location.trim()"><br />{{ location.trim() }}</template></dd>
+              <div class="flex flex-wrap items-start justify-between gap-x-4 gap-y-1 py-3">
+                <dt class="shrink-0 text-ink-soft">{{ handover === 'pickup' ? 'Collect' : 'Drop off' }}</dt>
+                <dd class="flex-[1_1_8em] text-right font-semibold text-night">{{ dayText }}, {{ SLOT_TEXT[preferredSlot] }}<template v-if="handover === 'pickup' && location.trim()"><br />{{ location.trim() }}</template></dd>
                 <button type="button" class="shrink-0 font-semibold text-deep underline" @click="goTo(2)">Change<span class="sr-only"> collection and day</span></button>
               </div>
             </dl>
           </fieldset>
 
           <!-- Estimate and send -->
-          <div class="sticky bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-10 rounded-2xl bg-night px-4 py-3 text-white shadow-xl sm:bottom-4 sm:rounded-3xl sm:p-6">
+          <div class="lagoon-checkout sticky bottom-2 z-10 bg-night text-white">
             <div class="flex items-center justify-between gap-3">
               <div class="min-w-0">
-                <p class="whitespace-nowrap text-xs text-lavender sm:text-sm">Estimated price<template v-if="area"> · {{ area.toLocaleString('en-KE') }} sq ft</template></p>
+                <p class="text-lavender">Estimated price<template v-if="area"> · {{ area.toLocaleString('en-KE') }} sq ft</template></p>
                 <p class="text-base font-semibold leading-tight min-[400px]:text-lg sm:text-3xl">
                   <template v-if="estimate !== null">{{ formatKes(estimate) }}</template>
                   <template v-else-if="online && rates && rates.rateCentsPerSqft === null">To be confirmed</template>
@@ -321,5 +326,5 @@ const dayText = computed(() => preferredDate.value ? new Date(`${preferredDate.v
         </form>
       </template>
     </section>
-  </div>
+  </LagoonPage>
 </template>

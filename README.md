@@ -18,18 +18,17 @@ pnpm typecheck
 pnpm generate     # static site in .output/public
 ```
 
-## Phone app feel
+## Lagoon customer screens
 
-With the booking server on, the home page is an app-style list of services (`app/components/AppHome.vue`)
-and the bottom bar has a Book button. The site can be added to a phone's home screen
-(`public/site.webmanifest`). Sections fade in on scroll (`app/plugins/reveal.client.ts`); visitors who
-ask for reduced motion get none.
+The home and QR pages share the service list in `app/components/AppHome.vue`. Visitors can choose
+pick-up or drop-off at `/book/` before signing in. Tracking and account access are in the header.
+The site can be added to a phone's home screen (`public/site.webmanifest`).
 
 ## Where things are
 
 - `app/data/services.ts`: the wording for each service (offers, steps, questions). Edit here.
 - `app/assets/css/main.css`: brand colours, the Outfit font and the shared styles (header, hero slides, cards, staff sidebar).
-- `app/components/HeroSlides.vue`: the home page photo slides, one per line of work. `app/components/StaffShell.vue`: the staff sidebar.
+- `app/assets/css/lagoon.css`: customer tokens and responsive layouts. See `docs/DESIGN.md`. `app/components/StaffShell.vue`: the staff sidebar.
 - `public/brand/`: logo files from the brand pack.
 - `public/photos/` and `app/data/photos.ts`: the photographs (free Unsplash photos, credited on `/credits/`). To use the owners' own photos, save a 1400 px wide `NAME.webp`, an 800 px wide `NAME-800.webp` and a `NAME.jpg` (for sharing previews) under the same name, and update the description in `photos.ts`.
 

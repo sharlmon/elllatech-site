@@ -54,6 +54,12 @@ defineProps<{ name: string; size?: number; label?: string }>()
     <template v-else-if="name === 'wrench'">
       <path d="M14.7 6.3a4 4 0 0 0-5.3 5.2l-5.7 5.7a1.8 1.8 0 0 0 2.6 2.6l5.7-5.7a4 4 0 0 0 5.2-5.3l-2.5 2.5-2.3-.3-.3-2.3z" />
     </template>
+    <template v-else-if="name === 'rug'">
+      <path d="M6 20a4 4 0 1 1 4-4v4H6a2 2 0 1 1 2-2M4 12l10-8a4 4 0 0 1 6 4v4l3 1-9 8-4-1m0-4 10-8" />
+    </template>
+    <template v-else-if="name === 'bank'">
+      <path d="M2 9l10-6 10 6zM3 21h18M5 12v6m5-6v6m4-6v6m5-6v6" />
+    </template>
     <!-- rolled carpet -->
     <template v-else-if="name === 'carpet'">
       <circle cx="7" cy="12" r="4.5" />

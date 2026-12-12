@@ -47,7 +47,7 @@ useJsonLd('faq', faqData(faq))
               <span class="text-ink-soft">{{ f }}</span>
             </li>
           </ul>
-          <NuxtLink :to="`/quote/?service=${s.slug}`" class="mt-6 inline-flex items-center gap-2 font-bold text-deep">Ask for a price <Icon name="arrow" :size="18" /></NuxtLink>
+          <NuxtLink :to="`/quote/?service=${s.slug}`" class="mt-4 inline-flex min-h-11 items-center gap-2 font-bold text-deep">Ask for a price <Icon name="arrow" :size="18" /></NuxtLink>
         </article>
       </div>
     </section>

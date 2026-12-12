@@ -29,12 +29,15 @@ const field = 'mt-1 block w-full rounded-xl border border-field bg-white px-4 py
 </script>
 
 <template>
-  <div class="bg-mist">
-    <section class="wrap max-w-md pb-16 pt-10 sm:pt-14">
-      <h1 class="text-4xl">Track your booking</h1>
+  <LagoonPage eyebrow="Job tracking" icon="box">
+    <template #intro>
+      <h1>Track your <em>job</em></h1>
+      <p>Find a carpet wash, repair or shop order with the number we gave you and the phone number you used.</p>
+    </template>
+    <section class="lagoon-panel">
       <template v-if="online">
-        <p class="mt-3 text-ink-soft">Enter the number we gave you (CW for a carpet wash, RP for a repair, SH for a shop order) and the phone number you used.</p>
-        <form class="mt-6 space-y-4 rounded-3xl bg-white p-6 shadow-sm" novalidate @submit.prevent="find">
+        <p class="mb-4 text-ink-soft">Look for a number starting with CW, RP or SH.</p>
+        <form class="space-y-4" novalidate @submit.prevent="find">
           <label class="block text-sm font-semibold text-ink-soft">Booking number
             <input v-model="reference" type="text" maxlength="20" placeholder="CW-7K3Q9M" autocapitalize="characters" :class="field" />
           </label>
@@ -48,5 +51,5 @@ const field = 'mt-1 block w-full rounded-xl border border-field bg-white px-4 py
       <p v-else class="mt-3 text-ink-soft">Online tracking is not open yet. Message us with your booking number and we will tell you where it has got to.</p>
       <a v-if="contact.hasWhatsapp" :href="contact.whatsapp('Hello ELLLATECH, I would like to check on my booking.')" target="_blank" rel="noopener" class="btn btn-outline mt-5 w-full"><Icon name="whatsapp" :size="20" /> Ask on WhatsApp</a>
     </section>
-  </div>
+  </LagoonPage>
 </template>

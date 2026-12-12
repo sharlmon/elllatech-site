@@ -1,9 +1,7 @@
 <script setup lang="ts">
 // The phone's floating dock: the places people go most, with the way to reach us in the middle.
-// "Menu" opens the same sheet as the header button.
 const contact = useContact()
 const route = useRoute()
-const menu = useState('menu-open', () => false)
 const book = useState('book-sheet', () => false)
 const online = useRuntimeConfig().public.bookingApi
 const on = (to: string) => (to === '/' ? route.path === '/' : route.path.startsWith(to))
@@ -18,6 +16,6 @@ const on = (to: string) => (to === '/' ? route.path === '/' : route.path.startsW
     <a v-else-if="contact.hasPhone" :href="contact.phoneHref" class="dock__item dock__item--main"><Icon name="phone" :size="22" />Call</a>
     <NuxtLink v-else to="/quote/" class="dock__item dock__item--main"><Icon name="tag" :size="22" />Quote</NuxtLink>
     <NuxtLink to="/track/" class="dock__item" :aria-current="on('/track/') || undefined"><Icon name="clock" :size="22" />Track</NuxtLink>
-    <button type="button" class="dock__item" :aria-expanded="menu" aria-controls="mobile-menu" @click="menu = !menu"><Icon :name="menu ? 'close' : 'menu'" :size="22" />Menu</button>
+    <NuxtLink to="/contact/" class="dock__item" :aria-current="on('/contact/') || undefined"><Icon name="phone" :size="22" />Contact</NuxtLink>
   </nav>
 </template>

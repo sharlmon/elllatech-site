@@ -50,7 +50,7 @@ async function answer(decision: 'approved' | 'declined') {
 <template>
   <div>
     <p class="eyebrow flex flex-wrap items-center gap-2">Repair <span class="code-chip text-sm">{{ repair.reference }}</span></p>
-    <h1 class="mt-2 text-3xl sm:text-4xl">Hello {{ repair.firstName }}, {{ text.title.toLowerCase() }}.</h1>
+    <h2 class="mt-3">Hello {{ repair.firstName }}, {{ text.title.toLowerCase() }}.</h2>
     <p class="mt-2 text-lg text-ink-soft">{{ text.text }}</p>
 
     <!-- The quote, and the customer's answer -->

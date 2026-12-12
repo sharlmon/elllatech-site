@@ -124,7 +124,7 @@ const field = 'mt-1 block w-full rounded-xl border border-field bg-white px-3 py
 
     <ul v-if="products.length" class="mt-5 overflow-hidden rounded-3xl bg-white ring-1 ring-line">
       <li v-for="(p, i) in products" :key="p.id" class="flex flex-wrap items-center gap-3 px-4 py-4 sm:px-5" :class="[i > 0 ? 'border-t border-line' : '', p.active ? '' : 'opacity-60']">
-        <div class="min-w-0 flex-1">
+        <div class="min-w-0 flex-[1_1_14rem]">
           <p class="font-bold text-night">{{ p.name }} <span v-if="!p.active" class="ml-1 rounded-full bg-gray-100 px-2 py-0.5 text-xs font-bold text-gray-700">Hidden</span></p>
           <p class="text-sm text-ink-soft">{{ CATEGORY_TEXT[p.category]?.label }} · {{ formatKes(p.priceCents) }} · <strong :class="p.stock === 0 ? 'text-red-700' : 'text-night'">{{ p.stock }} in stock</strong></p>
         </div>

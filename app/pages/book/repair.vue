@@ -21,8 +21,8 @@ const description = ref('')
 const nairobiDate = (offsetDays = 0) => new Date(Date.now() + 3 * 3600_000 + offsetDays * 86400_000).toISOString().slice(0, 10)
 const preferredDate = ref(nairobiDate(0))
 const preferredSlot = ref<'morning' | 'afternoon' | 'evening'>('morning')
-const name = ref('')
-const phone = ref('')
+const name = ref(customerSession.user.value?.name ?? '')
+const phone = ref(customerSession.user.value?.phone ?? '')
 const website = ref('') // honeypot
 
 const sending = ref(false)
@@ -70,7 +70,7 @@ async function goTo(n: number, focusSelector = 'input:not(.sr-only), select, tex
   step.value = n
   formError.value = ''
   await nextTick()
-  formTop.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  formTop.value?.scrollIntoView({ behavior: 'auto', block: 'start' })
   document.querySelector(`[data-step="${n}"]`)?.querySelector<HTMLElement>(focusSelector)?.focus({ preventScroll: true })
 }
 
@@ -117,7 +117,7 @@ async function submit() {
   sending.value = true
   try {
     done.value = await customerSession.api('/api/repairs', { method: 'POST', body: payload() })
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    window.scrollTo({ top: 0, behavior: 'auto' })
   } catch (err: unknown) {
     const data = (err as { data?: { data?: { message?: string; fields?: Record<string, string> } } }).data?.data
     errors.value = data?.fields ?? {}
@@ -141,12 +141,15 @@ const devices = [
 </script>
 
 <template>
-  <div class="bg-mist">
-    <section class="wrap max-w-2xl pb-16 pt-8 sm:pt-12">
+  <LagoonPage eyebrow="Device repair" icon="wrench">
+    <template #intro>
+      <h1>{{ done ? 'Repair booked' : 'Book a repair' }}</h1>
+      <p v-if="!done">Tell us what’s wrong. We’ll check your device and send a quote for you to approve.</p>
+    </template>
+    <section class="lagoon-panel">
       <!-- Done -->
-      <div v-if="done" class="rounded-3xl bg-white p-6 text-center shadow-sm sm:p-10">
+      <div v-if="done" class="text-center">
         <span class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-deep text-white"><Icon name="check" :size="34" /></span>
-        <h1 class="mt-5 text-3xl sm:text-4xl">Repair booked</h1>
         <p class="mt-3 text-lg text-ink-soft">Your repair number is</p>
         <p class="mt-2"><span class="code-chip text-3xl sm:text-4xl">{{ done.reference }}</span></p>
         <p class="mt-4 text-ink-soft">Bring your device to the shop on the day you chose, with this number. We check it and send the quote to your tracking page. Nothing is repaired until you approve it.</p>
@@ -164,21 +167,18 @@ const devices = [
 
       <!-- Form -->
       <template v-else>
-        <Breadcrumbs :items="[{ label: 'ICT accessories and repairs', to: '/services/ict/' }, { label: 'Book a repair' }]" />
-        <h1 class="mt-4 text-4xl sm:text-5xl">Book a repair</h1>
-        <p class="mt-3 text-lg text-ink-soft">Tell us what is wrong. We check the device, send you a quote, and only repair it once you say yes.</p>
+        <div ref="formTop" class="scroll-mt-4"><StepProgress :steps="STEPS" :current="step" @go="goTo" /></div>
 
-        <div ref="formTop" class="mt-8 scroll-mt-24"><StepProgress :steps="STEPS" :current="step" @go="goTo" /></div>
-
-        <form class="mt-6 space-y-6" novalidate @submit.prevent="submit">
+        <form class="mt-4 space-y-5" novalidate @submit.prevent="submit">
           <!-- Step 1: device -->
-          <fieldset v-show="step === 1" data-step="1" class="rounded-3xl bg-white p-5 shadow-sm sm:p-7">
+          <fieldset v-show="step === 1" data-step="1" class="booking-step">
             <legend class="sr-only">Your device</legend>
             <h2 class="text-xl">Your device</h2>
-            <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div class="mt-4 grid grid-cols-2 gap-3">
               <label v-for="d in devices" :key="d.value" class="flex cursor-pointer flex-col items-center gap-1 rounded-2xl border-2 p-3 text-center has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-deep" :class="deviceType === d.value ? 'border-deep bg-mist' : 'border-line'">
                 <input v-model="deviceType" type="radio" :value="d.value" class="sr-only" />
-                <Icon :name="d.icon" :size="26" class="text-deep" />
+                <Icon v-if="deviceType === d.value" name="check" :size="26" class="text-deep" />
+                <Icon v-else :name="d.icon" :size="26" class="text-deep" />
                 <span class="font-semibold text-night">{{ DEVICE_TEXT[d.value] }}</span>
               </label>
             </div>
@@ -194,7 +194,7 @@ const devices = [
           </fieldset>
 
           <!-- Step 2: problem -->
-          <fieldset v-show="step === 2" data-step="2" class="rounded-3xl bg-white p-5 shadow-sm sm:p-7">
+          <fieldset v-show="step === 2" data-step="2" class="booking-step">
             <legend class="sr-only">The problem</legend>
             <h2 class="text-xl">What is wrong?</h2>
             <div class="mt-4 grid gap-2 sm:grid-cols-2">
@@ -213,7 +213,7 @@ const devices = [
           </fieldset>
 
           <!-- Step 3: day and details, with a summary -->
-          <fieldset v-show="step === 3" data-step="3" class="rounded-3xl bg-white p-5 shadow-sm sm:p-7">
+          <fieldset v-show="step === 3" data-step="3" class="booking-step">
             <legend class="sr-only">When you will bring it, and your details</legend>
             <h2 class="text-xl">When you will bring it, and your details</h2>
             <div class="mt-4 grid gap-3 sm:grid-cols-2">
@@ -267,5 +267,5 @@ const devices = [
         </form>
       </template>
     </section>
-  </div>
+  </LagoonPage>
 </template>

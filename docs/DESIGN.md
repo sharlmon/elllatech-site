@@ -1,5 +1,23 @@
 # Design review and system
 
+## Lagoon customer interface
+
+Use `AppHome` for home and QR arrival and `LagoonPage` for booking, account, shop and tracking.
+The mobile layout stacks the introduction and the action surface. Desktop places them side by side.
+Keep the primary action first and give empty states a useful next step. The public carpet handover
+choice passes through sign-in. Keep contact details and addresses inside the authenticated form.
+
+Use the scoped tokens in `app/assets/css/lagoon.css`. Use `--pool-ink` on `--pool-paper` for body
+copy and white on `--pool` for primary actions. Keep 1rem body text, 44px targets and visible focus.
+Use the original brand assets. Keep the staff workspace separate.
+
+`LagoonScene` displays the local water poster first. It loads the decorative WebM only when visible
+on supported connections and browsers. Reduced motion, reduced transparency or a detected data
+saving preference keeps the poster. Check both modes and the pause control when changing layouts.
+Keep media in `public/lagoon/` and update the credits page if sources change.
+
+## Earlier design review
+
 Reviewed with the Apple design skill (Apple's Human Interface Guidelines, `~/.claude/skills/apple-design`).
 The site is a mobile-first website, so the guidelines' principles and foundations apply
 (accessibility, colour, type, layout, writing); Apple's app-only conventions do not. Most visitors
@@ -127,3 +145,10 @@ Type: Outfit; headlines 400, section headings 500, card titles 600; body 17 px w
 height; small print 14 px; no text under 12 px. Codes in the system monospace font.
 
 Motion: press states, a short fade between pages, and the home page slides (every 7 seconds, not at all with reduced motion, paused on hover or focus).
+
+## Rules for the water screens
+
+- Text at 200% must still read: rows wrap (icon above text) instead of squeezing words into a column.
+- A sticky bar never covers the field being typed in.
+- Screens where something is being done have their own buttons; the phone's bottom bar is for reading pages.
+- The pause button's setting is remembered; 3G, data saver and reduced motion get the still picture.

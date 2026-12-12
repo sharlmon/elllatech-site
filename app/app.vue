@@ -6,13 +6,12 @@ const verification = String(useRuntimeConfig().public.googleVerification || '')
 // The staff area has its own workspace (sidebar and slim bar) instead of the public header, footer and
 // phone buttons; its sign-in page stands on its own.
 const route = useRoute()
-const online = useRuntimeConfig().public.bookingApi
 const staffArea = computed(() => route.path.startsWith('/staff'))
 const staffSignIn = computed(() => /^\/staff\/login\/?$/.test(route.path))
-// Booking and shop pages have their own bar at the bottom (price, checkout), so the phone's
-// Call / WhatsApp / quote bar stays out of the way there.
-const ownBottomBar = computed(() => /^\/(book|shop)\//.test(route.path))
-
+// Screens where something is being done have their own buttons at the bottom, so the phone's bar
+// appears only on the pages people read.
+const online = useRuntimeConfig().public.bookingApi
+const taskScreen = computed(() => /^\/(book|shop|account|track|karibu)(\/|$)/.test(route.path) || (online && route.path === '/'))
 useHead({ link: [{ rel: 'manifest', href: `${base}site.webmanifest` }] })
 if (verification) useSeoMeta({ googleSiteVerification: verification })
 useJsonLd('organization', organizationData(site, { phone: contact.hasPhone ? contact.phoneLabel : '', email: contact.email }))
@@ -34,7 +33,7 @@ useJsonLd('organization', organizationData(site, { phone: contact.hasPhone ? con
       </main>
     </template>
     <SiteFooter v-if="!staffArea" />
-    <div v-if="!staffArea && !ownBottomBar" class="print:hidden">
+    <div v-if="!staffArea && !taskScreen" class="print:hidden">
       <MobileActions />
       <BookSheet v-if="online" />
     </div>

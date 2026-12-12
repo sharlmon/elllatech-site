@@ -62,7 +62,7 @@ const holdUntil = computed(() => (props.order.expiresAt ? formatWhen(props.order
 <template>
   <div>
     <p class="eyebrow flex flex-wrap items-center gap-2">Order <span class="code-chip text-sm">{{ order.reference }}</span></p>
-    <h1 class="mt-2 text-3xl sm:text-4xl">Hello {{ order.firstName }}, {{ text.title.toLowerCase() }}.</h1>
+    <h2 class="mt-3">Hello {{ order.firstName }}, {{ text.title.toLowerCase() }}.</h2>
     <p class="mt-2 text-lg text-ink-soft">{{ text.text }}</p>
 
     <!-- Paying by M-Pesa -->

@@ -1,0 +1,214 @@
+/* Public service surfaces. Keep these tokens out of the staff workspace. */
+:where(.lagoon,.lagoon-header,.lagoon-footer) {
+  --pool: #0d55bc;
+  --pool-deep: #0a418f;
+  --pool-ink: #0b2545;
+  --pool-muted: #314d65;
+  --pool-soft: #d8edff;
+  --pool-edge: #bcd6e9;
+  --pool-radius: 1.875rem;
+  --pool-paper: rgb(250 254 255 / 94%);
+  --color-deep: #1055b0;
+  --color-sun: #9de2ff;
+  --color-sun-soft: #e1f4ff;
+  --color-ink-soft: #3a516a;
+  color: var(--pool-ink);
+  line-height: 1.44;
+}
+.lagoon-width { width: min(90%,77rem); margin-inline:auto; }
+.lagoon-header,.lagoon-footer { background:white; position:relative; font-size:1rem; }
+.lagoon-header { z-index:40; }
+.lagoon-row,.lagoon-nav,.lagoon-actions,.lagoon-footer .lagoon-width,.lagoon-footer nav {
+  display:flex; align-items:center; justify-content:space-between; gap:1rem;
+}
+.lagoon-row { min-height:76px; flex-wrap:wrap; column-gap:.4rem; }
+.lagoon-brand { flex:none; }
+.lagoon-brand img { width:118px; max-width:none; height:auto; }
+.lagoon-header :is(a,button),.lagoon-footer a,.lagoon-back {
+  display:inline-flex; align-items:center; justify-content:center; min-height:44px; min-width:44px; font-weight:500;
+}
+.lagoon-header svg { flex:none; }
+.lagoon-actions { gap:.25rem; margin-left:auto; }
+.lagoon-actions > a:first-child { color:var(--pool); padding-inline:.4rem; }
+.lagoon-actions a svg { margin-right:.4rem; }
+.lagoon-actions .lagoon-account svg { margin:0; }
+.lagoon-account,.lagoon-actions button { border:1px solid var(--pool-edge); border-radius:99px; }
+.lagoon-wide,.lagoon-nav { display:none; }
+.lagoon-header :is(a,button):hover,.lagoon-footer a:hover,.lagoon-back:hover {color:var(--pool-deep);text-decoration:underline;text-underline-offset:5px}
+.lagoon-header [aria-current="page"]:not(.lagoon-brand) { text-decoration:underline; text-underline-offset:5px; }
+.lagoon-header .lagoon-account[aria-current="page"],.lagoon-actions button[aria-expanded=true] { color:white;background:var(--pool); }
+#service-menu { position:absolute; top:100%; right:max(5%,(100% - 77rem)/2); width:min(90%,23rem); max-height:calc(100svh - 100px); overflow-y:auto; overscroll-behavior:contain; padding:.5rem; background:white; border-radius:1.4rem; box-shadow:0 12px 55px #08295d40; border:1px solid var(--pool-edge); }
+#service-menu a { width:100%; justify-content:space-between; padding:.8rem 1rem; border-radius:1rem; }
+#service-menu a:hover { background:#edf7ff; }
+.lagoon-footer .lagoon-width,.lagoon-footer nav { flex-wrap:wrap; gap:.4rem 1.25rem; }
+.lagoon-footer .lagoon-width { padding:1.4rem 0 max(1.4rem,env(safe-area-inset-bottom)); }
+.lagoon-footer nav { justify-content:flex-start; column-gap:clamp(.5rem,3vw,1.25rem); }
+.lagoon-footer a { color:var(--pool); }
+
+/* The scene is self-contained. The water never sits directly under text. */
+.lagoon { position:relative; isolation:isolate; min-height:calc(100svh - 76px); background:#b5eaff; overflow-wrap:break-word; }
+.lagoon-water,.lagoon-water video,.lagoon-water::after {
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none;
+}
+.lagoon-water { z-index:-1; overflow:hidden; }
+.lagoon-water::after { content:""; background:linear-gradient(#e2f7fff7,#d8f8ffdf 18rem,transparent 35rem); }
+.lagoon-motion {
+  position:absolute; right:max(5%,(100% - 77rem)/2); bottom:1rem; width:44px; height:44px;
+  border-radius:50%; display:grid; place-items:center; background:white; box-shadow:0 3px 12px #0b254531;
+}
+.lagoon-layout { display:grid; gap:1.25rem; padding-bottom:5rem; }
+.lagoon-home .lagoon-layout { padding-top:2rem; }
+.lagoon-intro,.lagoon-content { position:relative; min-width:0; }
+.lagoon-back { gap:.6rem; margin:.9rem 0; }
+.lagoon-caption { display:flex; gap:.5rem; align-items:center; font-weight:600; font-size:.8125rem; letter-spacing:.13em; text-transform:uppercase; color:#124f9c; }
+.lagoon-intro h1,.lagoon-content h1 {
+  margin:.8rem 0 0; font-size:clamp(2rem,8.4vw,3.3rem); line-height:1.04; font-weight:600; letter-spacing:-.028em;
+}
+.lagoon-intro em { font-style:normal; color:#104fab; }
+.lagoon-home .lagoon-intro h1 { font-size:clamp(min(2.4rem,13vw),10.6vw,4rem); line-height:1.01; }
+.lagoon-intro p { max-width:27rem; margin-top:.75rem; }
+.lagoon-home .lagoon-intro p { max-width:16rem; }
+.lagoon-bubbles { position:absolute; inset:0; z-index:-1; pointer-events:none; display:none; }
+.lagoon-home .lagoon-bubbles { display:block; }
+.lagoon-bubbles i {
+  position:absolute; aspect-ratio:1; border-radius:50%;
+  background:radial-gradient(ellipse 28% 12% at 27% 19%,white 2%,#ffffffad 26%,transparent 81%),
+    radial-gradient(ellipse 18% 10% at 68% 88%,white,transparent 80%),
+    radial-gradient(circle at 60% 35%,#fff0 35%,#0375cc55 66%,white 71%),
+    linear-gradient(164deg,#fff7,#39bafd66 55%,#d5fdffb3);
+  box-shadow:inset 2px 4px 5px #fff,inset -3px -5px 10px #1262b066,0 10px 18px #006aaa29;
+  transform:rotate(-18deg);
+}
+.lagoon-bubbles i:first-child { width:21%; right:-2%; top:20%; }
+.lagoon-bubbles i:nth-child(2) { width:7%; right:15%; top:5%; }
+.lagoon-bubbles i:last-child { width:4%; right:4%; top:2%; }
+.lagoon-panel {
+  min-width:0; padding:min(1.25rem,5.5vw); border-radius:var(--pool-radius);
+  box-shadow:0 22px 62px #095da52b,inset 0 0 0 2px white;
+  background:var(--pool-paper);
+}
+.lagoon-list { padding:.55rem; }
+.lagoon-list a {
+  display:flex; flex-wrap:wrap; align-items:center; gap:.65rem; padding:.84rem min(.55rem,2vw);
+  line-height:1.32; font-size:1rem; color:var(--pool-muted); transition:background-color .15s,transform .15s;
+}
+.lagoon-list strong { font-size:1.1rem; font-weight:600; display:block; color:var(--pool-ink); letter-spacing:-.015em; margin-bottom:.1rem; }
+.lagoon-list a+a:not(:nth-child(2)) { border-top:1px solid var(--pool-edge); }
+.lagoon-list a:hover { background:white; border-radius:1rem; }
+.lagoon-list a:first-child { background:var(--pool); color:white; border-radius:1.375rem; padding-block:1.25rem; }
+.lagoon-list a:first-child strong { color:white; }
+.lagoon-list a:first-child:hover { background:var(--pool-deep); }
+.service-icon,.service-arrow { flex:none; display:grid; place-items:center; }
+.service-icon { width:44px; height:44px; border-radius:15px; background:var(--pool-soft); color:var(--pool); }
+.service-arrow { margin-left:auto; }
+.service-text { flex:1 1 9em; min-width:0; }
+.lagoon-list a:first-child .service-icon { background:#3173ce; color:white; }
+.lagoon-list a:first-child .service-arrow { background:white; color:var(--pool); border-radius:50%; width:30px; height:30px; }
+.lagoon :is(button,a):active { transform:scale(.98); }
+.lagoon :is(button,a):focus-visible,.lagoon-header :focus-visible,.lagoon-footer :focus-visible {
+  outline:3px solid var(--pool-deep); outline-offset:3px; box-shadow:0 0 0 3px white;
+}
+.lagoon :is(button,a) { min-height:44px; min-width:44px; }
+.lagoon p > :is(a,button):not(.btn) {display:inline-flex;align-items:center;justify-content:center}
+.lagoon .text-sm,.lagoon .text-xs {font-size:1rem;line-height:1.4}
+.lagoon :is(input:not([type=radio],[type=checkbox]),select,textarea) { min-width:0; min-height:48px; font-size:1.0625rem; }
+.lagoon input::placeholder,.lagoon textarea::placeholder { color:#526780; }
+.lagoon :is(input,select,textarea):focus-visible { outline:2px solid var(--pool); outline-offset:2px; }
+.lagoon label:has(input[type=radio]) { cursor:pointer; min-height:48px; border-color:#6984a0; }
+.lagoon label:has(input[type=radio]:checked) { border-color:var(--pool); background:#e3f3ff; }
+.lagoon input[type=radio]:not(.sr-only) { accent-color:var(--pool); width:1.25rem; height:1.25rem; flex:none; }
+.lagoon .btn { min-height:50px; gap:.75rem; border-radius:99px; }
+.lagoon :is(.btn-primary,.btn.bg-sun) { background:var(--pool); color:white; box-shadow:none; }
+.lagoon :is(.btn-primary,.btn.bg-sun):hover { background:var(--pool-deep); }
+.lagoon :is(.bg-night) .btn.bg-sun { background:#bbecff; color:var(--pool-ink); }
+.lagoon :is(.btn-outline) { border-color:#6984a0; }
+.lagoon .btn:disabled { opacity:1; background:#d6e0eb; color:#3b536c; }
+.lagoon-panel :is(h2,legend) { font-size:1.4rem; font-weight:600; line-height:1.2; letter-spacing:-.02em; }
+.lagoon-choice { display:flex; flex-wrap:wrap; align-items:center; gap:.8rem; min-height:82px; border-radius:1rem; border:2px solid; padding:min(1rem,4vw); margin-top:1rem; color:var(--pool-muted); font-size:1rem; }
+.lagoon-choice > span { flex:1 1 9em; min-width:0; }
+.lagoon-choice strong { display:block; font-size:1.125rem; color:var(--pool-ink); }
+.lagoon-choice svg { color:var(--pool); flex:none; }
+.lagoon-choice input { margin-left:auto; }
+.lagoon-progress { font-weight:600; }
+.lagoon-progress ol { display:flex; gap:.5rem; margin-top:.45rem; }
+.lagoon-progress li { flex:1; }
+.lagoon-progress button { display:block; width:100%; color:var(--pool); text-align:left; font-size:.9rem; }
+.lagoon-progress button:disabled { color:var(--pool-muted); }
+.lagoon-progress button::before { content:""; display:block; border-radius:4px; height:6px; background:var(--pool-edge); margin-bottom:.4rem; }
+.lagoon-progress button[aria-current]::before,.lagoon-progress button:enabled::before { background:var(--pool); }
+.lagoon-progress button:enabled span { text-decoration:underline; }
+.lagoon-progress button[aria-current] { color:var(--pool-ink); }
+.lagoon-progress button span { display:none; }
+.lagoon fieldset { min-width:0; }
+.lagoon form > fieldset[data-step] { padding:0; background:transparent; box-shadow:none; }
+.lagoon .lagoon-checkout { padding:1rem; border-radius:1.3rem; box-shadow:none; }
+.lagoon .lagoon-checkout>div { flex-wrap:wrap; }
+.lagoon .lagoon-checkout>div>div:last-child { margin-left:auto; }
+.lagoon-content .eyebrow::before { background:var(--pool); }
+@media(min-width:391px){
+  .lagoon-list a { gap:.85rem; padding-inline:.75rem; }
+  .lagoon-list strong { font-size:1.16rem; }
+  .lagoon-list a:first-child .service-arrow { width:36px; height:36px; }
+}
+@media(min-width:640px){
+  .lagoon-wide {display:inline}
+  .lagoon-actions {gap:1rem}
+  .lagoon-actions .lagoon-account {padding-inline:1rem;gap:.55rem}
+  .lagoon-panel {padding:2rem}
+  .lagoon-list {padding:1rem}
+  .lagoon-progress button span {display:block}
+}
+@media(min-width:840px){
+  .lagoon-row {min-height:92px}
+  .lagoon-brand img {width:146px}
+  .lagoon {min-height:calc(100svh - 92px)}
+  .lagoon-water::after {background:radial-gradient(ellipse 70% 85% at 18% 29%,#f4fdff 5%,#dbf7ffed 48%,transparent 85%)}
+  .lagoon-layout {grid-template-columns:minmax(0,1fr) minmax(0,1.22fr);gap:5%;align-items:start;padding-block:2rem 6rem}
+  .lagoon-home .lagoon-layout {grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:center;min-height:calc(100svh - 92px);padding-block:4rem 5rem}
+  .lagoon-intro {padding-block:3rem 11rem}
+  .lagoon-home .lagoon-intro {padding-top:0}
+  .lagoon-intro h1 {font-size:clamp(3rem,4.5vw,4.5rem);margin-top:1.4rem}
+  .lagoon-home .lagoon-intro h1 {font-size:clamp(3rem,6.2vw,5.9rem)}
+  .lagoon-intro p {font-size:1.25rem;margin-top:1.4rem}
+  .lagoon-home .lagoon-intro p {font-size:1.35rem;max-width:18rem}
+  .lagoon-bubbles {display:block}
+  .lagoon-bubbles i:first-child {width:min(29%,160px);right:13%;top:74%}
+  .lagoon-bubbles i:nth-child(2) {width:10%;right:43%;top:74%}
+  .lagoon-bubbles i:last-child {width:6%;right:48%;top:88%}
+  .lagoon-list a {padding:1.05rem 1.2rem;gap:1.1rem}
+  .lagoon-list strong {font-size:1.34rem}
+  .service-icon {width:52px;height:52px}
+  .lagoon-list a:first-child {padding-block:1.5rem}
+  .lagoon-list a:first-child .service-arrow {width:44px;height:44px}
+}
+@media(min-width:1040px){
+  .lagoon-nav {display:flex;white-space:nowrap;gap:clamp(1rem,2vw,2rem)}
+}
+@media(prefers-reduced-transparency:reduce){
+  .lagoon {--pool-paper:white}
+  .lagoon-water::after {background:#dcf5ff}
+  .lagoon-bubbles,.lagoon-motion {display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .lagoon :is(a,button):active {transform:none}
+  .page-enter-active,.page-leave-active { transition:none!important; opacity:1!important; }
+}
+@media print {
+  .lagoon-water,.lagoon-bubbles,.lagoon-motion,.lagoon-back {display:none}
+  .lagoon,.lagoon-panel {background:white;box-shadow:none}
+}
+.lagoon-shortcut { display:flex; flex-direction:column; align-items:center; text-align:center; gap:.45rem; padding:.8rem .25rem; background:#e3f3ff; border-radius:1rem; }
+.lagoon-alt { display:flex; align-items:center; color:var(--pool); text-decoration:underline; text-underline-offset:4px; }
+.lagoon-jump { position:fixed; inset:auto 5% max(.75rem,env(safe-area-inset-bottom)) auto; width:min(90%,28rem); z-index:20; }
+.lagoon-stock button[aria-pressed="true"] { text-decoration:underline; text-underline-offset:4px; }
+.lagoon-stock aside { scroll-margin-top:1rem; }
+.lagoon :is(label,dd,.grid>*) { min-width:0; }
+@media(max-width:640px) { .lagoon-stock .btn { padding-inline:1rem; } }
+/* Pages with the phone's bottom bar: leave room under the footer, and keep its labels apart at large text. */
+@media(max-width:767px) {
+  body:has(.dock) .lagoon-footer .lagoon-width { padding-bottom:calc(6.5rem + env(safe-area-inset-bottom)); }
+  .dock .dock__item { min-width:0; font-size:min(.72rem,3.2vw); }
+}
+.lagoon-stock [role=group] button { max-width:100%; white-space:normal; flex-shrink:1; }
+/* While someone is typing, the price bar stays in its place in the form so it never covers the field. */
+.lagoon form:has(:is(input:not([type=radio]),textarea,select):focus) .lagoon-checkout { position:static; }

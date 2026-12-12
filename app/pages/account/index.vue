@@ -7,7 +7,8 @@ usePageSeo('Your account', 'Sign in or make an ELLLATECH account to book a carpe
 useHead({ meta: [{ name: 'robots', content: 'noindex' }] })
 
 type Mode = 'signin' | 'signup' | 'forgot'
-const mode = ref<Mode>(route.query.mode === 'signup' ? 'signup' : 'signin')
+// Someone sent here on the way to booking is most often new: start them on sign-up.
+const mode = ref<Mode>(route.query.mode === 'signup' || route.query.why === 'book' ? 'signup' : 'signin')
 const name = ref('')
 const email = ref('')
 const phone = ref('')
@@ -21,6 +22,14 @@ if (!customer.checked.value) await customer.load()
 const next = computed(() => {
   const n = String(route.query.next ?? '')
   return n.startsWith('/') && !n.startsWith('//') ? n : ''
+})
+
+const destination = computed(() => {
+  const path = next.value.split('?')[0]
+  if (path === '/book/carpet/') return 'carpet wash'
+  if (path === '/book/repair/') return 'device repair'
+  if (path === '/shop/') return 'shop order'
+  return ''
 })
 
 async function arrive() {
@@ -86,8 +95,12 @@ async function openJob(j: Job) {
   })
 }
 
-const editName = ref(customer.user.value?.name ?? '')
-const editPhone = ref(customer.user.value?.phone ?? '')
+const editName = ref('')
+const editPhone = ref('')
+watch(() => customer.user.value, u => {
+  editName.value = u?.name ?? ''
+  editPhone.value = u?.phone ?? ''
+}, { immediate: true })
 const saved = ref(false)
 const save = () =>
   run(async () => {
@@ -106,12 +119,22 @@ const date = (t: number) => new Date(t).toLocaleDateString('en-KE', { day: 'nume
 </script>
 
 <template>
-  <div class="bg-mist">
-    <section class="wrap max-w-md pb-24 pt-8 sm:pt-12">
+  <LagoonPage eyebrow="Your account" icon="user">
+    <template #intro>
+      <template v-if="customer.user.value">
+        <h1>Hello, <em>{{ customer.user.value.name.split(' ')[0] }}</em></h1>
+        <p>{{ customer.user.value.email }}</p>
+      </template>
+      <template v-else>
+        <h1>{{ mode === 'signup' ? 'Make an account' : mode === 'forgot' ? 'Reset your password' : 'Sign in' }}</h1>
+        <p v-if="mode === 'forgot'">Enter your email and we’ll send you a reset link.</p>
+        <p v-else-if="destination">Continue with your {{ destination }}. Your account keeps your bookings and orders together.</p>
+        <p v-else>Manage your bookings, repair quotes and shop orders in one place.</p>
+      </template>
+    </template>
+    <section class="lagoon-panel">
       <!-- Signed in -->
       <template v-if="customer.user.value">
-        <h1 class="text-3xl">Hello, {{ customer.user.value.name.split(' ')[0] }}</h1>
-        <p class="mt-1 text-ink-soft">{{ customer.user.value.email }}</p>
         <p v-if="!customer.user.value.verified" class="mt-4 rounded-2xl bg-sun-soft p-4 text-sm text-night">
           Please confirm your email: we sent you a link.
           <button type="button" class="font-semibold underline" :disabled="busy" @click="resend">Send it again</button>
@@ -119,9 +142,9 @@ const date = (t: number) => new Date(t).toLocaleDateString('en-KE', { day: 'nume
         <p v-if="notice" role="status" class="mt-3 text-sm font-semibold text-deep">{{ notice }}</p>
 
         <div class="mt-6 grid grid-cols-3 gap-2">
-          <NuxtLink to="/book/carpet/" class="tile"><span class="tile__icon"><Icon name="carpet" :size="22" /></span><span class="text-sm font-semibold text-night">Carpet wash</span></NuxtLink>
-          <NuxtLink to="/book/repair/" class="tile"><span class="tile__icon"><Icon name="wrench" :size="22" /></span><span class="text-sm font-semibold text-night">Repair</span></NuxtLink>
-          <NuxtLink to="/shop/" class="tile"><span class="tile__icon"><Icon name="bag" :size="22" /></span><span class="text-sm font-semibold text-night">Shop</span></NuxtLink>
+          <NuxtLink to="/book/" class="lagoon-shortcut"><span class="text-deep"><Icon name="carpet" :size="22" /></span><span class="text-sm font-semibold text-night">Carpet wash</span></NuxtLink>
+          <NuxtLink no-prefetch to="/book/repair/" class="lagoon-shortcut"><span class="text-deep"><Icon name="wrench" :size="22" /></span><span class="text-sm font-semibold text-night">Repair</span></NuxtLink>
+          <NuxtLink to="/shop/" class="lagoon-shortcut"><span class="text-deep"><Icon name="bag" :size="22" /></span><span class="text-sm font-semibold text-night">Shop</span></NuxtLink>
         </div>
 
         <h2 class="mt-8 text-xl">My bookings and orders</h2>
@@ -136,7 +159,7 @@ const date = (t: number) => new Date(t).toLocaleDateString('en-KE', { day: 'nume
         <p v-else class="mt-3 rounded-2xl bg-white p-4 text-ink-soft shadow-sm">Nothing yet. Pick a service above to make your first booking.</p>
 
         <h2 class="mt-8 text-xl">My details</h2>
-        <form class="mt-3 space-y-4 rounded-3xl bg-white p-6 shadow-sm" novalidate @submit.prevent="save">
+        <form class="mt-3 space-y-4" novalidate @submit.prevent="save">
           <label class="block text-sm font-semibold text-ink-soft">Name<input v-model="editName" type="text" maxlength="80" autocomplete="name" :class="field" /></label>
           <label class="block text-sm font-semibold text-ink-soft">Phone number<input v-model="editPhone" type="tel" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="0712 345 678" :class="field" /></label>
           <p v-if="error" role="alert" class="text-sm font-semibold text-red-700">{{ error }}</p>
@@ -148,14 +171,8 @@ const date = (t: number) => new Date(t).toLocaleDateString('en-KE', { day: 'nume
 
       <!-- Signed out -->
       <template v-else>
-        <h1 class="text-3xl">{{ mode === 'signup' ? 'Make an account' : mode === 'forgot' ? 'Forgot your password?' : 'Welcome back' }}</h1>
-        <p class="mt-2 text-ink-soft">
-          <template v-if="route.query.why === 'book'">Sign in first, then we will take you straight back to your booking.</template>
-          <template v-else-if="mode === 'forgot'">Enter your email and we will send you a link to choose a new one.</template>
-          <template v-else>One account for carpet wash, repairs and the shop. Browsing needs no account.</template>
-        </p>
-
-        <div class="mt-6 rounded-3xl bg-white p-6 shadow-sm">
+        <div class="space-y-4">
+          <p v-if="destination && mode === 'signup'" class="text-center text-ink-soft">Already have an account? <button type="button" class="font-semibold text-deep underline" @click="mode = 'signin'; error = ''">Sign in</button></p>
           <template v-if="mode !== 'forgot'">
             <GoogleButton @credential="withGoogle" @failed="error = 'Google sign-in could not start. Use your email and password instead.'" />
             <p v-if="$config.public.googleClientId" class="my-4 text-center text-sm text-ink-soft">or with your email</p>
@@ -174,12 +191,12 @@ const date = (t: number) => new Date(t).toLocaleDateString('en-KE', { day: 'nume
           </form>
         </div>
 
-        <p class="mt-5 text-center text-ink-soft">
+        <p v-if="!(destination && mode === 'signup')" class="mt-5 text-center text-ink-soft">
           <template v-if="mode === 'signin'">New here? <button type="button" class="font-semibold text-deep underline" @click="mode = 'signup'; error = ''">Make an account</button><br />
             <button type="button" class="mt-2 font-semibold text-deep underline" @click="mode = 'forgot'; error = ''">Forgot your password?</button></template>
           <template v-else>Already have an account? <button type="button" class="font-semibold text-deep underline" @click="mode = 'signin'; error = ''; notice = ''">Sign in</button></template>
         </p>
       </template>
     </section>
-  </div>
+  </LagoonPage>
 </template>

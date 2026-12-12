@@ -27,14 +27,18 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="bg-mist">
-    <section class="wrap max-w-xl pb-16 pt-8 sm:pt-12">
+  <LagoonPage eyebrow="Private tracking" icon="box">
+    <template #intro>
+      <h1>Job <em>progress</em></h1>
+      <p>Keep this link private. Anyone with the link can see the job and respond to a repair quote.</p>
+    </template>
+    <section class="lagoon-panel">
       <p v-if="state === 'loading'" class="py-20 text-center text-ink-soft">Loading your booking...</p>
 
       <div v-else-if="state !== 'ok'" class="rounded-3xl bg-white p-8 text-center shadow-sm">
-        <h1 class="text-3xl">
+        <h2>
           {{ state === 'missing' ? 'We could not find this booking' : state === 'offline' ? 'Tracking is not open yet' : 'Something went wrong' }}
-        </h1>
+        </h2>
         <p class="mt-3 text-ink-soft">
           <template v-if="state === 'missing'">The link may be incomplete, or a newer link was sent. Find it again with your booking number and phone number.</template>
           <template v-else-if="state === 'offline'">Message us with your booking number and we will tell you where it has got to.</template>
@@ -50,5 +54,5 @@ onMounted(() => {
       <TrackOrder v-else-if="tracked?.kind === 'order'" :order="tracked" :token="token" @updated="tracked = $event" />
       <TrackCarpet v-else-if="tracked?.kind === 'carpet'" :booking="tracked" @refresh="load" />
     </section>
-  </div>
+  </LagoonPage>
 </template>

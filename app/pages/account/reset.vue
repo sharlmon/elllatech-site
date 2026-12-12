@@ -23,14 +23,16 @@ const field = 'mt-1 block w-full rounded-xl border border-field bg-white px-4 py
 </script>
 
 <template>
-  <div class="bg-mist">
-    <section class="wrap max-w-md pb-24 pt-12">
+  <LagoonPage eyebrow="Your account" icon="user">
+    <template #intro>
       <h1 class="text-3xl">Choose a new password</h1>
+    </template>
+    <section class="lagoon-panel">
       <div v-if="done" class="mt-6 rounded-3xl bg-white p-6 shadow-sm">
         <p class="text-ink-soft">Your password is changed. You were signed out everywhere, so sign in again.</p>
         <NuxtLink to="/account/" class="btn btn-primary mt-5 w-full">Sign in</NuxtLink>
       </div>
-      <form v-else class="mt-6 space-y-4 rounded-3xl bg-white p-6 shadow-sm" novalidate @submit.prevent="submit">
+      <form v-else class="space-y-4" novalidate @submit.prevent="submit">
         <label class="block text-sm font-semibold text-ink-soft">New password
           <input v-model="password" type="password" maxlength="200" autocomplete="new-password" :class="field" />
           <span class="mt-1 block text-xs font-normal">At least 10 characters.</span>
@@ -39,5 +41,5 @@ const field = 'mt-1 block w-full rounded-xl border border-field bg-white px-4 py
         <button type="submit" class="btn btn-primary w-full" :disabled="busy">{{ busy ? 'Please wait...' : 'Save new password' }}</button>
       </form>
     </section>
-  </div>
+  </LagoonPage>
 </template>
