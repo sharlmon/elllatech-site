@@ -4,4 +4,6 @@ export default defineNuxtPlugin(async () => {
   if (!useRuntimeConfig().public.bookingApi) return
   const customer = useCustomer()
   if (!customer.checked.value) await customer.load()
+  // A page drawn for a signed-in customer holds their details: no cache may keep it.
+  if (import.meta.server && customer.user.value) useRequestEvent()?.node.res.setHeader('cache-control', 'private, no-store')
 })
