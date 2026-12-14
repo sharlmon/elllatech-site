@@ -32,17 +32,18 @@ const field = 'mt-1 block w-full rounded-xl border border-field bg-white px-4 py
   <LagoonPage eyebrow="Job tracking" icon="box">
     <template #intro>
       <h1>Track your <em>job</em></h1>
-      <p>Find a carpet wash, repair or shop order with the number we gave you and the phone number you used.</p>
+      <p>Check a carpet wash, device repair or shop order.</p>
     </template>
     <section class="lagoon-panel">
       <template v-if="online">
-        <p class="mb-4 text-ink-soft">Look for a number starting with CW, RP or SH.</p>
+        <h2>Find your booking</h2>
+        <p class="mt-2 mb-5 text-ink-soft">Use the number starting with CW, RP or SH and the phone number you booked with.</p>
         <form class="space-y-4" novalidate @submit.prevent="find">
           <label class="block text-sm font-semibold text-ink-soft">Booking number
-            <input v-model="reference" type="text" maxlength="20" placeholder="CW-7K3Q9M" autocapitalize="characters" :class="field" />
+            <input v-model="reference" type="text" maxlength="20" placeholder="CW-7K3Q9M" autocapitalize="characters" spellcheck="false" :class="field" />
           </label>
           <label class="block text-sm font-semibold text-ink-soft">Phone number
-            <input v-model="phone" type="tel" maxlength="20" inputmode="tel" placeholder="0712 345 678" :class="field" />
+            <input v-model="phone" autocomplete="tel" type="tel" maxlength="20" inputmode="tel" placeholder="0712 345 678" :class="field" />
           </label>
           <p v-if="error" role="alert" class="text-sm font-semibold text-red-700">{{ error }}</p>
           <button type="submit" class="btn btn-primary w-full" :disabled="sending">{{ sending ? 'Looking...' : 'Find my booking' }}</button>

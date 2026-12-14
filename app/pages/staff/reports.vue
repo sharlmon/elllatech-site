@@ -108,7 +108,7 @@ const field = 'mt-1 block w-full rounded-xl border border-field bg-white px-3 py
           <div v-if="report.perDay.length > 1" class="rounded-3xl bg-white p-5 ring-1 ring-line sm:p-6">
             <h2 class="text-lg">Takings by day</h2>
             <ul class="mt-3 max-h-72 space-y-1.5 overflow-y-auto pr-1">
-              <li v-for="d in report.perDay" :key="d.day" class="grid grid-cols-[5.5rem_1fr_6.5rem] items-center gap-2 text-sm">
+              <li v-for="d in report.perDay" :key="d.day" class="report-day grid items-center gap-2 text-sm">
                 <span class="text-ink-soft">{{ formatDate(d.day) }}</span>
                 <span class="h-3 rounded-full bg-grouped"><span class="block h-3 rounded-full bg-deep" :style="{ width: `${Math.max(0, d.cents) / maxDay * 100}%` }" /></span>
                 <span class="text-right font-semibold text-night">{{ formatKes(d.cents) }}</span>

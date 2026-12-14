@@ -23,7 +23,7 @@ const values = [
             ELLLATECH HORIZON LIMITED brings services people use every day together with digital work for other businesses. Our logo shows a phone with a repair gear that rolls out into a freshly cleaned carpet: technology and everyday services, side by side in one place.
           </p>
         </div>
-        <span class="mx-auto flex aspect-square w-56 items-center justify-center rounded-full bg-white p-8 shadow-2xl shadow-black/20 sm:w-72"><img :src="`${base}brand/ELLLATECH-symbol.svg`" alt="The ELLLATECH mark: a phone with a repair gear rolling out into a clean carpet" width="320" height="320" class="w-full" /></span>
+        <span class="mx-auto flex aspect-square w-56 items-center justify-center rounded-full bg-white p-3 shadow-2xl shadow-black/20 sm:w-72"><img :src="`${base}brand/ELLLATECH-detailed.svg`" alt="The ELLLATECH mark: a phone with a repair gear rolling out into a clean carpet" width="320" height="320" class="w-full" /></span>
       </div>
     </section>
 

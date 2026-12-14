@@ -52,7 +52,7 @@ export function organizationData(site: string, contact: { phone?: string; email?
     '@type': 'Organization',
     name: NAME,
     alternateName: 'ELLLATECH',
-    ...(site ? { url: site, logo: `${site}/brand/ELLLATECH-symbol.svg` } : {}),
+    ...(site ? { url: site, logo: `${site}/brand/ELLLATECH-detailed.svg` } : {}),
     ...(contact.phone ? { telephone: contact.phone } : {}),
     ...(contact.email ? { email: contact.email } : {}),
     areaServed: 'KE',

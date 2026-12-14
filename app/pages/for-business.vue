@@ -22,7 +22,7 @@ useJsonLd('service', {
 </script>
 
 <template>
-  <div>
+  <div data-service="digital">
     <section class="hero">
       <div class="wrap grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-2">
         <div>

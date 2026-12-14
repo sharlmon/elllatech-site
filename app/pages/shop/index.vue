@@ -128,9 +128,9 @@ onBeforeUnmount(() => observer?.disconnect())
 </script>
 
 <template>
-  <LagoonPage eyebrow="Accessories shop" icon="bag">
+  <LagoonPage eyebrow="Accessories shop" icon="bag" service="ict">
     <template #intro>
-      <h1>Phone &amp; computer <em>accessories</em></h1>
+      <h1>Phone &amp; computer accessories</h1>
       <p v-if="products.length">Order online and collect at the shop. Pay {{ mpesa ? 'by M-Pesa on your phone or ' : '' }}at the counter.</p>
       <p v-else>Find the right fit for your device.</p>
     </template>
@@ -151,23 +151,25 @@ onBeforeUnmount(() => observer?.disconnect())
 
     <section v-else class="lagoon-panel lagoon-stock">
       <div>
-        <p v-if="state === 'loading'" class="py-16 text-center text-ink-soft">Loading the shop...</p>
+        <p v-if="state === 'loading'" class="py-8 text-center text-ink-soft" role="status">Checking what’s in stock…</p>
         <div v-else-if="state === 'error'" class="rounded-3xl bg-white p-6 text-center shadow-sm">
           <p class="font-semibold text-night">The shop did not load.</p>
           <button type="button" class="btn btn-outline mt-4" @click="state = 'loading'; load()">Try again</button>
         </div>
         <div v-else-if="!products.length" class="space-y-4">
-          <p class="font-semibold text-night">No accessories are listed online today.</p>
-          <p>Tell us your device’s make and model at the counter so we can check compatibility.</p>
+          <h2>Check what’s in stock</h2>
+          <p class="text-ink-soft">No accessories are listed online today. Tell us what you need and your device’s make and model. We’ll check what fits.</p>
+          <div class="stock-tip"><Icon name="bag" :size="26" /><span>At the counter, you can show us the device itself.</span></div>
           <a v-if="contact.hasWhatsapp" :href="contact.whatsapp(whatsappAsk)" target="_blank" rel="noopener" class="btn btn-primary mt-4"><Icon name="whatsapp" :size="20" /> Ask what is in stock</a>
-          <NuxtLink v-else class="btn btn-primary" to="/services/ict/">Explore ICT services <Icon name="arrow-right" :size="18" /></NuxtLink>
+          <NuxtLink v-else-if="contact.hasAny" class="btn btn-primary" to="/contact/">Contact the shop <Icon name="arrow-right" :size="18" /></NuxtLink>
+          <NuxtLink v-else to="/services/ict/accessories/" class="btn btn-primary">Accessory guide <Icon name="arrow-right" :size="18" /></NuxtLink>
           <NuxtLink no-prefetch class="lagoon-alt" to="/book/repair/">Book a device repair</NuxtLink>
         </div>
 
         <template v-else>
           <div class="flex flex-wrap gap-2" role="group" aria-label="Show">
-            <button type="button" class="shrink-0 rounded-full px-4 py-2 text-sm font-semibold" :class="category === '' ? 'bg-night text-white' : 'bg-white text-night ring-1 ring-line'" :aria-pressed="category === ''" @click="category = ''">All</button>
-            <button v-for="c in categories" :key="c" type="button" class="shrink-0 rounded-full px-4 py-2 text-sm font-semibold" :class="category === c ? 'bg-night text-white' : 'bg-white text-night ring-1 ring-line'" :aria-pressed="category === c" @click="category = c">
+            <button type="button" class="max-w-full rounded-full px-4 py-2 text-sm font-semibold" :class="category === '' ? 'bg-night text-white' : 'bg-white text-night ring-1 ring-line'" :aria-pressed="category === ''" @click="category = ''">All</button>
+            <button v-for="c in categories" :key="c" type="button" class="max-w-full rounded-full px-4 py-2 text-sm font-semibold" :class="category === c ? 'bg-night text-white' : 'bg-white text-night ring-1 ring-line'" :aria-pressed="category === c" @click="category = c">
               {{ CATEGORY_TEXT[c]!.label }}
             </button>
           </div>

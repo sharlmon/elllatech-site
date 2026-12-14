@@ -7,7 +7,7 @@ usePageSeo('Carpet wash collection', 'Choose home pick-up or drop-off at the ELL
 </script>
 
 <template>
-  <LagoonPage eyebrow="Automatic carpet washing" icon="carpet">
+  <LagoonPage eyebrow="Carpet care" icon="carpet">
     <template #intro><h1>Book a carpet wash</h1></template>
     <form class="lagoon-panel" @submit.prevent="navigateTo({ path: '/book/carpet/', query: { handover } })">
       <fieldset>
@@ -24,7 +24,7 @@ usePageSeo('Carpet wash collection', 'Choose home pick-up or drop-off at the ELL
         </label>
       </fieldset>
       <button type="submit" class="btn btn-primary mt-6 w-full">Continue <Icon name="arrow-right" :size="20" /></button>
-      <p v-if="online && !customer.user.value" class="mt-4 text-center text-ink-soft">Next, sign in or make an account to finish your booking.</p>
+      <p v-if="online && !customer.user.value" class="mt-4 text-ink-soft">Next, sign in or create an account to finish booking.</p>
     </form>
   </LagoonPage>
 </template>

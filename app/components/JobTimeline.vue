@@ -12,13 +12,13 @@ const state = (i: number) => (props.steps[i]!.skipped ? 'skipped' : i < props.cu
 </script>
 
 <template>
-  <section class="mt-8 rounded-3xl bg-white p-5 shadow-sm sm:p-7" aria-label="Progress">
+  <section class="job-progress" aria-label="Progress">
     <!-- Quick glance: icons on a line that fills up to the current step. -->
-    <div class="flex items-center justify-between text-sm">
+    <div class="flex flex-wrap items-center justify-between gap-2">
       <p class="font-semibold text-night">Step {{ current + 1 }} of {{ steps.length }}</p>
       <p class="text-ink-soft">{{ steps[current]?.title }}</p>
     </div>
-    <div class="relative mt-4" aria-hidden="true">
+    <div class="timeline-strip relative mt-4" aria-hidden="true">
       <div class="absolute inset-x-4 top-1/2 h-1 -translate-y-1/2 rounded-full bg-line" />
       <div class="absolute left-4 top-1/2 h-1 -translate-y-1/2 rounded-full bg-deep transition-[width] duration-500" :style="{ width: `calc((100% - 2rem) * ${percent / 100})` }" />
       <ol class="relative flex justify-between">
@@ -29,7 +29,7 @@ const state = (i: number) => (props.steps[i]!.skipped ? 'skipped' : i < props.cu
               'bg-deep text-white': state(i) === 'done',
               'bg-sun text-night ring-4 ring-soft/30': state(i) === 'now',
               'border border-line bg-white text-ink-soft': state(i) === 'later',
-              'border border-dashed border-line bg-white text-ink-soft/60': state(i) === 'skipped'
+              'border border-dashed border-line bg-white text-ink-soft': state(i) === 'skipped'
             }"
           ><Icon :name="state(i) === 'done' ? 'check' : s.icon" :size="16" /></span>
         </li>

@@ -8,16 +8,16 @@ usePageSeo('Our services', 'Laundry and carpet wash, M-Pesa and banking agent se
   <div>
     <section class="hero">
       <div class="wrap py-12 sm:py-16">
-        <h1 class="mt-2 max-w-3xl text-4xl sm:text-5xl">Four lines of work, one friendly team</h1>
-        <p class="mt-4 max-w-2xl text-lg text-ink-soft">Pick the service you need. Each page explains what we offer and how it works, and you can ask for a price at any time.</p>
+        <h1 class="mt-2 max-w-3xl text-4xl sm:text-5xl">How can we help?</h1>
+        <p class="mt-4 max-w-2xl text-lg text-ink-soft">Choose a service to see how it works and what to bring.</p>
         <div class="mt-6 flex flex-wrap gap-2">
-          <a v-for="s in SERVICES" :key="s.slug" :href="`#${s.slug}`" class="rounded-full border border-line bg-white px-4 py-2 font-semibold text-deep hover:border-soft">{{ s.short }}</a>
+          <a v-for="s in SERVICES" :key="s.slug" :href="`#${s.slug}`" :data-service="s.slug" class="service-chip"><Icon :name="s.icon" :size="21" />{{ s.short }}</a>
         </div>
       </div>
     </section>
 
-    <section class="wrap space-y-16 py-14 sm:space-y-24 sm:py-20">
-      <article v-for="(s, i) in SERVICES" :id="s.slug" :key="s.slug" class="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
+    <section class="wrap service-index">
+      <article v-for="(s, i) in SERVICES" :id="s.slug" :data-service="s.slug" :key="s.slug" class="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
         <div class="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-xl shadow-deep/10" :class="i % 2 ? 'lg:order-2' : ''">
           <Photo :name="s.photo" sizes="(min-width: 1024px) 50vw, 100vw" />
         </div>

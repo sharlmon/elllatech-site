@@ -32,6 +32,12 @@ const destination = computed(() => {
   return ''
 })
 
+const handover = computed(() => {
+  if (destination.value !== 'carpet wash') return ''
+  const method = new URLSearchParams(next.value.split('?')[1]).get('handover')
+  return method === 'dropoff' ? 'Counter drop-off' : method === 'pickup' ? 'Home pick-up' : ''
+})
+
 async function arrive() {
   if (next.value) await navigateTo(next.value)
 }
@@ -123,16 +129,19 @@ const date = (t: number) => new Date(t).toLocaleDateString('en-KE', { day: 'nume
 </script>
 
 <template>
-  <LagoonPage eyebrow="Your account" icon="user">
+  <LagoonPage eyebrow="Your account" icon="user" :service="destination === 'device repair' || destination === 'shop order' ? 'ict' : 'laundry'">
     <template #intro>
       <template v-if="customer.user.value">
         <h1>Hello, <em>{{ customer.user.value.name.split(' ')[0] }}</em></h1>
         <p>{{ customer.user.value.email }}</p>
       </template>
       <template v-else>
-        <h1>{{ mode === 'signup' ? 'Make an account' : mode === 'forgot' ? 'Reset your password' : 'Sign in' }}</h1>
+        <h1>{{ mode === 'signup' ? 'Create an account' : mode === 'forgot' ? 'Reset your password' : 'Sign in' }}</h1>
         <p v-if="mode === 'forgot'">Enter your email to request a reset link.</p>
-        <p v-else-if="destination">Continue with your {{ destination }}. Your account keeps your bookings and orders together.</p>
+        <p v-else-if="destination" class="booking-context">
+          <Icon :name="handover ? 'rug' : 'arrow-right'" :size="22" />
+          <span>Continue your {{ destination }}<strong v-if="handover">{{ handover }}</strong></span>
+        </p>
         <p v-else>Manage your bookings, repair quotes and shop orders in one place.</p>
       </template>
     </template>
@@ -197,7 +206,7 @@ const date = (t: number) => new Date(t).toLocaleDateString('en-KE', { day: 'nume
         </div>
 
         <p v-if="!(destination && mode === 'signup')" class="mt-5 text-center text-ink-soft">
-          <template v-if="mode === 'signin'">New here? <button type="button" class="font-semibold text-deep underline" @click="mode = 'signup'; error = ''">Make an account</button><br />
+          <template v-if="mode === 'signin'">New here? <button type="button" class="font-semibold text-deep underline" @click="mode = 'signup'; error = ''">Create an account</button><br />
             <button type="button" class="mt-2 font-semibold text-deep underline" @click="mode = 'forgot'; error = ''">Forgot your password?</button></template>
           <template v-else>Already have an account? <button type="button" class="font-semibold text-deep underline" @click="mode = 'signin'; error = ''; notice = ''">Sign in</button></template>
         </p>

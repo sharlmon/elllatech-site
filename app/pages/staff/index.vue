@@ -87,7 +87,7 @@ const METHOD_TEXT: Record<string, string> = { mpesa_prompt: 'M-Pesa prompts', mp
 
     <template v-if="t">
       <!-- Headline figures -->
-      <ul class="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <ul class="staff-figures mt-5 grid gap-3">
         <li v-for="h in headline" :key="h.label">
           <component :is="h.to ? NuxtLink : 'div'" :to="h.to || undefined" class="kpi flex h-full flex-col gap-2 !p-4 transition sm:!p-5" :class="[h.to ? 'hover:border-deep' : '', h.warn ? '!border-amber-300 !bg-amber-50' : '']">
             <span class="flex items-center justify-between gap-2">
@@ -100,8 +100,8 @@ const METHOD_TEXT: Record<string, string> = { mpesa_prompt: 'M-Pesa prompts', mp
         </li>
       </ul>
 
-      <div class="grid gap-x-6 lg:grid-cols-2">
-      <div v-for="g in groups" :key="g.title" class="mt-6">
+      <div class="grid gap-x-5 xl:grid-cols-3">
+      <div v-for="g in groups" :key="g.title" class="staff-group mt-6">
         <h2 class="flex items-center gap-2 text-lg"><Icon :name="g.icon" :size="20" class="text-deep" /> {{ g.title }}</h2>
         <ul class="mt-2 overflow-hidden rounded-3xl bg-white ring-1 ring-line">
           <li v-for="(r, i) in g.rows" :key="r.label" :class="i > 0 ? 'border-t border-line' : ''">
