@@ -156,19 +156,59 @@ Until a price is set, the booking form takes bookings without showing an estimat
 
 ## 7. Backups
 
-Nightly copy, kept for 30 days, then copied off the server (another machine or cloud storage):
+The owner must select an independent SFTP destination, retention period, alert
+mailbox and recovery key custodian. This procedure is inactive until configured.
+Use Node 24 and OpenSSH. Keep the database small enough for several in-memory
+copies and allow temporary disk space for the snapshot and two encrypted copies.
 
-```bash
-# /etc/cron.daily/elllatech-backup
-#!/bin/sh
-set -e
-mkdir -p /var/backups/elllatech && chmod 700 /var/backups/elllatech
-sqlite3 /var/lib/elllatech/elllatech.sqlite ".backup /var/backups/elllatech/$(date +%F).sqlite"
-find /var/backups/elllatech -name '*.sqlite' -mtime +30 -delete
+1. On an isolated recovery machine, generate an RSA key pair. Keep protected
+   copies of the private key offline in two places. Only send the public PEM to
+   the shop host. Check the public key fingerprint through an independent channel.
+2. Install `tools/backup.mjs` alongside the deployment, outside the public directory.
+   Give the backup user read access to the live database and WAL files. Use a
+   dedicated SSH identity and pinned host key for an alias such as `shop-backup`.
+   Restrict it to an SFTP inbox on another machine. Configure independent immutable
+   snapshots and expiry on the destination, including cleanup of abandoned .part
+   files. The application host must have no access to remove those snapshots.
+3. Test a manual send and retrieve the resulting .ell file from the destination.
+   Run the restore drill below before scheduling. Verify that failed jobs reach
+   the owner through cron mail and monitor missing daily archives independently.
+
+```sh
+# Offline recovery machine
+umask 077
+openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out private.pem
+openssl pkey -in private.pem -pubout -out public.pem
 ```
 
-Restore once to check it works: stop the service, copy a backup to
-`/var/lib/elllatech/elllatech.sqlite` (owned by `elllatech`), start the service.
+Example backup user's crontab with a working mail relay. Replace the example
+address. The command takes an online SQLite snapshot, checks integrity and
+foreign keys, encrypts with AES-256-GCM and wraps the key with RSA-OAEP-SHA256.
+It reads the remote file back before renaming it. Errors exit nonzero.
+
+```cron
+MAILTO=owner@example.invalid
+15 2 * * * /usr/bin/node --disable-warning=ExperimentalWarning /srv/elllatech/tools/backup.mjs send /var/lib/elllatech/elllatech.sqlite /etc/elllatech/public.pem shop-backup
+```
+
+### Isolated restore drill
+
+Use a clean, access-controlled directory on a disconnected recovery host.
+Verify the archive against the independent storage record. Never overwrite a
+live database or mix in old WAL files. Keep the private key off the web host.
+
+```sh
+node tools/backup.mjs restore downloaded.ell private.pem restored.sqlite
+sqlite3 -readonly restored.sqlite 'PRAGMA integrity_check; PRAGMA foreign_key_check; SELECT count(*) FROM bookings;'
+```
+
+Expect `ok`, no foreign key violations and the expected booking count. Compare
+recent references and payment totals against a known closing summary. Confirm
+tracking and staff views in an isolated app copy with outbound access disabled.
+Record archive date, recovery time and result, then securely dispose of the
+drill data. Repeat after schema or key changes. For a local rehearsal replace
+`send` with `snapshot` and the host alias with a new archive filename.
+The automated test uses made-up data and covers WAL recovery and tampering.
 
 ## Updating
 

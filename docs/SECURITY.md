@@ -119,8 +119,9 @@ Keep this file current when a decision changes.
 
 ## Open items (most important first)
 
-1. **Backups.** Nothing is backed up yet. Before real bookings: a nightly `sqlite3 .backup` copy
-   off the server, and one test restore. See `docs/DEPLOY.md`.
+1. **Backups.** Before real bookings, configure the encrypted nightly transfer,
+   alerting and remote expiry. Verify a restore from off-server storage and record
+   the result. The local test does not prove that production is backed up. See `docs/DEPLOY.md`.
 2. **Privacy notice and retention.** `/privacy/` must say what the booking form collects, why, for
    how long and who to ask for deletion (Kenya Data Protection Act). Suggested: delete or anonymise
    finished bookings after 12 months. Not built yet.
