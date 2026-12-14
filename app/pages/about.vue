@@ -3,7 +3,7 @@ import { SERVICES } from '~/data/services'
 
 const base = useRuntimeConfig().app.baseURL
 
-usePageSeo('About us', 'ELLLATECH HORIZON LIMITED brings everyday services and digital work under one name: laundry and carpet wash, fintech services, ICT accessories and repair, and digital solutions.')
+usePageSeo('About us', 'ELLLATECH HORIZON LIMITED brings everyday services and digital work under one name: carpet wash, fintech services, ICT accessories and repair, and digital solutions.')
 
 const values = [
   { title: 'Plain', text: 'Short sentences, no jargon. We say what we do and what it costs.' },

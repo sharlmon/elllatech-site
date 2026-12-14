@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { SERVICES } from '~/data/services'
 
-usePageSeo('How pricing works', 'How ELLLATECH prices its work: you always get a clear price before we start. What affects the price of laundry, fintech services, ICT repairs and digital solutions.')
+usePageSeo('How pricing works', 'How ELLLATECH prices its work: you always get a clear price before we start. What affects the price of a carpet wash, fintech services, ICT repairs and digital solutions.')
 
 // What moves the price, for each service. No amounts are stated here on purpose.
 const factors: Record<string, string[]> = {
-  laundry: ['What the item is: carpet, rug, bedding or everyday laundry', 'The size of the item, or how much there is', 'How heavily soiled it is and whether there are stains'],
+  carpet: ['What it is: a carpet or a rug, and what it is made of', 'How big it is, and how many you have', 'How heavily soiled it is and whether there are stains'],
   fintech: ['Which service you need', 'Any charges that apply to that service are set by the provider; we tell you what applies before you confirm'],
   ict: ['What the item is and what is wrong with it', 'Whether parts are needed, and which', 'For accessories: the product you choose'],
   digital: ['What you want to build and how many pages or features it needs', 'Whether you already have text, photos and a logo', 'How quickly you need it']

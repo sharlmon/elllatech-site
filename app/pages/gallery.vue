@@ -1,35 +1,33 @@
 <script setup lang="ts">
 import type { PhotoName } from '~/data/photos'
 
-usePageSeo('Gallery', 'Pictures of the kinds of work ELLLATECH does: laundry, mobile money, ICT repair and digital solutions.')
+usePageSeo('Gallery', 'Pictures of the kinds of work ELLLATECH does: carpet washing, mobile money, ICT repair and digital solutions.')
 
-type Group = 'laundry' | 'fintech' | 'ict' | 'digital' | 'people'
+type Group = 'carpet' | 'fintech' | 'ict' | 'digital' | 'people'
 const filters: { key: Group | 'all'; label: string }[] = [
   { key: 'all', label: 'All' },
-  { key: 'laundry', label: 'Laundry' },
+  { key: 'carpet', label: 'Carpet wash' },
   { key: 'fintech', label: 'Fintech' },
   { key: 'ict', label: 'ICT and repair' },
   { key: 'digital', label: 'Digital' },
   { key: 'people', label: 'People' }
 ]
 const shots: { name: PhotoName; group: Group }[] = [
-  { name: 'laundry-4', group: 'laundry' },
+  { name: 'carpet-1', group: 'carpet' },
   { name: 'fintech-3', group: 'fintech' },
   { name: 'ict-3', group: 'ict' },
   { name: 'digital-3', group: 'digital' },
   { name: 'team-1', group: 'people' },
-  { name: 'laundry-1', group: 'laundry' },
   { name: 'fintech-4', group: 'fintech' },
   { name: 'ict-1', group: 'ict' },
   { name: 'digital-4', group: 'digital' },
   { name: 'people-1', group: 'people' },
-  { name: 'laundry-5', group: 'laundry' },
   { name: 'step-message-2', group: 'people' },
   { name: 'ict-2', group: 'ict' },
   { name: 'digital-1', group: 'digital' },
   { name: 'notes-2', group: 'people' },
-  { name: 'step-deliver', group: 'laundry' },
-  { name: 'home-1', group: 'laundry' },
+  { name: 'home-1', group: 'carpet' },
+  { name: 'carpet-2', group: 'carpet' },
   { name: 'digital-2', group: 'digital' }
 ]
 const active = ref<Group | 'all'>('all')
@@ -41,7 +39,7 @@ const shown = computed(() => (active.value === 'all' ? shots : shots.filter(s =>
     <section class="hero">
       <div class="wrap py-12 sm:py-16">
         <h1 class="mt-2 max-w-3xl text-4xl sm:text-5xl">The kinds of work we do</h1>
-        <p class="mt-4 max-w-2xl text-lg text-ink-soft">These are stock photographs that illustrate our services. Photos of our own work and team will appear here.</p>
+        <p class="mt-4 max-w-2xl text-lg text-ink-soft">These are stock photographs and illustrations of our services. Photos of our own work and team will appear here.</p>
       </div>
     </section>
 

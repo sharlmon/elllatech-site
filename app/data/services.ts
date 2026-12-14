@@ -3,7 +3,7 @@
 
 import type { PhotoName } from './photos'
 
-export type IconName = 'laundry' | 'fintech' | 'ict' | 'digital'
+export type IconName = 'carpet' | 'fintech' | 'ict' | 'digital'
 
 export interface Service {
   slug: string
@@ -31,27 +31,27 @@ export interface Service {
 
 export const SERVICES: Service[] = [
   {
-    slug: 'laundry',
-    name: 'Laundry and carpet wash',
-    short: 'Laundry',
-    summary: 'Automatic carpet wash and general laundry.',
-    icon: 'laundry',
-    photo: 'laundry-4',
-    photo2: 'laundry-5',
-    photo3: 'home-1',
+    slug: 'carpet',
+    name: 'Carpet wash',
+    short: 'Carpet wash',
+    summary: 'Automatic washing for carpets and rugs.',
+    icon: 'carpet',
+    photo: 'carpet-1',
+    photo2: 'home-1',
+    photo3: 'carpet-2',
     tile: 'tl',
-    intro: 'Clean carpets and fresh laundry, done with automatic machines, so you can get on with your day.',
-    offers: ['Automatic carpet washing', 'General laundry', 'Quotes by message, with no obligation'],
+    intro: 'Clean carpets and rugs, washed with automatic machines, so you can get on with your day.',
+    offers: ['Automatic carpet washing', 'Rugs of different sizes', 'Quotes by message, with no obligation'],
     steps: [
-      { title: 'Tell us what you have', text: 'Send us a message with the items and roughly how many or how big.' },
+      { title: 'Tell us what you have', text: 'Send us a message with how many carpets you have and roughly how big.' },
       { title: 'We confirm the price', text: 'We reply with a clear price and when it can be ready.' },
       { title: 'We get it done', text: 'We wash, and let you know when it is ready.' }
     ],
     faq: [
-      { question: 'How much does carpet wash or laundry cost?', answer: 'The price depends on the item and its size. Send us a message and we will give you a price before we start.' },
+      { question: 'How much does a carpet wash cost?', answer: 'The price depends on the carpet and its size. Send us a message and we will give you a price before we start.' },
       { question: 'How do I book?', answer: 'Message us on WhatsApp or call us. We will confirm the details with you.' }
     ],
-    message: 'Hello ELLLATECH, I would like a quote for laundry or carpet wash.'
+    message: 'Hello ELLLATECH, I would like a quote for a carpet wash.'
   },
   {
     slug: 'fintech',

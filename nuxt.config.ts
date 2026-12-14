@@ -85,14 +85,19 @@ export default defineNuxtConfig({
     '/track/**': { ssr: false, headers: { 'x-robots-tag': 'noindex' } },
     '/staff/**': { ssr: false, headers: { 'x-robots-tag': 'noindex' } },
     // The Kiswahili page was removed; old links land on the home page.
-    '/sw/': { redirect: baseURL }
+    '/sw/': { redirect: baseURL },
+    // Only carpets are washed. Old laundry links land on the carpet wash pages.
+    '/services/laundry/': { redirect: baseURL + 'services/carpet/' },
+    '/services/laundry/carpet-wash/': { redirect: baseURL + 'services/carpet/carpet-wash/' },
+    '/services/laundry/everyday-laundry/': { redirect: baseURL + 'services/carpet/' },
+    '/guides/reading-care-labels/': { redirect: baseURL + 'guides/looking-after-your-carpets/' }
   },
   nitro: {
     // Scripts and styles are squeezed once at build time and sent that way.
     compressPublicAssets: { gzip: true, brotli: true },
     prerender: {
       crawlLinks: !bookingServer,
-      routes: bookingServer ? [] : ['/', '/karibu', '/posters', '/book/carpet', '/book/repair', '/shop', '/track', '/services', '/for-business', '/how-it-works', '/about', '/contact', '/quote', '/faq', '/privacy', '/credits', '/pricing', '/guides', '/glossary', '/checklists', '/sw', '/help-me-choose', '/search', '/site-map', '/gallery', '/work-with-us', '/sitemap.xml', '/robots.txt'],
+      routes: bookingServer ? [] : ['/', '/karibu', '/posters', '/book/carpet', '/book/repair', '/shop', '/track', '/services', '/for-business', '/how-it-works', '/about', '/contact', '/quote', '/faq', '/privacy', '/credits', '/pricing', '/guides', '/glossary', '/checklists', '/sw', '/help-me-choose', '/search', '/site-map', '/gallery', '/work-with-us', '/services/laundry', '/services/laundry/carpet-wash', '/services/laundry/everyday-laundry', '/guides/reading-care-labels', '/sitemap.xml', '/robots.txt'],
       failOnError: true
     }
   },

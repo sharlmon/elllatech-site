@@ -10,7 +10,7 @@ const entries = Object.entries(PHOTOS) as [PhotoName, (typeof PHOTOS)[PhotoName]
     <section class="hero">
       <div class="wrap py-12 sm:py-16">
         <h1 class="mt-2 text-4xl sm:text-5xl">Image and video credits</h1>
-        <p class="mt-4 max-w-2xl text-lg text-ink-soft">The photographs listed below are free to use under the Unsplash licence. We credit the photographers here with thanks. The logo is ELLLATECH's own. Some photos have been cropped or lightly edited.</p>
+        <p class="mt-4 max-w-2xl text-lg text-ink-soft">The photographs listed below are free to use under the Unsplash licence, apart from the carpet-washing pictures, which were generated for ELLLATECH. We credit the photographers here with thanks. The logo is ELLLATECH's own. Some photos have been cropped or lightly edited.</p>
       </div>
     </section>
 
@@ -25,7 +25,7 @@ const entries = Object.entries(PHOTOS) as [PhotoName, (typeof PHOTOS)[PhotoName]
           <GalleryPhoto :name="name" cropped />
           <div class="p-4">
             <p class="font-bold text-night">{{ p.credit }}</p>
-            <a :href="p.source" target="_blank" rel="noopener" class="text-deep underline">View on Unsplash</a>
+            <a v-if="p.source" :href="p.source" target="_blank" rel="noopener" class="text-deep underline">View on Unsplash</a>
           </div>
         </li>
       </ul>

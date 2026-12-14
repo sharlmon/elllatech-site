@@ -27,7 +27,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <LagoonPage eyebrow="Private tracking" icon="box" :service="tracked?.kind === 'repair' || tracked?.kind === 'order' ? 'ict' : 'laundry'">
+  <LagoonPage eyebrow="Private tracking" icon="box" :service="tracked?.kind === 'repair' || tracked?.kind === 'order' ? 'ict' : 'carpet'">
     <template #intro>
       <h1>Job <em>progress</em></h1>
       <p>Keep this link private. Anyone with the link can see the job and respond to a repair quote.</p>

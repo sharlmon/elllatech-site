@@ -2,7 +2,7 @@
 import { SERVICES } from '~/data/services'
 
 const contact = useContact()
-usePageSeo('Contact', 'Contact ELLLATECH Horizon Limited about laundry and carpet wash, fintech services, ICT accessories and repair, or digital solutions.')
+usePageSeo('Contact', 'Contact ELLLATECH Horizon Limited about carpet wash, fintech services, ICT accessories and repair, or digital solutions.')
 </script>
 
 <template>

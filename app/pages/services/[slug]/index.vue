@@ -33,7 +33,7 @@ useJsonLd('service', {
           <h1 class="mt-5 text-4xl sm:text-5xl">{{ service.name }}</h1>
           <p class="mt-4 max-w-xl text-lg text-ink-soft">{{ service.intro }}</p>
           <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-            <NuxtLink v-if="service.slug === 'laundry'" to="/book/" class="btn btn-primary">Book a carpet wash <Icon name="arrow" :size="18" /></NuxtLink>
+            <NuxtLink v-if="service.slug === 'carpet'" to="/book/" class="btn btn-primary">Book a carpet wash <Icon name="arrow" :size="18" /></NuxtLink>
             <NuxtLink v-else-if="service.slug === 'ict'" no-prefetch to="/book/repair/" class="btn btn-primary">Book a repair <Icon name="arrow" :size="18" /></NuxtLink>
             <NuxtLink v-else-if="service.slug === 'fintech'" to="/contact/" class="btn btn-primary">Visit the counter <Icon name="pin" :size="19" /></NuxtLink>
             <NuxtLink v-else :to="`/quote/?service=${service.slug}`" class="btn btn-primary">Get a quote <Icon name="arrow" :size="18" /></NuxtLink>
@@ -55,7 +55,7 @@ useJsonLd('service', {
 
     <!-- Detail pages -->
     <section class="wrap pt-14 sm:pt-20">
-      <h2 class="mt-2 text-3xl sm:text-4xl">Two ways we can help</h2>
+      <h2 class="mt-2 text-3xl sm:text-4xl">How we can help</h2>
       <div class="mt-8 grid gap-6 md:grid-cols-2">
         <NuxtLink v-for="(o, i) in offerings" :key="o.slug" :to="`/services/${service.slug}/${o.slug}/`" class="card group grid overflow-hidden transition hover:border-soft active:scale-[0.99] sm:grid-cols-[0.9fr_1.1fr]">
           <div class="aspect-[16/10] overflow-hidden sm:aspect-auto sm:min-h-52"><Photo :name="o.photo" sizes="(min-width: 768px) 25vw, 100vw"  /></div>

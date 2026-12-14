@@ -24,7 +24,7 @@ function restart() {
   choice.value = null
 }
 const needs: Record<string, string> = {
-  laundry: 'Something needs washing',
+  carpet: 'A carpet needs washing',
   fintech: 'I need a money service',
   ict: 'A device or accessory',
   digital: 'Help with my business online'

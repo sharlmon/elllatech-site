@@ -4,12 +4,12 @@ import { GUIDES } from '~/data/guides'
 
 usePageSeo(
   'ELLLATECH Horizon Limited',
-  'Laundry and carpet wash, M-Pesa and banking agent services, ICT accessories and repair, and digital solutions for businesses. One name, four services.'
+  'Carpet wash, M-Pesa and banking agent services, ICT accessories and repair, and digital solutions for businesses. One name, four services.'
 )
 
 const faq = [
   { question: 'How do I get a price?', answer: 'Send us a message or call. Tell us which service you need and what it involves, and we will reply with a clear price before any work begins.' },
-  { question: 'Which services do you offer?', answer: 'Four: laundry and carpet wash, fintech services (M-Pesa and mobile banking agent), ICT accessories and repair, and digital solutions for other businesses.' },
+  { question: 'Which services do you offer?', answer: 'Four: carpet wash, fintech services (M-Pesa and mobile banking agent), ICT accessories and repair, and digital solutions for other businesses.' },
   { question: 'Do you work with businesses as well as individuals?', answer: 'Yes. Our digital solutions are built for businesses, and our other services are open to everyone.' },
   { question: 'Will you ever ask for my PIN?', answer: 'No. Never share your M-Pesa or bank PIN with anyone, including us.' }
 ]
@@ -25,7 +25,7 @@ const business = [
 const steps = [
   { title: 'Message us', text: 'Tell us which service you need and what it involves.', photo: 'step-message-2' as const },
   { title: 'We confirm', text: 'You get the details and a clear price before we start.', photo: 'fintech-4' as const },
-  { title: 'We deliver', text: 'We do the work and let you know when it is done.', photo: 'step-deliver' as const }
+  { title: 'We deliver', text: 'We do the work and let you know when it is done.', photo: 'carpet-1' as const }
 ]
 const online = useRuntimeConfig().public.bookingApi
 </script>

@@ -4,7 +4,7 @@ usePageSeo('Work with us', 'Partner or work with ELLLATECH Horizon Limited in Ke
 
 const ways = [
   { icon: 'digital', title: 'Business partners', text: 'You run a business and see a way we could work together, in any of our four lines of work.' },
-  { icon: 'ict', title: 'Suppliers', text: 'You supply ICT accessories, laundry materials or other things we use.' },
+  { icon: 'ict', title: 'Suppliers', text: 'You supply ICT accessories, carpet cleaning supplies or other things we use.' },
   { icon: 'check', title: 'People who want to join', text: 'We do not list openings here yet. If you would like to work with us, you are welcome to introduce yourself.' }
 ]
 const include = ['Your name and how to reach you', 'What you do, or what you would like to do with us', 'Where you are based', 'Anything we should know, in a few short lines']

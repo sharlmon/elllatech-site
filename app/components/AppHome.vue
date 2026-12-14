@@ -3,7 +3,7 @@ defineProps<{ qr?: boolean }>()
 const online = useRuntimeConfig().public.bookingApi
 const contact = useContact()
 const services = [
-  { icon: 'laundry', service: 'laundry', title: 'Laundry', text: 'Bring clothes to the counter', to: '/services/laundry/' },
+  { icon: 'carpet', service: 'carpet', title: 'Carpet wash', text: 'Carpets and rugs, washed', to: '/services/carpet/' },
   { icon: 'wrench', service: 'ict', title: 'Device repair', text: 'Phones, tablets & laptops', to: '/book/repair/' },
   { icon: 'bag', service: 'ict', title: 'Accessories shop', text: 'Phone & computer accessories', to: '/shop/' },
   { icon: 'bank', service: 'fintech', title: 'M-Pesa & banking', text: 'Agent services at the counter', to: '/services/fintech/' },

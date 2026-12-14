@@ -2,7 +2,7 @@
 
 Static company website (Nuxt 4, Tailwind 4) in the blue and white brand, with the owners' logo
 (`~/Desktop/ELLLATECH-detailed.svg`; `pnpm brand` remakes the web logo files and icons from it). Pages: home, services overview and one page for each of the four services
-(`/services/laundry/`, `/fintech/`, `/ict/`, `/digital/`), for business, how it works, quote, questions,
+(`/services/carpet/`, `/fintech/`, `/ict/`, `/digital/`), for business, how it works, quote, questions,
 two detail pages under each service (`app/data/offerings.ts`), pricing,
 guides (`app/data/guides.ts`), glossary, site map, gallery, work with us, about, contact, privacy and photo
 credits.

@@ -25,5 +25,5 @@ export const HUB_CHOICES = [
   { key: 'pay', icon: 'fintech', title: 'M-Pesa and banking', text: 'Agent services at our counter.', to: '/services/fintech/' },
   { key: 'shop', icon: 'bag', title: 'Phone and computer accessories', text: 'Phone covers and other accessories.', to: '/services/ict/accessories/' },
   { key: 'repair', icon: 'wrench', title: 'Phone repairs', text: 'Book a repair online and follow it step by step.', to: '/book/repair/' },
-  { key: 'wash', icon: 'carpet', title: 'Carpet wash and laundry', text: 'Book a carpet wash online, or ask about laundry.', to: '/book/carpet/' }
+  { key: 'wash', icon: 'carpet', title: 'Carpet wash', text: 'Book a carpet or rug wash online.', to: '/book/carpet/' }
 ] as const

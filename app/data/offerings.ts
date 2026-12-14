@@ -3,7 +3,7 @@
 import type { PhotoName } from './photos'
 
 export interface Offering {
-  service: 'laundry' | 'fintech' | 'ict' | 'digital'
+  service: 'carpet' | 'fintech' | 'ict' | 'digital'
   slug: string
   title: string
   summary: string
@@ -17,33 +17,18 @@ export interface Offering {
 
 export const OFFERINGS: Offering[] = [
   {
-    service: 'laundry',
+    service: 'carpet',
     slug: 'carpet-wash',
     title: 'Carpet and rug wash',
     summary: 'Automatic carpet washing for carpets and rugs.',
     intro: 'Carpets collect dust and spills that vacuuming cannot reach. A proper wash helps them look and smell fresh again.',
-    photo: 'home-1',
+    photo: 'carpet-1',
     includes: ['Automatic carpet washing', 'Rugs of different sizes: ask us about yours', 'A clear price before we start'],
     tellUs: ['How many carpets or rugs, and roughly how big each is', 'What they are made of, if you know', 'Any stains, smells or damage we should know about'],
     goodToKnow: ['Some materials, such as silk, wool or hand-knotted rugs, need special care. Tell us first.', 'A washed carpet should be fully dry before furniture goes back on it.', 'Very old or damaged items may not come out like new. We will say so honestly.'],
     faq: [
       { question: 'Can every stain be removed?', answer: 'Not always. It depends on what caused it, the material and how long it has been there. We will tell you what to expect.' },
       { question: 'How do I get a price?', answer: 'Send us the number and rough size of your carpets and we will give you a price before we start.' }
-    ]
-  },
-  {
-    service: 'laundry',
-    slug: 'everyday-laundry',
-    title: 'Everyday laundry',
-    summary: 'General laundry, so you get your time back.',
-    intro: 'Washing takes time that busy homes and businesses would rather spend elsewhere. Hand it to us.',
-    photo: 'laundry-1',
-    includes: ['General laundry', 'Washing with automatic machines', 'A clear price before we start'],
-    tellUs: ['Roughly how much laundry you have', 'Any items that need special handling', 'Anything you want washed separately'],
-    goodToKnow: ['Empty pockets before you hand items over.', 'Check care labels on delicate items and tell us about them.', 'Keep valuables and documents out of your laundry.'],
-    faq: [
-      { question: 'Should I sort my laundry first?', answer: 'It helps. Keep strong colours away from whites, and tell us about anything delicate.' },
-      { question: 'How is the price worked out?', answer: 'It depends on how much there is and what the items are. We confirm the price before we start.' }
     ]
   },
   {

@@ -6,7 +6,7 @@ usePageSeo('How it works', 'How ELLLATECH works: message us, get a clear price, 
 const general = [
   { title: 'Message us', text: 'Tell us which service you need and what it involves. The quote page can write the message for you.', photo: 'step-message-2' as const },
   { title: 'We confirm', text: 'You get the details and a clear price before we start. You decide whether to go ahead.', photo: 'fintech-4' as const },
-  { title: 'We deliver', text: 'We do the work and let you know when it is done. If something is not right, tell us and we will put it right.', photo: 'step-deliver' as const }
+  { title: 'We deliver', text: 'We do the work and let you know when it is done. If something is not right, tell us and we will put it right.', photo: 'carpet-1' as const }
 ]
 </script>
 

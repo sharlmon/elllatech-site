@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { SERVICES } from '~/data/services'
 
-usePageSeo('Our services', 'Laundry and carpet wash, M-Pesa and banking agent services, ICT accessories and repair, and digital solutions for businesses. See what ELLLATECH offers.')
+usePageSeo('Our services', 'Carpet wash, M-Pesa and banking agent services, ICT accessories and repair, and digital solutions for businesses. See what ELLLATECH offers.')
 </script>
 
 <template>

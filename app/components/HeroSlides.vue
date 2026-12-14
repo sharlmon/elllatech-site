@@ -4,7 +4,7 @@
 import type { PhotoName } from '~/data/photos'
 
 const slides: { label: string; title: string; text: string; photo: PhotoName; to: string; action: string }[] = [
-  { label: 'Carpet wash and laundry', title: 'Clean carpets, picked up and brought back.', text: 'Book a carpet wash in a minute, see the price up front and follow it until it is home again.', photo: 'laundry-4', to: '/book/carpet/', action: 'Book a carpet wash' },
+  { label: 'Carpet wash', title: 'Clean carpets, picked up and brought back.', text: 'Book a carpet wash in a minute, see the price up front and follow it until it is home again.', photo: 'carpet-1', to: '/book/carpet/', action: 'Book a carpet wash' },
   { label: 'Phone repairs and accessories', title: 'Your phone fixed, with the price agreed first.', text: 'Book a repair, approve the quote on your phone, and order chargers, cables and covers to collect.', photo: 'ict-3', to: '/book/repair/', action: 'Book a repair' },
   { label: 'M-Pesa and banking', title: 'M-Pesa and bank agent, at our counter.', text: 'M-Pesa deposits and withdrawals, and banking agent services, with friendly help if you are not sure how something works.', photo: 'fintech-3', to: '/services/fintech/', action: 'See agent services' },
   { label: 'For businesses', title: 'Move your business online, step by step.', text: 'Websites, simple business tools and moving paper work to digital, explained in plain language.', photo: 'digital-2', to: '/for-business/', action: 'See how we help' }

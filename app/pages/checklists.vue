@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { SERVICES } from '~/data/services'
 
-usePageSeo('Checklists', 'Simple printable checklists: before you hand in laundry, use a mobile money agent, bring in a device for repair, or plan a website.')
+usePageSeo('Checklists', 'Simple printable checklists: before you hand in a carpet, use a mobile money agent, bring in a device for repair, or plan a website.')
 
 // Ticks stay on this device only, and are gone when the page is closed.
 const lists: { service: string; title: string; items: string[] }[] = [
-  { service: 'laundry', title: 'Before you hand in laundry or a carpet', items: ['Empty every pocket', 'Take out valuables and documents', 'Check care labels on delicate items', 'Note any stains or damage', 'Count the items, or note roughly how many'] },
+  { service: 'carpet', title: 'Before you hand in a carpet', items: ['Check under and inside it for small items', 'Check the care label on delicate rugs', 'Note any stains or damage', 'Count the carpets and note roughly how big each is'] },
   { service: 'fintech', title: 'At a mobile money or banking agent', items: ['Bring your phone and the identification required', 'Know the amount before you start', 'Enter your PIN yourself and keep it secret', 'Read the confirmation before you leave', 'Count your cash at the counter'] },
   { service: 'ict', title: 'Before a device repair', items: ['Back up your files if the device still turns on', 'Write down what is wrong and when it started', 'Bring the charger if power is the problem', 'Remove memory cards you want to keep', 'Ask for the likely cost before work starts'] },
   { service: 'digital', title: 'Before planning a website', items: ['Decide the one thing the site should achieve', 'Gather your contact details', 'Collect a few good photos', 'Write short descriptions of what you offer', 'Decide who will keep it up to date'] }

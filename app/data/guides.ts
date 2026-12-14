@@ -15,7 +15,7 @@ export interface Guide {
   title: string
   summary: string
   /** The service this guide belongs to, for the "need help?" box. */
-  service: 'laundry' | 'fintech' | 'ict' | 'digital'
+  service: 'carpet' | 'fintech' | 'ict' | 'digital'
   photo: PhotoName
   minutes: number
   published: string
@@ -28,8 +28,8 @@ export const GUIDES: Guide[] = [
     slug: 'looking-after-your-carpets',
     title: 'Looking after your carpets between washes',
     summary: 'Simple habits that keep carpets and rugs fresh for longer, and how to tell when it is time for a proper wash.',
-    service: 'laundry',
-    photo: 'home-1',
+    service: 'carpet',
+    photo: 'carpet-1',
     minutes: 3,
     published: '2026-12-02',
     intro: 'A carpet works hard: it catches dust, spills and muddy shoes every day. A few simple habits make a big difference to how long it stays fresh.',
@@ -152,23 +152,6 @@ export const GUIDES: Guide[] = [
         heading: 'Start small and keep it fresh',
         text: ['A handful of clear pages is better than a big site that is out of date. Update your prices, hours and photos when they change.']
       }
-    ]
-  },
-  {
-    slug: 'reading-care-labels',
-    title: 'How to read a care label',
-    summary: 'What the symbols on your clothes and fabrics mean, so you do not shrink or damage them.',
-    service: 'laundry',
-    photo: 'laundry-2',
-    minutes: 3,
-    published: '2026-12-02',
-    intro: 'The small symbols on a label tell you how a fabric wants to be treated. Once you know the five basic shapes, most labels make sense.',
-    sections: [
-      { heading: 'The tub: washing', text: ['A tub of water is about washing. A number inside is the highest temperature in degrees Celsius. A hand in the tub means wash by hand, and lines under the tub mean use a gentler cycle.'] },
-      { heading: 'The triangle: bleach', text: ['A triangle is about bleach. An empty triangle means bleach is allowed. A triangle with a cross through it means do not bleach.'] },
-      { heading: 'The square: drying', text: ['A square is about drying. A circle inside the square refers to a tumble dryer. A cross through it means do not tumble dry.'] },
-      { heading: 'The iron and the circle', points: ['An iron shows ironing. More dots mean a hotter iron; a cross means do not iron.', 'A circle on its own is about professional cleaning. A cross through it means do not dry clean.'] },
-      { heading: 'When in doubt', text: ['Wash cooler and gentler, or ask before you wash. It is much easier to wash an item again than to undo shrinking or colour run.'] }
     ]
   },
   {

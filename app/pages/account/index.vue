@@ -129,7 +129,7 @@ const date = (t: number) => new Date(t).toLocaleDateString('en-KE', { day: 'nume
 </script>
 
 <template>
-  <LagoonPage eyebrow="Your account" icon="user" :service="destination === 'device repair' || destination === 'shop order' ? 'ict' : 'laundry'">
+  <LagoonPage eyebrow="Your account" icon="user" :service="destination === 'device repair' || destination === 'shop order' ? 'ict' : 'carpet'">
     <template #intro>
       <template v-if="customer.user.value">
         <h1>Hello, <em>{{ customer.user.value.name.split(' ')[0] }}</em></h1>

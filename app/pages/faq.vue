@@ -5,7 +5,7 @@ usePageSeo('Questions', 'Answers to common questions about ELLLATECH: getting a 
 
 const general = [
   { question: 'How do I get a price?', answer: 'Send us a message or call. Tell us which service you need and what it involves, and we will reply with a clear price before any work begins.' },
-  { question: 'Which services do you offer?', answer: 'Four: laundry and carpet wash, fintech services (M-Pesa and mobile banking agent), ICT accessories and repair, and digital solutions for other businesses.' },
+  { question: 'Which services do you offer?', answer: 'Four: carpet wash, fintech services (M-Pesa and mobile banking agent), ICT accessories and repair, and digital solutions for other businesses.' },
   { question: 'Do you work with businesses as well as individuals?', answer: 'Yes. Our digital solutions are built for businesses, and our other services are open to everyone.' },
   { question: 'Will you ever ask for my PIN?', answer: 'No. Never share your M-Pesa or bank PIN with anyone, including us.' }
 ]
@@ -29,7 +29,7 @@ useJsonLd('faq', faqData(groups.flatMap(g => g.items)))
           </div>
         </div>
         <div class="relative aspect-[16/10] overflow-hidden rounded-[2rem] shadow-xl shadow-deep/15">
-          <Photo name="laundry-3" priority sizes="(min-width: 1024px) 40vw, 100vw" />
+          <Photo name="carpet-2" priority sizes="(min-width: 1024px) 40vw, 100vw" />
         </div>
       </div>
     </section>

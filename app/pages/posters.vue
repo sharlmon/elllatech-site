@@ -33,7 +33,7 @@ useHead({ style: [{ innerHTML: '@page { size: A4 portrait; margin: 0 }' }] })
         <h1 class="mt-[8mm] text-[17mm] !font-extrabold !leading-none">What do you need today?</h1>
 
         <ul class="mt-[8mm] grid w-full grid-cols-2 gap-[4mm] text-left">
-          <li v-for="c in HUB_CHOICES" :key="c.key" :data-service="c.key === 'pay' ? 'fintech' : c.key === 'wash' ? 'laundry' : 'ict'" class="flex items-center gap-[3.5mm] rounded-[5mm] bg-mist p-[4mm]">
+          <li v-for="c in HUB_CHOICES" :key="c.key" :data-service="c.key === 'pay' ? 'fintech' : c.key === 'wash' ? 'carpet' : 'ict'" class="flex items-center gap-[3.5mm] rounded-[5mm] bg-mist p-[4mm]">
             <span class="flex h-[13mm] w-[13mm] shrink-0 items-center justify-center rounded-[3.5mm] bg-deep text-white"><Icon :name="c.icon" :size="34" /></span>
             <span>
               <span class="block text-[5mm] font-extrabold leading-tight text-night">{{ c.title }}</span>
