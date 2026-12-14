@@ -14,10 +14,9 @@ onMounted(() => {
   try { paused.value ||= localStorage.getItem('water') === 'paused' } catch { /* storage blocked */ }
   const el = video.value
   if (!el || !('IntersectionObserver' in window)) return
-  if (!el.canPlayType('video/webm; codecs="vp9"')) {
-    if (!el.canPlayType('video/mp4; codecs="avc1.42001E"')) return
-    format = 'mp4'
-  }
+  // Prefer native H.264 on Safari, including devices with partial VP9 support.
+  if (el.canPlayType('video/mp4; codecs="avc1.42E01F"')) format = 'mp4'
+  else if (!el.canPlayType('video/webm; codecs="vp9"')) return
   const motion = matchMedia('(prefers-reduced-motion: reduce)')
   const transparency = matchMedia('(prefers-reduced-transparency: reduce)')
   const data = matchMedia('(prefers-reduced-data: reduce)')
