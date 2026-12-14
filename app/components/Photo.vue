@@ -14,7 +14,9 @@ const base = useRuntimeConfig().app.baseURL
 const info = computed(() => PHOTOS[props.name])
 const src = computed(() => `${base}photos/${props.name}.webp`)
 const set = (type: string) => `${base}photos/${props.name}-800.${type} 800w, ${base}photos/${props.name}.${type} 1400w`
-const sizes = computed(() => props.sizes ?? '(min-width: 1024px) 50vw, 100vw')
+// Phones are told the picture is narrower than the screen so they take the small file: on a 3x screen the
+// large one is two to three times the download for a difference that is hard to see.
+const sizes = computed(() => props.sizes ?? '(min-width: 1024px) 50vw, 60vw')
 </script>
 
 <template>

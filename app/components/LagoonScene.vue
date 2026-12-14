@@ -27,6 +27,7 @@ onMounted(() => {
   let visible = false
   let generation = 0
   let loaded = document.readyState === 'complete'
+  let judged = false
   function onLoad() { loaded = true; sync() }
   sync = async () => {
     const current = ++generation
@@ -38,6 +39,13 @@ onMounted(() => {
         el.removeAttribute('src')
         el.load()
       }
+    }
+    // On a slow line the video would hold up the next page: if the opening picture took long to arrive,
+    // wait for the visitor to press Play.
+    if (available.value && loaded && !judged) {
+      judged = true
+      const poster = performance.getEntriesByName(new URL(media(cut, 'webp'), location.href).href)[0]
+      if (poster && poster.duration > 3000) paused.value = true
     }
     if (!available.value || !visible || !loaded || document.hidden || paused.value) {
       el.pause()
