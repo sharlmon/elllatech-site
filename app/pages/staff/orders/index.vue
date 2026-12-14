@@ -65,7 +65,7 @@ const total = computed(() => Object.values(counts.value).reduce((a, b) => a + b,
       <Icon name="shield" :size="22" /> {{ review }} {{ review === 1 ? 'order has' : 'orders have' }} money to check
     </button>
 
-    <div class="-mx-5 mt-5 flex gap-2 overflow-x-auto px-5 pb-1">
+    <div class="staff-filters mt-5 flex gap-2 overflow-x-auto pb-2">
       <button type="button" class="shrink-0 rounded-full px-4 py-2 text-sm font-semibold" :class="status === '' ? 'bg-night text-white' : 'bg-mist text-night'" @click="status = ''">All <span class="opacity-70">{{ total }}</span></button>
       <button v-for="t in tabs" :key="t" type="button" class="shrink-0 rounded-full px-4 py-2 text-sm font-semibold" :class="status === t ? 'bg-night text-white' : 'bg-mist text-night'" @click="status = t">
         {{ STAFF_ORDER_STATUS[t] }} <span class="opacity-70">{{ counts[t] ?? 0 }}</span>

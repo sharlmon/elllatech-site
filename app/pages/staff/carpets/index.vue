@@ -62,7 +62,7 @@ const total = computed(() => Object.values(counts.value).reduce((a, b) => a + b,
       <input v-model="q" type="search" maxlength="40" placeholder="Search number, name or phone" class="w-full rounded-full border border-field px-4 py-2.5 sm:w-72" />
     </div>
 
-    <div class="-mx-5 mt-5 flex gap-2 overflow-x-auto px-5 pb-1">
+    <div class="staff-filters mt-5 flex gap-2 overflow-x-auto pb-2">
       <button v-for="t in tabs" :key="t || 'all'" type="button" class="shrink-0 rounded-full px-4 py-2 text-sm font-semibold" :class="status === t ? 'bg-night text-white' : 'bg-mist text-night'" @click="status = t">
         {{ t ? STAFF_STATUS[t] : 'All' }} <span class="opacity-70">{{ t ? counts[t] ?? 0 : total }}</span>
       </button>

@@ -27,11 +27,13 @@ useHead({ style: [{ innerHTML: '@page { size: A4 portrait; margin: 0 }' }] })
       class="poster relative mx-auto mb-8 flex h-[297mm] w-[210mm] flex-col overflow-hidden bg-white shadow-xl print:mb-0 print:shadow-none"
     >
       <div class="flex flex-1 flex-col items-center px-[16mm] pt-[14mm] text-center">
-        <img :src="`${base}brand/ELLLATECH-logo.svg`" alt="ELLLATECH Horizon Limited" class="w-[118mm]" />
+        <div class="flex h-[50mm] w-[118mm] shrink-0 items-center overflow-hidden">
+          <img :src="`${base}brand/ELLLATECH-detailed.svg`" alt="ELLLATECH Horizon Limited" class="w-full" />
+        </div>
         <h1 class="mt-[8mm] text-[17mm] !font-extrabold !leading-none">What do you need today?</h1>
 
         <ul class="mt-[8mm] grid w-full grid-cols-2 gap-[4mm] text-left">
-          <li v-for="c in HUB_CHOICES" :key="c.key" class="flex items-center gap-[3.5mm] rounded-[5mm] bg-mist p-[4mm]">
+          <li v-for="c in HUB_CHOICES" :key="c.key" :data-service="c.key === 'pay' ? 'fintech' : c.key === 'wash' ? 'laundry' : 'ict'" class="flex items-center gap-[3.5mm] rounded-[5mm] bg-mist p-[4mm]">
             <span class="flex h-[13mm] w-[13mm] shrink-0 items-center justify-center rounded-[3.5mm] bg-deep text-white"><Icon :name="c.icon" :size="34" /></span>
             <span>
               <span class="block text-[5mm] font-extrabold leading-tight text-night">{{ c.title }}</span>
@@ -59,6 +61,10 @@ useHead({ style: [{ innerHTML: '@page { size: A4 portrait; margin: 0 }' }] })
 </template>
 
 <style scoped>
+/* Scale the screen proof only. Printed cards retain their physical A4 dimensions. */
+@media screen and (max-width: 840px) {
+  .poster { zoom: min(1, tan(atan2(94vw, 210mm))) }
+}
 @media print {
   .poster {
     break-after: page;

@@ -3,7 +3,6 @@
 // top with who is signed in, and the page on a pale background.
 const { user, logout } = useStaff()
 const route = useRoute()
-const base = useRuntimeConfig().app.baseURL
 const menuOpen = ref(false)
 watch(() => route.path, () => (menuOpen.value = false))
 onMounted(() => {
@@ -38,8 +37,7 @@ const isActive = (item: { to: string; also: string[] }) =>
     <aside id="staff-menu" class="app-sidebar" :class="{ 'app-sidebar--open': menuOpen }" aria-label="Staff menu">
       <div class="flex items-center justify-between border-b border-white/10 px-5 py-4">
         <NuxtLink to="/staff/" class="flex items-center gap-3" aria-label="Today">
-          <span class="grid h-11 w-11 place-items-center rounded-xl bg-white"><img :src="`${base}brand/ELLLATECH-symbol.svg`" alt="" width="36" height="36" class="h-8 w-8" /></span>
-          <span class="leading-tight"><span class="block font-semibold tracking-wide text-white">ELLLATECH</span><span class="block text-xs uppercase tracking-[0.16em] text-[#8fa6c4]">Staff</span></span>
+          <BrandLogo /><span class="hidden font-semibold text-white lg:block">Staff</span>
         </NuxtLink>
         <button type="button" class="app-only-small grid h-11 w-11 place-items-center rounded-xl text-white hover:bg-white/10" aria-label="Close menu" @click="menuOpen = false"><Icon name="close" :size="20" /></button>
       </div>
@@ -65,7 +63,7 @@ const isActive = (item: { to: string; also: string[] }) =>
             <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-mist text-deep"><Icon name="user" :size="18" /></span>
             <span class="min-w-0 leading-tight"><span class="block truncate font-semibold text-night">{{ user.username }}</span><span class="block text-xs text-ink-soft">{{ user.role === 'admin' ? 'Admin' : 'Staff' }}</span></span>
           </span>
-          <button type="button" class="btn btn-outline !min-h-0 shrink-0 !px-4 !py-2 text-sm" @click="logout"><Icon name="logout" :size="17" /> Sign out</button>
+          <button type="button" class="btn btn-outline !min-h-11 shrink-0 !px-4 !py-2 text-sm" @click="logout"><Icon name="logout" :size="17" /> Sign out</button>
         </div>
       </header>
       <div class="app-content"><slot /></div>

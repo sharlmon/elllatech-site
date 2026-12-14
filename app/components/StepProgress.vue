@@ -5,7 +5,7 @@ defineEmits<{ go: [step: number] }>()
 
 <template>
   <nav class="lagoon-progress" aria-label="Booking steps">
-    <p aria-live="polite">Step {{ current }} of {{ steps.length }} · {{ steps[current - 1] }}</p>
+    <p aria-live="polite">Step {{ current }} of {{ steps.length }}<span class="sr-only"> · {{ steps[current - 1] }}</span></p>
     <ol>
       <li v-for="(step, i) in steps" :key="step">
         <button

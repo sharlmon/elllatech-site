@@ -173,10 +173,10 @@ const dayText = computed(() => preferredDate.value ? new Date(`${preferredDate.v
 </script>
 
 <template>
-  <LagoonPage eyebrow="Automatic carpet washing" icon="carpet">
+  <LagoonPage eyebrow="Carpet care" icon="carpet">
     <template #intro>
       <h1>{{ done ? 'Booking received' : 'Book a carpet wash' }}</h1>
-      <p v-if="!done">Enter the size of each carpet, then choose a day for {{ handover === 'pickup' ? 'pick-up' : 'drop-off' }}.</p>
+      <p v-if="!done">Carpet sizes and {{ handover === 'pickup' ? 'pick-up' : 'drop-off' }} date.</p>
     </template>
     <section class="lagoon-panel">
       <!-- Done -->
@@ -300,7 +300,7 @@ const dayText = computed(() => preferredDate.value ? new Date(`${preferredDate.v
           </fieldset>
 
           <!-- Estimate and send -->
-          <div class="lagoon-checkout sticky bottom-2 z-10 bg-night text-white">
+          <div class="lagoon-checkout bg-night text-white">
             <div class="flex items-center justify-between gap-3">
               <div class="min-w-0">
                 <p class="text-lavender">Estimated price<template v-if="area"> · {{ area.toLocaleString('en-KE') }} sq ft</template></p>

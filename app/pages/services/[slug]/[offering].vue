@@ -24,7 +24,7 @@ useJsonLd('service', {
 </script>
 
 <template>
-  <div v-if="service && offering">
+  <div v-if="service && offering" :data-service="service.slug">
     <section class="hero">
       <div class="wrap grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-2">
         <div>
@@ -32,7 +32,11 @@ useJsonLd('service', {
           <h1 class="mt-5 text-4xl sm:text-5xl">{{ offering.title }}</h1>
           <p class="mt-4 max-w-xl text-lg text-ink-soft">{{ offering.intro }}</p>
           <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-            <NuxtLink :to="`/quote/?service=${service.slug}`" class="btn btn-primary">Get a quote <Icon name="arrow" :size="18" /></NuxtLink>
+            <NuxtLink v-if="offering.slug === 'carpet-wash'" to="/book/" class="btn btn-primary">Book a carpet wash</NuxtLink>
+            <NuxtLink v-else-if="offering.slug === 'repairs'" to="/book/repair/" class="btn btn-primary">Book a repair</NuxtLink>
+            <NuxtLink v-else-if="offering.slug === 'accessories'" to="/shop/" class="btn btn-primary">Open the shop</NuxtLink>
+            <NuxtLink v-else-if="service.slug === 'fintech'" to="/contact/" class="btn btn-primary">Visit the counter</NuxtLink>
+            <NuxtLink v-else :to="`/quote/?service=${service.slug}`" class="btn btn-primary">Get a quote <Icon name="arrow" :size="18" /></NuxtLink>
             <a v-if="contact.hasWhatsapp" :href="contact.whatsapp(message)" class="btn btn-outline" target="_blank" rel="noopener"><Icon name="whatsapp" :size="20" /> Ask on WhatsApp</a>
           </div>
         </div>

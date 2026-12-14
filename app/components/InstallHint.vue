@@ -38,7 +38,7 @@ async function install() {
         <p v-if="ios" class="mt-1 text-sm text-ink-soft">Tap the Share button in Safari, then <strong>Add to Home Screen</strong>.</p>
         <p v-else class="mt-1 text-sm text-ink-soft">One tap to open it like any other app.</p>
       </div>
-      <button type="button" class="-mr-1 -mt-1 grid h-10 w-10 shrink-0 place-items-center rounded-full text-ink-soft active:bg-mist" aria-label="Dismiss" @click="dismiss"><Icon name="close" :size="18" /></button>
+      <button type="button" class="-mr-1 -mt-1 grid h-11 w-11 shrink-0 place-items-center rounded-full text-ink-soft active:bg-mist" aria-label="Dismiss" @click="dismiss"><Icon name="close" :size="18" /></button>
     </div>
     <button v-if="canPrompt" type="button" class="btn btn-primary mt-3 w-full" @click="install">Add to home screen</button>
   </div>

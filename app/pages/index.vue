@@ -31,9 +31,9 @@ const online = useRuntimeConfig().public.bookingApi
 </script>
 
 <template>
-  <AppHome v-if="online" />
-  <div v-else>
-    <HeroSlides />
+  <div>
+    <AppHome />
+    <template v-if="!online">
 
     <!-- Services -->
     <section id="services" class="section bg-grouped">
@@ -134,5 +134,6 @@ const online = useRuntimeConfig().public.bookingApi
     </section>
 
     <CtaBand photo="home-1" />
+    </template>
   </div>
 </template>

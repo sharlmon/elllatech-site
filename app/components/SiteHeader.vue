@@ -52,7 +52,7 @@ onBeforeUnmount(() => {
   <header ref="header" class="lagoon-header">
     <div class="lagoon-width lagoon-row">
       <NuxtLink class="lagoon-brand" to="/" aria-label="ELLLATECH Horizon Limited, home">
-        <img :src="base + 'brand/ELLLATECH-logo.svg'" alt="" width="1072" height="470" />
+        <img :src="base + 'brand/ELLLATECH-detailed.svg'" alt="" width="1254" height="1254" />
       </NuxtLink>
       <nav class="lagoon-nav" aria-label="Main">
         <NuxtLink v-for="link in links" :key="link.to" :to="link.to">{{ link.label }}</NuxtLink>
