@@ -1,21 +1,21 @@
-/* Estate at Dusk: the home page and the QR landing page. One typeface (Outfit), flat colour, one drawing. */
-.sunwash.dusk { background:#fff7e9 }
-.dusk .lagoon-header { background:#211946; border-bottom:0; color:#fff7e9 }
+/* Estate by Day (light blue): the home page and the QR landing page. One typeface (Outfit), flat colour, one drawing. */
+.sunwash.dusk { background:#f4faff }
+.dusk .lagoon-header { background:#cfeaff; border-bottom:0; color:#0b2545 }
 .dusk .lagoon-brand { border-radius:.9rem; margin-block:.5rem }
-.dusk .lagoon-header :is(a,button):hover { color:#ffbb82 }
-.dusk .lagoon-actions > a:first-child { color:#ffbb82 }
-.dusk .lagoon-actions button,.dusk .lagoon-account { background:#ffffff1f; border:1px solid #ffffff40; color:#fff7e9 }
+.dusk .lagoon-header :is(a,button):hover { color:#0d4fae }
+.dusk .lagoon-actions > a:first-child { color:#0d4fae }
+.dusk .lagoon-actions button,.dusk .lagoon-account { background:#ffffffb3; border:1px solid #9cc8ee; color:#0b2545 }
 .dusk #service-menu { color:#102845 }
 .dusk #service-menu a:hover { color:#094fbf }
-.dusk .lagoon-footer { background:#fff7e9; border-top:1px solid #dacbbd }
+.dusk .lagoon-footer { background:#f4faff; border-top:1px solid #cfe0ee }
 
-.dusk-home { --d-ink:#241945; --d-paper:#fff7e9; --d-body:#544762; --d-line:#dacbbd; background:var(--d-paper); color:var(--d-ink); padding-bottom:1.5rem }
-.dusk-hero { background:#211946; color:#fff7e9; overflow:hidden }
-.dusk-hero h1 { color:#fff7e9; position:relative; z-index:1; margin:0 auto; max-width:30rem; padding:1.4rem 1.5rem 0; font-size:clamp(45px,12.8vw,56px); line-height:1.04; font-weight:700; letter-spacing:-.025em }
-.dusk-hero h1 span { color:#ffbb82 }
+.dusk-home { --d-ink:#0b2545; --d-paper:#f4faff; --d-body:#3a516a; --d-line:#cfe0ee; background:var(--d-paper); color:var(--d-ink); padding-bottom:1.5rem }
+.dusk-hero { background:#cfeaff; color:#0b2545; overflow:hidden }
+.dusk-hero h1 { color:#0b2545; position:relative; z-index:1; margin:0 auto; max-width:30rem; padding:1.4rem 1.5rem 0; font-size:clamp(45px,12.8vw,56px); line-height:1.04; font-weight:700; letter-spacing:-.025em }
+.dusk-hero h1 span { color:#0d4fae }
 .dusk-scene { display:block; width:100%; max-width:30rem; height:auto; margin:-39px auto 0 }
 .dusk-services { max-width:30rem; margin:0 auto; padding:1.9rem 1.45rem 0 }
-.dusk-services h2 { display:flex; align-items:center; gap:1rem; margin-bottom:.15rem; font-size:1rem; line-height:1.5; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#754049 }
+.dusk-services h2 { display:flex; align-items:center; gap:1rem; margin-bottom:.15rem; font-size:1rem; line-height:1.5; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#0d4fae }
 .dusk-services h2::after { content:""; flex:1; height:1px; background:var(--d-line) }
 .dusk-service { display:flex; align-items:center; gap:1.05rem; min-height:48px; padding:1.85rem 0; border-bottom:1px solid var(--d-line); color:var(--d-ink); transition:transform .14s ease }
 .dusk-service img { flex:none; width:23%; max-width:7rem; height:auto }
@@ -24,7 +24,7 @@
 .dusk-copy span { display:block; font-size:1rem; line-height:1.45; color:var(--d-body) }
 .dusk-service > svg { flex:none }
 .dusk-service:active { transform:scale(.97) }
-.dusk-service:hover strong { text-decoration:underline; text-decoration-color:#c45346; text-underline-offset:5px }
+.dusk-service:hover strong { text-decoration:underline; text-decoration-color:#f7931e; text-underline-offset:5px }
 .dusk-service:focus-visible { outline:3px solid var(--d-ink); outline-offset:4px }
 .dusk-ask { margin-top:1.75rem; padding:1.25rem; border:1px solid var(--d-line); border-radius:1.25rem; background:white }
 .dusk-ask h2 { margin:0 0 .5rem; text-transform:none; letter-spacing:0; font-size:1.25rem; color:var(--d-ink) }
