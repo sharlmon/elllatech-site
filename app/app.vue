@@ -7,6 +7,8 @@ const verification = String(useRuntimeConfig().public.googleVerification || '')
 // phone buttons; its sign-in page stands on its own.
 const route = useRoute()
 const staffArea = computed(() => route.path.startsWith('/staff'))
+// The home page and the QR landing page share the dark dusk header.
+const dusk = computed(() => /^\/(karibu\/?)?$/.test(route.path))
 const staffSignIn = computed(() => /^\/staff\/login\/?$/.test(route.path))
 useHead({ link: [{ rel: 'manifest', href: `${base}site.webmanifest` }] })
 if (verification) useSeoMeta({ googleSiteVerification: verification })
@@ -14,7 +16,7 @@ useJsonLd('organization', organizationData(site, { phone: contact.hasPhone ? con
 </script>
 
 <template>
-  <div class="flex min-h-screen flex-col" :class="staffArea ? 'workspace' : 'sunwash'">
+  <div class="flex min-h-screen flex-col" :class="staffArea ? 'workspace' : ['sunwash', { dusk }]">
     <a href="#main" class="sr-only z-50 rounded-full bg-night px-4 py-2 text-white focus:not-sr-only focus:fixed focus:left-3 focus:top-3">Skip to content</a>
     <template v-if="staffArea">
       <main v-if="staffSignIn" id="main" class="flex-1"><NuxtPage /></main>
