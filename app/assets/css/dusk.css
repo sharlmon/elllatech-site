@@ -31,6 +31,18 @@
 .dusk-ask h2::after { display:none }
 .dusk-ask-actions { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.75rem }
 @media (max-width:370px) { .dusk-service { gap:.8rem } .dusk-copy strong { font-size:1.3rem } .dusk-services { padding-inline:1.25rem } }
+/* QR page on a phone: a short hero with the picture beside the words, so all four services show without scrolling. */
+@media (max-width:839px) {
+  .dusk-qr .dusk-hero { position:relative; height:118px }
+  .dusk-qr .dusk-hero h1 { max-width:none; padding:14px 20px; font-size:32px; line-height:1.08; letter-spacing:-.024em }
+  .dusk-qr .dusk-scene { position:absolute; right:0; bottom:0; width:46%; max-width:none; margin:0; -webkit-mask-image:linear-gradient(90deg,transparent,#000 24%); mask-image:linear-gradient(90deg,transparent,#000 24%) }
+  .dusk-qr .dusk-services { padding-top:.6rem }
+  .dusk-qr .dusk-services h2 { display:none }
+  .dusk-qr .dusk-service { gap:.8rem; min-height:90px; padding:.5rem 0 }
+  .dusk-qr .dusk-service img { width:50px }
+  .dusk-qr .dusk-copy strong { margin-bottom:.15rem; font-size:1.19rem }
+  .dusk-qr .dusk-copy span { line-height:1.35 }
+}
 @media (min-width:840px) {
   .dusk-hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:end; padding-inline:max(5%,calc((100% - 75rem) / 2)) }
   .dusk-hero h1 { margin:0; padding:3.5rem 0 4rem; font-size:clamp(3.5rem,6vw,5rem); max-width:none }

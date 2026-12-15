@@ -1,22 +1,23 @@
 <script setup lang="ts">
-defineProps<{ qr?: boolean }>()
 const online = useRuntimeConfig().public.bookingApi
 const base = useRuntimeConfig().app.baseURL
+const props = defineProps<{ qr?: boolean }>()
 const contact = useContact()
-// Four plain choices. Each opens the page that already handles it (booking, shop and quote pages sit one tap further in).
-const services = [
-  { art: 'carpet-wash', service: 'carpet', title: 'Carpet wash', text: 'Automatic washing for carpets and rugs.', to: '/services/carpet/' },
-  { art: 'mpesa-banking', service: 'fintech', title: 'M-Pesa and banking', text: 'Agent services at the counter.', to: '/services/fintech/' },
-  { art: 'repairs', service: 'ict', title: 'Repairs and accessories', text: 'Phones, laptops and covers.', to: '/services/ict/' },
-  { art: 'digital', service: 'digital', title: 'Digital solutions', text: 'Websites and online tools for businesses.', to: '/for-business/' }
-]
+// Four plain choices. Each opens the page that already handles it. On the QR page the second line says what
+// to do, and carpet wash goes straight to booking when booking is switched on.
+const services = computed(() => [
+  { art: 'carpet-wash', service: 'carpet', title: 'Carpet wash', text: props.qr ? 'Book a wash' : 'Automatic washing for carpets and rugs.', to: props.qr && online ? '/book/carpet/' : '/services/carpet/' },
+  { art: 'mpesa-banking', service: 'fintech', title: 'M-Pesa and banking', text: props.qr ? 'Counter services' : 'Agent services at the counter.', to: '/services/fintech/' },
+  { art: 'repairs', service: 'ict', title: 'Repairs and accessories', text: props.qr ? 'Book a repair or browse' : 'Phones, laptops and covers.', to: '/services/ict/' },
+  { art: 'digital', service: 'digital', title: 'Digital solutions', text: props.qr ? 'Websites and online tools' : 'Websites and online tools for businesses.', to: '/for-business/' }
+])
 </script>
 
 <template>
-  <div class="dusk-home">
+  <div class="dusk-home" :class="{ 'dusk-qr': qr }">
     <section class="dusk-hero" aria-labelledby="home-title">
       <h1 id="home-title">What do you <br /><span>need today?</span></h1>
-      <img class="dusk-scene" :src="base + 'art/estate.svg'" width="390" height="275" alt="" fetchpriority="high" />
+      <img class="dusk-scene" :src="base + (qr ? 'art/hero-qr.svg' : 'art/hero-home.svg')" width="390" height="275" alt="" fetchpriority="high" />
     </section>
     <section class="dusk-services" aria-labelledby="services-title">
       <h2 id="services-title">Our services</h2>
