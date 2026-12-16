@@ -7,7 +7,7 @@ usePageSeo('Carpet wash collection', 'Choose home pick-up or drop-off at the ELL
 </script>
 
 <template>
-  <LagoonPage eyebrow="Carpet care" icon="carpet">
+  <LagoonPage eyebrow="Carpet care">
     <template #intro><h1>Book a carpet wash</h1></template>
     <form class="lagoon-panel" @submit.prevent="navigateTo({ path: '/book/carpet/', query: { handover } })">
       <fieldset>

@@ -18,9 +18,9 @@ onMounted(async () => {
 </script>
 
 <template>
-  <LagoonPage eyebrow="Your account" icon="user">
+  <LagoonPage width="narrow">
     <template #intro>
-      <h1 class="text-3xl">{{ state === 'ok' ? 'Email confirmed' : state === 'bad' ? 'Link not working' : 'Checking...' }}</h1>
+      <h1>{{ state === 'ok' ? 'Email confirmed' : state === 'bad' ? 'Link not working' : 'Checking...' }}</h1>
     </template>
     <section class="lagoon-panel">
       <p v-if="state === 'bad'" class="mt-3 text-ink-soft">{{ message }}</p>

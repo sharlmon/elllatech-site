@@ -19,16 +19,16 @@ async function submit() {
     busy.value = false
   }
 }
-const field = 'mt-1 block w-full rounded-xl border border-field bg-white px-4 py-3 text-night outline-none focus:border-deep focus:ring-2 focus:ring-soft/40'
+const field = 'mt-1.5 block w-full rounded-xl border border-field bg-white px-4 py-3 text-night outline-none focus:border-deep focus:ring-2 focus:ring-soft/40'
 </script>
 
 <template>
-  <LagoonPage eyebrow="Your account" icon="user">
+  <LagoonPage width="narrow">
     <template #intro>
-      <h1 class="text-3xl">Choose a new password</h1>
+      <h1>Choose a new password</h1>
     </template>
     <section class="lagoon-panel">
-      <div v-if="done" class="mt-6 rounded-3xl bg-white p-6 shadow-sm">
+      <div v-if="done">
         <p class="text-ink-soft">Your password is changed. You were signed out everywhere, so sign in again.</p>
         <NuxtLink to="/account/" class="btn btn-primary mt-5 w-full">Sign in</NuxtLink>
       </div>

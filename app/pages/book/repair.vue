@@ -149,7 +149,7 @@ const devices = [
 </script>
 
 <template>
-  <LagoonPage eyebrow="Device repair" icon="wrench" service="ict">
+  <LagoonPage eyebrow="Device repair" service="ict">
     <template #intro>
       <h1>{{ done ? 'Repair booked' : 'Book a repair' }}</h1>
       <p v-if="!done">Tell us what’s wrong. We’ll check your device and send a quote for you to approve.</p>

@@ -29,7 +29,7 @@ const field = 'mt-1 block w-full rounded-xl border border-field bg-white px-4 py
 </script>
 
 <template>
-  <LagoonPage eyebrow="Job tracking" icon="box">
+  <LagoonPage eyebrow="Job tracking">
     <template #intro>
       <h1>Track your <em>job</em></h1>
       <p>Check a carpet wash, device repair or shop order.</p>

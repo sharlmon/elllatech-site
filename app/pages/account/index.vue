@@ -16,6 +16,14 @@ const password = ref('')
 const error = ref('')
 const notice = ref('')
 const busy = ref(false)
+const reveal = ref(false)
+
+function show(to: Mode) {
+  mode.value = to
+  error.value = ''
+  notice.value = ''
+  reveal.value = false
+}
 
 if (!customer.checked.value) await customer.load()
 
@@ -124,32 +132,32 @@ const resend = () =>
       : 'We could not send a confirmation link. Please try later or contact the shop.'
   })
 
-const field = 'mt-1 block w-full rounded-xl border border-field bg-white px-4 py-3 text-night outline-none focus:border-deep focus:ring-2 focus:ring-soft/40'
+const field = 'mt-1.5 block w-full rounded-xl border border-field bg-white px-4 py-3 text-night outline-none focus:border-deep focus:ring-2 focus:ring-soft/40'
 const date = (t: number) => new Date(t).toLocaleDateString('en-KE', { day: 'numeric', month: 'short', year: 'numeric' })
 </script>
 
 <template>
-  <LagoonPage eyebrow="Your account" icon="user" :service="destination === 'device repair' || destination === 'shop order' ? 'ict' : 'carpet'">
+  <LagoonPage :width="customer.user.value ? undefined : 'narrow'" :service="destination === 'device repair' || destination === 'shop order' ? 'ict' : 'carpet'">
     <template #intro>
       <template v-if="customer.user.value">
         <h1>Hello, <em>{{ customer.user.value.name.split(' ')[0] }}</em></h1>
         <p>{{ customer.user.value.email }}</p>
       </template>
       <template v-else>
-        <h1>{{ mode === 'signup' ? 'Create an account' : mode === 'forgot' ? 'Reset your password' : 'Sign in' }}</h1>
-        <p v-if="mode === 'forgot'">Enter your email to request a reset link.</p>
+        <h1>{{ mode === 'signup' ? 'Create your account' : mode === 'forgot' ? 'Reset your password' : 'Welcome back' }}</h1>
+        <p v-if="mode === 'forgot'">Enter your email and we will send you a link.</p>
         <p v-else-if="destination" class="booking-context">
           <Icon :name="handover ? 'rug' : 'arrow-right'" :size="22" />
           <span>Continue your {{ destination }}<strong v-if="handover">{{ handover }}</strong></span>
         </p>
-        <p v-else>Manage your bookings, repair quotes and shop orders in one place.</p>
+        <p v-else>Your bookings, repair quotes and orders in one place.</p>
       </template>
     </template>
     <section class="lagoon-panel">
       <!-- Signed in -->
       <template v-if="customer.user.value">
         <p v-if="!customer.user.value.verified" class="mt-4 rounded-2xl bg-sun-soft p-4 text-sm text-night">
-          Your email is unconfirmed. Check your inbox or request a link.
+          <span class="block">Your email is unconfirmed. Check your inbox or request a link.</span>
           <button type="button" class="font-semibold underline" :disabled="busy" @click="resend">Request link</button>
         </p>
         <p v-if="notice" role="status" class="mt-3 text-sm font-semibold text-deep">{{ notice }}</p>
@@ -184,32 +192,35 @@ const date = (t: number) => new Date(t).toLocaleDateString('en-KE', { day: 'nume
 
       <!-- Signed out -->
       <template v-else>
-        <div class="space-y-4">
-          <p v-if="destination && mode === 'signup'" class="text-center text-ink-soft">Already have an account? <button type="button" class="font-semibold text-deep underline" @click="mode = 'signin'; error = ''">Sign in</button></p>
-          <template v-if="mode !== 'forgot'">
-            <GoogleButton @credential="withGoogle" @failed="error = 'Google sign-in could not start. Use your email and password instead.'" />
-            <p v-if="$config.public.googleClientId" class="my-4 text-center text-sm text-ink-soft">or with your email</p>
-          </template>
-          <form class="space-y-4" novalidate @submit.prevent="submit">
-            <label v-if="mode === 'signup'" class="block text-sm font-semibold text-ink-soft">Name<input v-model="name" type="text" maxlength="80" autocomplete="name" :class="field" /></label>
-            <label class="block text-sm font-semibold text-ink-soft">Email<input v-model="email" type="email" maxlength="254" autocomplete="email" inputmode="email" :class="field" /></label>
-            <label v-if="mode === 'signup'" class="block text-sm font-semibold text-ink-soft">Phone number (optional)<input v-model="phone" type="tel" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="0712 345 678" :class="field" /></label>
-            <label v-if="mode !== 'forgot'" class="block text-sm font-semibold text-ink-soft">Password
-              <input v-model="password" type="password" maxlength="200" :autocomplete="mode === 'signup' ? 'new-password' : 'current-password'" :class="field" />
-              <span v-if="mode === 'signup'" class="mt-1 block text-xs font-normal">At least 10 characters. A few words together works well.</span>
-            </label>
-            <p v-if="mode === 'signup'" class="text-sm text-ink-soft">How we use your details: <NuxtLink to="/privacy/" class="font-semibold text-deep underline">privacy notice</NuxtLink>.</p>
-            <p v-if="error" role="alert" class="text-sm font-semibold text-red-700">{{ error }}</p>
-            <p v-if="notice" role="status" class="text-sm font-semibold text-deep">{{ notice }}</p>
-            <button type="submit" class="btn btn-primary w-full" :disabled="busy">{{ busy ? 'Please wait...' : mode === 'signup' ? 'Sign up' : mode === 'forgot' ? 'Send the link' : 'Sign in' }}</button>
-          </form>
+        <div v-if="mode !== 'forgot'" class="auth-switch" role="group" aria-label="Sign in or create an account">
+          <button type="button" :aria-pressed="mode === 'signin'" @click="show('signin')">Sign in</button>
+          <button type="button" :aria-pressed="mode === 'signup'" @click="show('signup')">Create account</button>
         </div>
-
-        <p v-if="!(destination && mode === 'signup')" class="mt-5 text-center text-ink-soft">
-          <template v-if="mode === 'signin'">New here? <button type="button" class="font-semibold text-deep underline" @click="mode = 'signup'; error = ''">Create an account</button><br />
-            <button type="button" class="mt-2 font-semibold text-deep underline" @click="mode = 'forgot'; error = ''">Forgot your password?</button></template>
-          <template v-else>Already have an account? <button type="button" class="font-semibold text-deep underline" @click="mode = 'signin'; error = ''; notice = ''">Sign in</button></template>
-        </p>
+        <template v-if="mode !== 'forgot' && $config.public.googleClientId">
+          <GoogleButton @credential="withGoogle" @failed="error = 'Google sign-in could not start. Use your email and password instead.'" />
+          <p class="auth-or">or</p>
+        </template>
+        <form class="space-y-4" novalidate @submit.prevent="submit">
+          <label v-if="mode === 'signup'" class="block text-sm font-semibold text-night">Name<input v-model="name" type="text" maxlength="80" autocomplete="name" :class="field" /></label>
+          <label class="block text-sm font-semibold text-night">Email<input v-model="email" type="email" maxlength="254" autocomplete="email" inputmode="email" :class="field" /></label>
+          <label v-if="mode === 'signup'" class="block text-sm font-semibold text-night">Phone number <span class="font-normal text-ink-soft">(optional)</span><input v-model="phone" type="tel" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="0712 345 678" :class="field" /></label>
+          <div v-if="mode !== 'forgot'">
+            <div class="flex items-center justify-between gap-3">
+              <label for="account-password" class="text-sm font-semibold text-night">Password</label>
+              <button v-if="mode === 'signin'" type="button" class="auth-link -my-2" @click="show('forgot')">Forgot your password?</button>
+            </div>
+            <div class="auth-password">
+              <input id="account-password" v-model="password" :type="reveal ? 'text' : 'password'" maxlength="200" :autocomplete="mode === 'signup' ? 'new-password' : 'current-password'" :aria-describedby="mode === 'signup' ? 'password-help' : undefined" :class="field" />
+              <button type="button" :aria-pressed="reveal" aria-controls="account-password" @click="reveal = !reveal">{{ reveal ? 'Hide' : 'Show' }}<span class="sr-only"> password</span></button>
+            </div>
+            <p v-if="mode === 'signup'" id="password-help" class="mt-1.5 text-sm text-ink-soft">At least 10 characters. A few words together works well.</p>
+          </div>
+          <p v-if="error" role="alert" class="text-sm font-semibold text-red-700">{{ error }}</p>
+          <p v-if="notice" role="status" class="text-sm font-semibold text-deep">{{ notice }}</p>
+          <button type="submit" class="btn btn-primary w-full" :disabled="busy">{{ busy ? 'Please wait...' : mode === 'signup' ? 'Create account' : mode === 'forgot' ? 'Send the link' : 'Sign in' }}</button>
+        </form>
+        <p v-if="mode === 'signup'" class="mt-4 text-center text-sm text-ink-soft">How we use your details: <NuxtLink to="/privacy/" class="font-semibold text-deep underline">privacy notice</NuxtLink>.</p>
+        <p v-if="mode === 'forgot'" class="mt-4 text-center"><button type="button" class="auth-link" @click="show('signin')">Back to sign in</button></p>
       </template>
     </section>
   </LagoonPage>

@@ -183,7 +183,7 @@ const dayText = computed(() => preferredDate.value ? new Date(`${preferredDate.v
 </script>
 
 <template>
-  <LagoonPage eyebrow="Carpet care" icon="carpet">
+  <LagoonPage eyebrow="Carpet care">
     <template #intro>
       <h1>{{ done ? (sizeKnown ? 'Booking received' : 'Quote request received') : 'Book a carpet wash' }}</h1>
       <p v-if="!done">Carpet sizes and {{ handover === 'pickup' ? 'pick-up' : 'drop-off' }} date.</p>

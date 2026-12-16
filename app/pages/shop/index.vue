@@ -128,7 +128,7 @@ onBeforeUnmount(() => observer?.disconnect())
 </script>
 
 <template>
-  <LagoonPage eyebrow="Accessories shop" icon="bag" service="ict">
+  <LagoonPage width="wide" eyebrow="Accessories shop" service="ict">
     <template #intro>
       <h1>Phone &amp; computer accessories</h1>
       <p v-if="products.length">Order online and collect at the shop. Pay {{ mpesa ? 'by M-Pesa on your phone or ' : '' }}at the counter.</p>
