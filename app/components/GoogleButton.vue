@@ -27,5 +27,6 @@ onMounted(() => {
 </script>
 
 <template>
-  <div v-if="clientId" ref="holder" class="flex min-h-[44px] justify-center" />
+  <!-- Fixed to the height of one button: while loading, Google briefly stacks a placeholder above the real one. -->
+  <div v-if="clientId" ref="holder" class="flex h-[40px] justify-center overflow-hidden" />
 </template>
