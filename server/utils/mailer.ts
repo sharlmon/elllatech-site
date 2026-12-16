@@ -4,8 +4,9 @@
 import { connect } from 'node:tls'
 import { randomUUID } from 'node:crypto'
 import { securityLog } from './http'
+import { renderLetter, type Letter } from './mailTemplate'
 
-export interface Mail { to: string; subject: string; text: string }
+export interface Mail { to: string; subject: string; text: string; html?: string }
 export type Transport = (mail: Mail) => Promise<void>
 
 let override: Transport | null = null
@@ -15,19 +16,30 @@ export const setTransport = (t: Transport | null) => { override = t }
 const clean = (v: string) => v.replace(/[\r\n]+/g, ' ').trim()
 const encodedWord = (v: string) => (/^[\x20-\x7e]*$/.test(v) ? clean(v) : `=?UTF-8?B?${Buffer.from(clean(v)).toString('base64')}?=`)
 
+const base64 = (v: string) => Buffer.from(v.replace(/\r?\n/g, '\r\n'), 'utf8').toString('base64').replace(/(.{76})/g, '$1\r\n')
+const part = (type: string, content: string) => [`Content-Type: ${type}; charset=utf-8`, 'Content-Transfer-Encoding: base64', '', base64(content)]
+
 export function buildMessage(from: string, mail: Mail, host: string) {
-  const body = Buffer.from(mail.text.replace(/\r?\n/g, '\r\n'), 'utf8').toString('base64').replace(/(.{76})/g, '$1\r\n')
-  return [
+  const headers = [
     `From: ${clean(from)}`,
     `To: ${clean(mail.to)}`,
     `Subject: ${encodedWord(mail.subject)}`,
     `Date: ${new Date().toUTCString()}`,
     `Message-ID: <${randomUUID()}@${host}>`,
-    'MIME-Version: 1.0',
-    'Content-Type: text/plain; charset=utf-8',
-    'Content-Transfer-Encoding: base64',
+    'MIME-Version: 1.0'
+  ]
+  if (!mail.html) return [...headers, ...part('text/plain', mail.text)].join('\r\n')
+  // Both versions: mail apps show the last one they can, so the HTML goes after the plain text.
+  const boundary = `elllatech-${randomUUID()}`
+  return [
+    ...headers,
+    `Content-Type: multipart/alternative; boundary="${boundary}"`,
     '',
-    body
+    `--${boundary}`,
+    ...part('text/plain', mail.text),
+    `--${boundary}`,
+    ...part('text/html', mail.html),
+    `--${boundary}--`
   ].join('\r\n')
 }
 
@@ -114,12 +126,21 @@ export const plainFirstName = (name: string) => (name.trim().split(/\s+/)[0] ?? 
 const base = () => (process.env.NUXT_PUBLIC_SITE_URL ?? '').replace(/\/$/, '')
 const appBase = () => base() || `http://localhost:3400${(process.env.NUXT_APP_BASE_URL ?? '/').replace(/\/$/, '')}`
 
-export const verifyMail = (name: string, token: string): Omit<Mail, 'to'> => ({
-  subject: 'Confirm your ELLLATECH email',
-  text: `Hello ${plainFirstName(name)},\n\nWelcome to ELLLATECH. Please confirm your email address:\n\n${appBase()}/account/verify/?token=${token}\n\nThe link works for 3 days. If you did not make an account, you can ignore this message.\n\nELLLATECH Horizon Limited`
+/** A styled message and its plain-text twin, for one subject line. */
+export const letterMail = (subject: string, letter: Letter): Omit<Mail, 'to'> => ({ subject, ...renderLetter(letter, base()) })
+
+export const verifyMail = (name: string, token: string) => letterMail('Confirm your ELLLATECH email', {
+  heading: 'Confirm your email',
+  greeting: `Hello ${plainFirstName(name)},`,
+  lines: ['Welcome to ELLLATECH. Please confirm your email address.'],
+  action: { label: 'Confirm my email', url: `${appBase()}/account/verify/?token=${token}` },
+  note: 'The link works for 3 days. If you did not make an account, you can ignore this message.'
 })
 
-export const resetMail = (name: string, token: string): Omit<Mail, 'to'> => ({
-  subject: 'Reset your ELLLATECH password',
-  text: `Hello ${plainFirstName(name)},\n\nWe got a request to reset your password. Open this link to choose a new one:\n\n${appBase()}/account/reset/?token=${token}\n\nThe link works for 1 hour and only once. If you did not ask for this, ignore this message and your password stays as it is.\n\nELLLATECH Horizon Limited`
+export const resetMail = (name: string, token: string) => letterMail('Reset your ELLLATECH password', {
+  heading: 'Reset your password',
+  greeting: `Hello ${plainFirstName(name)},`,
+  lines: ['We got a request to reset your password.'],
+  action: { label: 'Choose a new password', url: `${appBase()}/account/reset/?token=${token}` },
+  note: 'The link works for 1 hour and only once. If you did not ask for this, ignore this message and your password stays as it is.'
 })
