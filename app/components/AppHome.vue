@@ -17,7 +17,8 @@ const services = computed(() => [
   <div class="dusk-home" :class="{ 'dusk-qr': qr }">
     <section class="dusk-hero" aria-labelledby="home-title">
       <h1 id="home-title">What do you <br /><span>need today?</span></h1>
-      <img class="dusk-scene" :src="base + (qr ? 'art/hero-qr.svg' : 'art/hero-home.svg')" width="390" height="275" alt="" fetchpriority="high" />
+      <img v-if="qr" class="dusk-scene" :src="base + 'art/hero-qr.svg'" width="390" height="275" alt="" fetchpriority="high" />
+      <DuskSlides v-else />
     </section>
     <section class="dusk-services" aria-labelledby="services-title">
       <h2 id="services-title">Our services</h2>
