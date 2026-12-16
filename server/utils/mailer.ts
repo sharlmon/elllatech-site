@@ -108,15 +108,18 @@ export async function sendMail(mail: Mail): Promise<boolean> {
   }
 }
 
+/** A first name safe to print: letters only, so a name can never carry a link or a sales pitch. */
+export const plainFirstName = (name: string) => (name.trim().split(/\s+/)[0] ?? '').replace(/[^\p{L}\p{M}'-]/gu, '').slice(0, 30) || 'there'
+
 const base = () => (process.env.NUXT_PUBLIC_SITE_URL ?? '').replace(/\/$/, '')
 const appBase = () => base() || `http://localhost:3400${(process.env.NUXT_APP_BASE_URL ?? '/').replace(/\/$/, '')}`
 
 export const verifyMail = (name: string, token: string): Omit<Mail, 'to'> => ({
   subject: 'Confirm your ELLLATECH email',
-  text: `Hello ${name},\n\nWelcome to ELLLATECH. Please confirm your email address:\n\n${appBase()}/account/verify/?token=${token}\n\nThe link works for 3 days. If you did not make an account, you can ignore this message.\n\nELLLATECH Horizon Limited`
+  text: `Hello ${plainFirstName(name)},\n\nWelcome to ELLLATECH. Please confirm your email address:\n\n${appBase()}/account/verify/?token=${token}\n\nThe link works for 3 days. If you did not make an account, you can ignore this message.\n\nELLLATECH Horizon Limited`
 })
 
 export const resetMail = (name: string, token: string): Omit<Mail, 'to'> => ({
   subject: 'Reset your ELLLATECH password',
-  text: `Hello ${name},\n\nWe got a request to reset your password. Open this link to choose a new one:\n\n${appBase()}/account/reset/?token=${token}\n\nThe link works for 1 hour and only once. If you did not ask for this, ignore this message and your password stays as it is.\n\nELLLATECH Horizon Limited`
+  text: `Hello ${plainFirstName(name)},\n\nWe got a request to reset your password. Open this link to choose a new one:\n\n${appBase()}/account/reset/?token=${token}\n\nThe link works for 1 hour and only once. If you did not ask for this, ignore this message and your password stays as it is.\n\nELLLATECH Horizon Limited`
 })

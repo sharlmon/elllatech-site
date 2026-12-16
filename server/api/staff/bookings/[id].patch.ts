@@ -5,6 +5,7 @@ import { requireStaff } from '../../../utils/auth'
 import { updateBooking, updateSchema } from '../../../utils/bookings'
 import { notFound, rateLimit, readValid, securityLog } from '../../../utils/http'
 import { MoneyHeld } from '../../../utils/payments'
+import { jobSnapshot, notifyChange } from '../../../utils/notify'
 
 export default defineEventHandler(async event => {
   const db = useDb()
@@ -13,6 +14,7 @@ export default defineEventHandler(async event => {
   const id = Number(getRouterParam(event, 'id'))
   if (!Number.isSafeInteger(id) || id <= 0) throw notFound()
   const change = await readValid(event, updateSchema)
+  const before = jobSnapshot(db, 'carpet', id)
   let booking
   try {
     booking = updateBooking(db, id, change, staff.id)
@@ -21,6 +23,7 @@ export default defineEventHandler(async event => {
     throw err
   }
   if (!booking) throw notFound()
+  notifyChange(db, 'carpet', id, before)
   securityLog('booking_updated', { staff: staff.id, booking: id, status: change.status, price: change.finalPriceCents !== undefined })
   return booking
 })

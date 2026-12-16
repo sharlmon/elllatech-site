@@ -57,6 +57,8 @@ MAIL_PORT=465
 MAIL_USER=no-reply@the-domain
 MAIL_PASS=...
 MAIL_FROM=ELLLATECH <no-reply@the-domain>
+# Where new bookings, orders and quote answers are announced. Leave out to send no shop alerts.
+MAIL_STAFF=info@the-domain
 # Sign in with Google: an OAuth "Web application" client id (Google Cloud console > APIs and
 # Services > Credentials). Authorised JavaScript origin: https://the-domain. No secret is needed.
 NUXT_PUBLIC_GOOGLE_CLIENT_ID=....apps.googleusercontent.com

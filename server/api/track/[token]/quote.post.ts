@@ -5,6 +5,7 @@ import { createError, defineEventHandler, getRouterParam, setHeader } from 'h3'
 import { useDb } from '../../../utils/db'
 import { respondToQuote } from '../../../utils/repairs'
 import { notFound, rateLimit, readValid, securityLog } from '../../../utils/http'
+import { notifyQuoteAnswer } from '../../../utils/notify'
 
 const schema = z.strictObject({ decision: z.enum(['approved', 'declined']) })
 
@@ -17,6 +18,7 @@ export default defineEventHandler(async event => {
     if (result.error === 'not_found') throw notFound()
     throw createError({ statusCode: 409, statusMessage: 'Conflict', data: { message: 'This quote has already been answered. Call or message us to change it.' } })
   }
+  notifyQuoteAnswer(useDb(), result.id, decision)
   securityLog('quote_answered', { repair: result.id, decision })
   return { kind: 'repair' as const, ...result.repair }
 })

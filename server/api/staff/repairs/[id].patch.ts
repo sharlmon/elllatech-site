@@ -6,6 +6,7 @@ import { requireStaff } from '../../../utils/auth'
 import { repairUpdateSchema, updateRepair } from '../../../utils/repairs'
 import { notFound, rateLimit, readValid, securityLog } from '../../../utils/http'
 import { MoneyHeld } from '../../../utils/payments'
+import { jobSnapshot, notifyChange } from '../../../utils/notify'
 
 export default defineEventHandler(async event => {
   const db = useDb()
@@ -14,6 +15,7 @@ export default defineEventHandler(async event => {
   const id = Number(getRouterParam(event, 'id'))
   if (!Number.isSafeInteger(id) || id <= 0) throw notFound()
   const change = await readValid(event, repairUpdateSchema)
+  const before = jobSnapshot(db, 'repair', id)
   let result
   try {
     result = updateRepair(db, id, change, staff.id)
@@ -25,6 +27,7 @@ export default defineEventHandler(async event => {
     if (result.error === 'not_found') throw notFound()
     throw createError({ statusCode: 409, statusMessage: 'Conflict', data: { message: 'Send a quote before recording the answer.' } })
   }
+  notifyChange(db, 'repair', id, before)
   securityLog('repair_updated', { staff: staff.id, repair: id, status: change.status, quote: change.quote !== undefined, response: change.quoteResponse })
   return result.repair
 })

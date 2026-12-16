@@ -6,6 +6,7 @@ import { createError, defineEventHandler, getHeader, setResponseStatus } from 'h
 import { useDb } from '../../utils/db'
 import { rateLimit, readValid, securityLog } from '../../utils/http'
 import { requireCustomer } from '../../utils/customers'
+import { notifyReceived } from '../../utils/notify'
 import { useMpesa } from '../../utils/mpesa'
 import { createOrder, expireOrders, orderInputSchema, sendPrompt } from '../../utils/shop'
 
@@ -26,7 +27,10 @@ export default defineEventHandler(async event => {
     }
     return result
   })
-  if (!order.replay) securityLog('order_created', { id: order.id, method: input.paymentMethod, source: input.source ?? '' })
+  if (!order.replay) {
+    securityLog('order_created', { id: order.id, method: input.paymentMethod, source: input.source ?? '' })
+    notifyReceived(db, 'order', order.id, order.token)
+  }
   const prompt = !order.replay && input.paymentMethod === 'mpesa' && mpesa ? await sendPrompt(db, mpesa, order.id) : null
   setResponseStatus(event, 201)
   return { reference: order.reference, token: order.token, promptSent: prompt !== null && 'ok' in prompt }

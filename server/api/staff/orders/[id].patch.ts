@@ -5,6 +5,7 @@ import { useDb } from '../../../utils/db'
 import { requireStaff } from '../../../utils/auth'
 import { notFound, rateLimit, readValid, securityLog } from '../../../utils/http'
 import { orderUpdateSchema, updateOrder } from '../../../utils/shop'
+import { jobSnapshot, notifyChange } from '../../../utils/notify'
 
 const MESSAGES = {
   cancelled: 'This order is cancelled. Restore it before taking money, or refund what came in.',
@@ -26,11 +27,13 @@ export default defineEventHandler(async event => {
     securityLog('access_denied', { staff: staff.id, path: '/api/staff/orders refund' })
     throw createError({ statusCode: 403, statusMessage: 'Forbidden', data: { message: 'Only an admin can record a refund.' } })
   }
+  const before = jobSnapshot(db, 'order', id)
   const result = updateOrder(db, id, change, staff.id)
   if ('error' in result) {
     if (result.error === 'not_found') throw notFound()
     throw createError({ statusCode: 409, statusMessage: 'Conflict', data: { message: MESSAGES[result.error] } })
   }
+  notifyChange(db, 'order', id, before)
   securityLog('order_updated', { staff: staff.id, order: id, status: change.status, payment: change.payment?.cents, refund: change.refund?.cents, reviewed: !!change.reviewed })
   return result.order
 })
