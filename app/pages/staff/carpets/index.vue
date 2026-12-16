@@ -11,7 +11,7 @@ const { api } = useStaff()
 
 interface Row {
   id: number; reference: string; status: BookingStatus; customerName: string; phone: string; handover: 'pickup' | 'dropoff'; location: string
-  preferredDate: string; preferredSlot: string; estimateCents: number | null; finalPriceCents: number | null; createdAt: number; source: string
+  preferredDate: string; preferredSlot: string; quoteOnly: boolean; estimateCents: number | null; finalPriceCents: number | null; createdAt: number; source: string
 }
 const initial = String(useRoute().query.status ?? '')
 const status = ref<BookingStatus | ''>((STATUSES as readonly string[]).includes(initial) ? (initial as BookingStatus) : '')
@@ -85,6 +85,7 @@ const total = computed(() => Object.values(counts.value).reduce((a, b) => a + b,
             <span class="font-bold text-night">
               <template v-if="b.finalPriceCents !== null">{{ formatKes(b.finalPriceCents) }}</template>
               <template v-else-if="b.estimateCents !== null">~{{ formatKes(b.estimateCents) }}</template>
+              <template v-else-if="b.quoteOnly">Quote needed</template>
               <template v-else>No price yet</template>
             </span>
             <span class="text-ink-soft">{{ formatWhen(b.createdAt) }}<template v-if="b.source"> · QR {{ b.source }}</template></span>

@@ -160,3 +160,28 @@ describe('bookings', () => {
     expect(listBookings(db, { status: 'received' }).counts.received).toBe(2)
   })
 })
+
+describe('carpet quote-only requests', () => {
+  it('needs sizes unless a quote is asked for', () => {
+    expect(bookingInputSchema.safeParse(valid({ items: [] })).success).toBe(false)
+    expect(bookingInputSchema.safeParse(valid({ items: [], quoteOnly: true })).success).toBe(true)
+  })
+
+  it('saves no sizes and no estimate, and tells staff and the customer', () => {
+    setCarpetRates(db, { rateCentsPerSqft: 3000, minChargeCents: 0, pickupFeeCents: 0 }, staffId)
+    const made = createBooking(db, bookingInputSchema.parse(valid({ items: [], quoteOnly: true })))
+    expect(made.estimateCents).toBeNull()
+    const staff = bookingForStaff(db, made.id)!
+    expect(staff.quoteOnly).toBe(true)
+    expect(staff.items).toEqual([])
+    expect(bookingForCustomer(db, made.token)?.quoteOnly).toBe(true)
+  })
+
+  it('ignores sizes sent with a quote request, and a normal booking is not quote-only', () => {
+    const quote = createBooking(db, bookingInputSchema.parse(valid({ quoteOnly: true })))
+    expect(bookingForStaff(db, quote.id)!.items).toEqual([])
+    const normal = createBooking(db, bookingInputSchema.parse(valid()))
+    expect(bookingForStaff(db, normal.id)!.quoteOnly).toBe(false)
+    expect(bookingForStaff(db, normal.id)!.items).toHaveLength(1)
+  })
+})

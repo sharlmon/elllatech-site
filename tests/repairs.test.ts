@@ -37,14 +37,21 @@ describe('repair form validation', () => {
     expect(repairInputSchema.safeParse(valid({ model: undefined, description: undefined })).success).toBe(true)
   })
 
-  it('rejects bad phones, unknown devices or problems, missing brand, past dates, extra fields and filled honeypots', () => {
+  it('rejects bad phones, unknown devices or problems, past dates, extra fields and filled honeypots', () => {
     expect(repairInputSchema.safeParse(valid({ phone: '12345' })).success).toBe(false)
     expect(repairInputSchema.safeParse(valid({ deviceType: 'toaster' })).success).toBe(false)
     expect(repairInputSchema.safeParse(valid({ problem: 'haunted' })).success).toBe(false)
-    expect(repairInputSchema.safeParse(valid({ brand: ' ' })).success).toBe(false)
     expect(repairInputSchema.safeParse(valid({ preferredDate: '2020-01-01' })).success).toBe(false)
     expect(repairInputSchema.safeParse(valid({ passcode: '1234' })).success).toBe(false)
     expect(repairInputSchema.safeParse(valid({ website: 'spam' })).success).toBe(false)
+  })
+})
+
+describe('repair make is optional', () => {
+  it('books a repair with no make or model, and shows it as empty', () => {
+    expect(repairInputSchema.safeParse(valid({ brand: undefined, model: undefined })).success).toBe(true)
+    const made = book({ brand: ' ', model: undefined })
+    expect(repairForStaff(db, made.id)?.brand).toBe('')
   })
 })
 

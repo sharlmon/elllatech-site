@@ -77,3 +77,20 @@ export function useCustomer() {
 export function apiMessage(err: unknown, fallback = 'Something went wrong. Please try again.') {
   return (err as { data?: { data?: { message?: string } } }).data?.data?.message ?? fallback
 }
+
+/**
+ * What to tell someone whose request did not go through. A network failure (no status from the server)
+ * is "uncertain": the request may have arrived, and sending again is safe because the same key is reused
+ * and the server answers a repeat with the first booking instead of making a second one.
+ */
+export function sendFailure(err: unknown) {
+  const e = (err ?? {}) as { statusCode?: number; data?: { data?: { message?: string; fields?: Record<string, string> } } }
+  const offline = import.meta.client && !navigator.onLine
+  const uncertain = !e.statusCode && !offline
+  const message = offline
+    ? 'You are offline. Your answers are kept on this screen. Send again when you have signal.'
+    : uncertain
+      ? 'We could not confirm that your request arrived. It may have gone through. Tap Send again: it is safe, and you will not be booked twice.'
+      : e.data?.data?.message ?? 'Something went wrong. Please try again, or message us on WhatsApp.'
+  return { message, fields: e.data?.data?.fields ?? {}, uncertain, offline }
+}

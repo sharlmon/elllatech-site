@@ -14,6 +14,8 @@ const online = cfg.bookingApi
 usePageSeo('Book a carpet wash', 'Book a carpet wash with ELLLATECH: enter your carpet sizes, see the estimated price, and choose collection or drop-off.')
 
 interface Carpet { length: number | null; width: number | null; label: string }
+// People at the gate often have no tape measure: they can ask for a quote and we measure when we receive the carpets.
+const sizeKnown = ref(true)
 const carpets = ref<Carpet[]>([{ length: null, width: null, label: '' }])
 const handover = ref<'pickup' | 'dropoff'>(useRoute().query.handover === 'dropoff' ? 'dropoff' : 'pickup')
 const location = ref('')
@@ -42,7 +44,7 @@ const sized = computed(() =>
     .filter(c => c.length && c.width && c.length >= 0.5 && c.width >= 0.5 && c.length <= 40 && c.width <= 40)
     .map(c => ({ lengthDft: Math.round(c.length! * 10), widthDft: Math.round(c.width! * 10) }))
 )
-const estimate = computed(() => (rates.value && sized.value.length === carpets.value.length ? estimateCents(sized.value, rates.value, handover.value) : null))
+const estimate = computed(() => (sizeKnown.value && rates.value && sized.value.length === carpets.value.length ? estimateCents(sized.value, rates.value, handover.value) : null))
 const area = computed(() => totalSqft(sized.value))
 
 function addCarpet() {
@@ -65,7 +67,8 @@ function payload() {
     location: location.value.trim(),
     preferredDate: preferredDate.value,
     preferredSlot: preferredSlot.value,
-    items: carpets.value.map(c => ({ length: Number(c.length), width: Number(c.width), ...(c.label.trim() ? { label: c.label.trim() } : {}) })),
+    ...(sizeKnown.value ? {} : { quoteOnly: true }),
+    items: sizeKnown.value ? carpets.value.map(c => ({ length: Number(c.length), width: Number(c.width), ...(c.label.trim() ? { label: c.label.trim() } : {}) })) : [],
     ...(notes.value.trim() ? { notes: notes.value.trim() } : {}),
     ...(source.value ? { source: source.value } : {}),
     ...(website.value ? { website: website.value } : {})
@@ -77,7 +80,7 @@ function whatsappText() {
   const lines = [
     'Hello ELLLATECH, I would like to book a carpet wash.',
     '',
-    ...p.items.map((c, i) => `Carpet ${i + 1}: ${c.length} x ${c.width} ft${c.label ? ` (${c.label})` : ''}`),
+    ...(p.quoteOnly ? ['I do not know the sizes yet. Please send me a quote.'] : p.items.map((c, i) => `Carpet ${i + 1}: ${c.length} x ${c.width} ft${c.label ? ` (${c.label})` : ''}`)),
     `${p.handover === 'pickup' ? `Please collect from: ${p.location}` : 'I will drop them off.'}`,
     `Preferred day: ${p.preferredDate}, ${SLOT_TEXT[p.preferredSlot]}`,
     `Name: ${p.name}`,
@@ -123,7 +126,7 @@ async function next() {
 
 function allErrors() {
   const e: Record<string, string> = {}
-  carpets.value.forEach((c, i) => {
+  if (sizeKnown.value) carpets.value.forEach((c, i) => {
     if (!c.length || !c.width || c.length < 0.5 || c.width < 0.5 || c.length > 40 || c.width > 40) e[`items.${i}`] = 'Enter both sizes in feet, between 0.5 and 40.'
   })
   if (handover.value === 'pickup' && location.value.trim().length < 2) e.location = 'Tell us where to collect the carpets.'
@@ -152,14 +155,16 @@ async function submit() {
     else formError.value = 'Online booking is not open yet. Please call or visit us.'
     return
   }
+  if (sending.value) return
+  if (!navigator.onLine) { formError.value = sendFailure(null).message; return }
   sending.value = true
   try {
     done.value = await customerSession.submit('/api/bookings', payload())
     window.scrollTo({ top: 0, behavior: 'auto' })
   } catch (err: unknown) {
-    const data = (err as { data?: { data?: { message?: string; fields?: Record<string, string> } } }).data?.data
-    errors.value = data?.fields ?? {}
-    formError.value = data?.message ?? 'Something went wrong. Please try again, or message us on WhatsApp.'
+    const f = sendFailure(err)
+    errors.value = f.fields
+    formError.value = f.message
     if (Object.keys(errors.value).length) await showFirstError()
   } finally {
     sending.value = false
@@ -169,13 +174,18 @@ async function submit() {
 const trackPath = computed(() => (done.value ? `/track/${done.value.token}/` : ''))
 const trackUrl = computed(() => (import.meta.client && done.value ? new URL(`${useRuntimeConfig().app.baseURL}track/${done.value.token}/`, window.location.origin).toString() : ''))
 const field = 'mt-1 block w-full rounded-[11px] border border-field bg-white px-4 py-3 text-night outline-none focus:border-deep focus:ring-2 focus:ring-soft/40 aria-[invalid=true]:border-red-600 aria-[invalid=true]:ring-1 aria-[invalid=true]:ring-red-600'
+const summaryRows = computed(() => [
+  { label: 'Request', value: sizeKnown.value ? 'Carpet wash booking' : 'Carpet wash quote' },
+  { label: 'Carpets', value: sizeKnown.value ? `${carpets.value.length} · ${area.value.toLocaleString('en-KE')} sq ft` : 'Measured by us' },
+  { label: handover.value === 'pickup' ? 'Collect' : 'Drop off', value: `${dayText.value}, ${SLOT_TEXT[preferredSlot.value]}` }
+])
 const dayText = computed(() => preferredDate.value ? new Date(`${preferredDate.value}T12:00:00+03:00`).toLocaleDateString('en-KE', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Africa/Nairobi' }) : '')
 </script>
 
 <template>
   <LagoonPage eyebrow="Carpet care" icon="carpet">
     <template #intro>
-      <h1>{{ done ? 'Booking received' : 'Book a carpet wash' }}</h1>
+      <h1>{{ done ? (sizeKnown ? 'Booking received' : 'Quote request received') : 'Book a carpet wash' }}</h1>
       <p v-if="!done">Carpet sizes and {{ handover === 'pickup' ? 'pick-up' : 'drop-off' }} date.</p>
     </template>
     <section class="lagoon-panel">
@@ -185,8 +195,8 @@ const dayText = computed(() => preferredDate.value ? new Date(`${preferredDate.v
         <p class="mt-3 text-lg text-ink-soft">Your booking number is</p>
         <p class="mt-2"><span class="code-chip text-3xl sm:text-4xl">{{ done.reference }}</span></p>
         <p v-if="done.estimateCents !== null" class="mt-4 text-lg">Estimated price: <strong>{{ formatKes(done.estimateCents) }}</strong></p>
-        <p class="mt-2 text-sm text-ink-soft">We measure the carpets when we receive them and confirm the final price before washing.</p>
-        <p class="mt-6 text-ink-soft">We will call or message you soon to confirm the day and time.</p>
+        <p class="mt-2 text-sm text-ink-soft">{{ sizeKnown ? 'We measure the carpets when we receive them and confirm the final price before washing.' : 'We measure your carpets, then send you the price. Nothing is washed until you agree to it.' }}</p>
+        <BookingSummary :rows="summaryRows" :next="sizeKnown ? 'We call or message you soon to confirm the day and time.' : 'We call or message you to agree a day, then measure and send you the price.'" />
         <div class="mt-7 flex flex-col gap-3">
           <NuxtLink :to="trackPath" class="btn btn-primary !py-3.5 text-lg">Track your booking <Icon name="arrow" :size="20" /></NuxtLink>
           <a v-if="contact.hasWhatsapp" :href="contact.whatsapp(`Hello ELLLATECH, I have just booked a carpet wash. My booking number is ${done.reference}.`)" target="_blank" rel="noopener" class="btn btn-outline">
@@ -208,8 +218,22 @@ const dayText = computed(() => preferredDate.value ? new Date(`${preferredDate.v
           <fieldset v-show="step === 1" data-step="1" class="booking-step">
             <legend class="sr-only">Your carpets</legend>
             <h2 class="text-xl">Your carpets</h2>
-            <p class="mt-1 text-sm text-ink-soft">Length and width in feet. A rough size is fine: we measure when we receive them.</p>
-            <div v-for="(c, i) in carpets" :key="i" class="mt-4 rounded-2xl border p-4" :class="errors[`items.${i}`] ? 'border-red-600' : 'border-line'">
+            <fieldset class="mt-3">
+              <legend class="font-semibold text-night">Do you know the size?</legend>
+              <div class="mt-2 grid gap-2">
+                <label class="flex cursor-pointer items-center gap-3 rounded-xl border-2 px-4 py-3" :class="sizeKnown ? 'border-deep bg-mist' : 'border-line'">
+                  <input v-model="sizeKnown" type="radio" :value="true" class="accent-[#1a5fc0]" />
+                  <span class="font-semibold text-night">Yes, enter the sizes</span>
+                </label>
+                <label class="flex cursor-pointer items-center gap-3 rounded-xl border-2 px-4 py-3" :class="!sizeKnown ? 'border-deep bg-mist' : 'border-line'">
+                  <input v-model="sizeKnown" type="radio" :value="false" class="accent-[#1a5fc0]" />
+                  <span class="font-semibold text-night">Not yet, ask for a quote</span>
+                </label>
+              </div>
+            </fieldset>
+            <p v-if="!sizeKnown" class="mt-4 rounded-2xl bg-mist p-4 text-sm text-night"><strong>How the price is confirmed.</strong> The price depends on the size of each carpet. We measure them, send you the price, and wash only after you agree to it.</p>
+            <p v-else class="mt-3 text-sm text-ink-soft">Length and width in feet. A rough size is fine: we measure when we receive them.</p>
+            <template v-if="sizeKnown"><div v-for="(c, i) in carpets" :key="i" class="mt-4 rounded-2xl border p-4" :class="errors[`items.${i}`] ? 'border-red-600' : 'border-line'">
               <div class="flex items-center justify-between">
                 <span class="font-semibold text-night">Carpet {{ i + 1 }}</span>
                 <button v-if="carpets.length > 1" type="button" class="text-sm font-semibold text-deep underline" @click="removeCarpet(i)">Remove</button>
@@ -227,7 +251,7 @@ const dayText = computed(() => preferredDate.value ? new Date(`${preferredDate.v
               </label>
               <p v-if="errors[`items.${i}`]" :id="`carpet-error-${i}`" class="mt-2 text-sm font-semibold text-red-700">{{ errors[`items.${i}`] }}</p>
             </div>
-            <button v-if="carpets.length < 10" type="button" class="mt-4 inline-flex items-center gap-2 font-semibold text-deep" @click="addCarpet"><Icon name="plus" :size="18" /> Add another carpet</button>
+            <button v-if="carpets.length < 10" type="button" class="mt-4 inline-flex items-center gap-2 font-semibold text-deep" @click="addCarpet"><Icon name="plus" :size="18" /> Add another carpet</button></template>
           </fieldset>
 
           <!-- Step 2: collection and day -->
@@ -288,7 +312,7 @@ const dayText = computed(() => preferredDate.value ? new Date(`${preferredDate.v
             <dl class="mt-6 divide-y divide-line rounded-2xl bg-grouped px-4 text-sm">
               <div class="flex flex-wrap items-start justify-between gap-x-4 gap-y-1 py-3">
                 <dt class="shrink-0 text-ink-soft">Carpets</dt>
-                <dd class="flex-[1_1_8em] text-right font-semibold text-night">{{ carpets.map(c => `${c.length ?? '?'} x ${c.width ?? '?'} ft`).join(', ') }}</dd>
+                <dd class="flex-[1_1_8em] text-right font-semibold text-night">{{ sizeKnown ? carpets.map(c => `${c.length ?? '?'} x ${c.width ?? '?'} ft`).join(', ') : 'Quote requested, we measure' }}</dd>
                 <button type="button" class="shrink-0 font-semibold text-deep underline" @click="goTo(1)">Change<span class="sr-only"> carpets</span></button>
               </div>
               <div class="flex flex-wrap items-start justify-between gap-x-4 gap-y-1 py-3">
@@ -306,6 +330,7 @@ const dayText = computed(() => preferredDate.value ? new Date(`${preferredDate.v
                 <p class="text-lavender">Estimated price<template v-if="area"> · {{ area.toLocaleString('en-KE') }} sq ft</template></p>
                 <p class="text-base font-semibold leading-tight min-[400px]:text-lg sm:text-3xl">
                   <template v-if="estimate !== null">{{ formatKes(estimate) }}</template>
+                  <template v-else-if="!sizeKnown">Quote on request</template>
                   <template v-else-if="online && rates && rates.rateCentsPerSqft === null">To be confirmed</template>
                   <template v-else-if="!online">To be confirmed</template>
                   <template v-else>Enter the sizes</template>
@@ -315,7 +340,7 @@ const dayText = computed(() => preferredDate.value ? new Date(`${preferredDate.v
                 <button v-if="step > 1" type="button" class="grid h-11 w-11 place-items-center rounded-full border border-white/40 text-white hover:bg-white/10" aria-label="Back to the previous step" @click="goTo(step - 1)"><Icon name="arrow-left" :size="20" /></button>
                 <button type="submit" class="btn bg-sun text-night hover:bg-[#ffa73d] disabled:opacity-60 sm:!py-3.5 sm:text-lg" :disabled="sending">
                   <template v-if="step < STEPS.length">Next <Icon name="arrow-right" :size="18" /></template>
-                  <template v-else-if="online">{{ sending ? 'Sending...' : 'Book now' }}</template>
+                  <template v-else-if="online">{{ sending ? 'Sending...' : formError && !Object.keys(errors).length ? 'Send again' : sizeKnown ? 'Book now' : 'Ask for a quote' }}</template>
                   <template v-else><Icon name="whatsapp" :size="22" /> Book on WhatsApp</template>
                 </button>
               </div>

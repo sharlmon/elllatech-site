@@ -61,7 +61,9 @@ export const bookingInputSchema = z
     location: text(160),
     preferredDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
     preferredSlot: z.enum(SLOTS),
-    items: z.array(z.strictObject({ length: feet, width: feet, label: text(40).optional() })).min(1).max(MAX_ITEMS),
+    // A person with no tape measure can ask for a quote instead: no sizes, no guessed price.
+    quoteOnly: z.boolean().optional(),
+    items: z.array(z.strictObject({ length: feet, width: feet, label: text(40).optional() })).max(MAX_ITEMS),
     notes: text(500).optional(),
     source: z.string().regex(/^[a-z0-9-]{1,24}$/).optional(),
     // Bots fill in every field; people never see this one.
@@ -69,6 +71,7 @@ export const bookingInputSchema = z
   })
   .superRefine((v, ctx) => {
     if (!normaliseKenyanPhone(v.phone)) ctx.addIssue({ code: 'custom', path: ['phone'], message: 'Enter a Kenyan mobile number, such as 0712 345 678.' })
+    if (!v.quoteOnly && v.items.length < 1) ctx.addIssue({ code: 'custom', path: ['items'], message: 'Add the size of at least one carpet, or ask for a quote.' })
     if (v.handover === 'pickup' && v.location.length < 2) ctx.addIssue({ code: 'custom', path: ['location'], message: 'Tell us where to collect the carpets (house or block number).' })
     const today = nairobiToday()
     const latest = nairobiToday(new Date(Date.now() + 30 * 86400_000))
@@ -79,8 +82,10 @@ export type BookingInput = z.infer<typeof bookingInputSchema>
 
 export function createBooking(db: DatabaseSync, input: BookingInput, token = randomToken()) {
   const rates = getCarpetRates(db)
-  const items = input.items.map(i => ({ lengthDft: i.length, widthDft: i.width, label: i.label ?? '' }))
-  const estimate = estimateCents(items, rates, input.handover as Handover)
+  const quoteOnly = input.quoteOnly === true
+  // Quote-only requests carry no sizes and no estimate; staff measure and set the price.
+  const items = quoteOnly ? [] : input.items.map(i => ({ lengthDft: i.length, widthDft: i.width, label: i.label ?? '' }))
+  const estimate = quoteOnly ? null : estimateCents(items, rates, input.handover as Handover)
   const now = Date.now()
 
   return transaction(db, () => {
@@ -90,12 +95,12 @@ export function createBooking(db: DatabaseSync, input: BookingInput, token = ran
     const result = db
       .prepare(
         `INSERT INTO bookings (reference, track_hash, service, status, customer_name, phone, handover, location, preferred_date, preferred_slot, notes, source,
-           estimate_cents, rate_cents_per_sqft, pickup_fee_cents, min_charge_cents, created_at, updated_at)
-         VALUES (?, ?, 'carpet', 'received', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+           estimate_cents, rate_cents_per_sqft, pickup_fee_cents, min_charge_cents, quote_only, created_at, updated_at)
+         VALUES (?, ?, 'carpet', 'received', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
       )
       .run(
         reference, sha256(token), input.name, normaliseKenyanPhone(input.phone)!, input.handover, input.location, input.preferredDate, input.preferredSlot,
-        input.notes ?? '', input.source ?? '', estimate, rates.rateCentsPerSqft, rates.pickupFeeCents, rates.minChargeCents, now, now
+        input.notes ?? '', input.source ?? '', estimate, rates.rateCentsPerSqft, rates.pickupFeeCents, rates.minChargeCents, quoteOnly ? 1 : 0, now, now
       )
     const id = Number(result.lastInsertRowid)
     const addItem = db.prepare('INSERT INTO booking_items (booking_id, position, length_dft, width_dft, label) VALUES (?, ?, ?, ?, ?)')
@@ -110,10 +115,10 @@ export function createBooking(db: DatabaseSync, input: BookingInput, token = ran
 interface BookingRow {
   id: number; reference: string; status: BookingStatus; customer_name: string; phone: string; handover: Handover; location: string
   preferred_date: string; preferred_slot: string; notes: string; source: string; estimate_cents: number | null; final_price_cents: number | null
-  paid_cents: number; created_at: number; updated_at: number
+  paid_cents: number; quote_only: number; created_at: number; updated_at: number
 }
 
-const BOOKING_COLUMNS = 'id, reference, status, customer_name, phone, handover, location, preferred_date, preferred_slot, notes, source, estimate_cents, final_price_cents, paid_cents, created_at, updated_at'
+const BOOKING_COLUMNS = 'id, reference, status, customer_name, phone, handover, location, preferred_date, preferred_slot, notes, source, estimate_cents, final_price_cents, paid_cents, quote_only, created_at, updated_at'
 
 function items(db: DatabaseSync, id: number) {
   return (db.prepare('SELECT length_dft, width_dft, label FROM booking_items WHERE booking_id = ? ORDER BY position').all(id) as { length_dft: number; width_dft: number; label: string }[])
@@ -134,7 +139,7 @@ export function bookingForCustomer(db: DatabaseSync, token: string) {
   if (!b) return null
   return {
     reference: b.reference, status: b.status, firstName: b.customer_name.split(' ')[0], handover: b.handover,
-    preferredDate: b.preferred_date, preferredSlot: b.preferred_slot, estimateCents: b.estimate_cents, finalPriceCents: b.final_price_cents, paidCents: Math.max(0, b.paid_cents),
+    preferredDate: b.preferred_date, preferredSlot: b.preferred_slot, estimateCents: b.estimate_cents, finalPriceCents: b.final_price_cents, paidCents: Math.max(0, b.paid_cents), quoteOnly: b.quote_only === 1,
     items: items(db, b.id), events: events(db, b.id, false).filter(e => e.kind !== 'note'), createdAt: b.created_at
   }
 }
@@ -180,7 +185,7 @@ export function listBookings(db: DatabaseSync, query: z.infer<typeof listQuerySc
 const toStaffView = (b: BookingRow) => ({
   id: b.id, reference: b.reference, status: b.status, customerName: b.customer_name, phone: b.phone, handover: b.handover, location: b.location,
   preferredDate: b.preferred_date, preferredSlot: b.preferred_slot, notes: b.notes, source: b.source,
-  estimateCents: b.estimate_cents, finalPriceCents: b.final_price_cents, paidCents: b.paid_cents, createdAt: b.created_at, updatedAt: b.updated_at
+  estimateCents: b.estimate_cents, finalPriceCents: b.final_price_cents, paidCents: b.paid_cents, quoteOnly: b.quote_only === 1, createdAt: b.created_at, updatedAt: b.updated_at
 })
 
 export function bookingForStaff(db: DatabaseSync, id: number) {

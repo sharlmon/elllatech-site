@@ -5,7 +5,7 @@ import { STATUS_FLOW, SLOT_TEXT, formatDate, statusText, type BookingStatus, typ
 
 export interface TrackedCarpet {
   kind: 'carpet'; reference: string; status: BookingStatus; firstName: string; handover: Handover; preferredDate: string; preferredSlot: string
-  estimateCents: number | null; finalPriceCents: number | null; paidCents: number; items: { lengthFt: number; widthFt: number; label: string }[]
+  quoteOnly?: boolean; estimateCents: number | null; finalPriceCents: number | null; paidCents: number; items: { lengthFt: number; widthFt: number; label: string }[]
   events: { kind: string; status: string | null; priceCents: number | null; at: number }[]
 }
 
@@ -45,7 +45,8 @@ function when(status: string) {
       <div><dt class="text-sm text-ink-soft">Handover</dt><dd class="font-semibold text-night">{{ booking.handover === 'pickup' ? 'We collect and return' : 'You drop off and collect' }}</dd></div>
       <div class="sm:col-span-2">
         <dt class="text-sm text-ink-soft">Carpets</dt>
-        <dd class="font-semibold text-night"><span v-for="(c, i) in booking.items" :key="i" class="block">{{ c.lengthFt }} x {{ c.widthFt }} ft<template v-if="c.label"> · {{ c.label }}</template></span></dd>
+        <dd v-if="booking.quoteOnly && !booking.items.length" class="font-semibold text-night">You asked for a quote. We measure the carpets, send you the price, and wash only after you agree.</dd>
+        <dd v-else class="font-semibold text-night"><span v-for="(c, i) in booking.items" :key="i" class="block">{{ c.lengthFt }} x {{ c.widthFt }} ft<template v-if="c.label"> · {{ c.label }}</template></span></dd>
       </div>
       <div class="sm:col-span-2">
         <dt class="text-sm text-ink-soft">{{ booking.finalPriceCents !== null ? 'Price' : 'Estimated price' }}</dt>

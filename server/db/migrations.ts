@@ -368,5 +368,12 @@ CREATE TABLE submissions (
   PRIMARY KEY (customer_id, kind, key_hash)
 );
 `
+  },
+  {
+    id: 7,
+    name: 'carpet quote-only requests',
+    sql: `
+ALTER TABLE bookings ADD COLUMN quote_only INTEGER NOT NULL DEFAULT 0 CHECK (quote_only IN (0, 1));
+`
   }
 ]

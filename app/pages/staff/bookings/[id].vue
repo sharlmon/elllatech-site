@@ -12,7 +12,7 @@ const base = useRuntimeConfig().app.baseURL
 
 interface Booking {
   id: number; reference: string; status: BookingStatus; customerName: string; phone: string; handover: 'pickup' | 'dropoff'; location: string
-  preferredDate: string; preferredSlot: string; notes: string; source: string; estimateCents: number | null; finalPriceCents: number | null
+  preferredDate: string; preferredSlot: string; notes: string; source: string; quoteOnly: boolean; estimateCents: number | null; finalPriceCents: number | null
   paidCents: number; payments: JobPayment[]
   createdAt: number; items: { lengthFt: number; widthFt: number; label: string }[]
   events: { kind: string; status: string | null; priceCents: number | null; at: number; note?: string; by?: string | null }[]
@@ -107,6 +107,7 @@ const field = 'mt-1 block w-full rounded-xl border border-field bg-white px-3 py
               <div><dt class="text-sm text-ink-soft">Preferred day</dt><dd class="font-semibold">{{ formatDate(b.preferredDate) }}, {{ SLOT_TEXT[b.preferredSlot] }}</dd></div>
               <div><dt class="text-sm text-ink-soft">Handover</dt><dd class="font-semibold">{{ b.handover === 'pickup' ? `Collect from ${b.location}` : 'Customer drops off' }}</dd></div>
               <div class="sm:col-span-2">
+                <p v-if="b.quoteOnly" class="mb-2 rounded-xl bg-amber-50 px-3 py-2 text-sm font-semibold text-amber-900">Quote request: no sizes given. Measure the carpets, set the price below, and get the customer's OK before washing.</p>
                 <dt class="text-sm text-ink-soft">Carpets ({{ totalSqft(b.items.map(i => ({ lengthDft: Math.round(i.lengthFt * 10), widthDft: Math.round(i.widthFt * 10) }))) }} sq ft as booked)</dt>
                 <dd v-for="(c, i) in b.items" :key="i" class="font-semibold">{{ c.lengthFt }} x {{ c.widthFt }} ft<template v-if="c.label"> · {{ c.label }}</template></dd>
               </div>

@@ -21,7 +21,7 @@ export const repairInputSchema = z
     name: text(80).pipe(z.string().min(2)),
     phone: z.string().max(20),
     deviceType: z.enum(DEVICE_TYPES),
-    brand: text(40).pipe(z.string().min(1)),
+    brand: text(40).optional(),
     model: text(60).optional(),
     problem: z.enum(PROBLEMS),
     description: text(500).optional(),
@@ -51,7 +51,7 @@ export function createRepair(db: DatabaseSync, input: RepairInput, token = rando
          VALUES (?, ?, 'received', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
       )
       .run(
-        reference, sha256(token), input.name, normaliseKenyanPhone(input.phone)!, input.deviceType, input.brand, input.model ?? '', input.problem,
+        reference, sha256(token), input.name, normaliseKenyanPhone(input.phone)!, input.deviceType, input.brand ?? '', input.model ?? '', input.problem,
         input.description ?? '', input.preferredDate, input.preferredSlot, input.source ?? '', now, now
       )
     const id = Number(result.lastInsertRowid)
