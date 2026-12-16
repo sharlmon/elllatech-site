@@ -79,7 +79,7 @@ const total = computed(() => Object.values(counts.value).reduce((a, b) => a + b,
             <span class="rounded-full px-2.5 py-1 text-xs font-bold" :class="chip[r.status]">{{ STAFF_REPAIR_STATUS[r.status] }}</span>
           </div>
           <p class="mt-2 font-semibold text-night">{{ r.customerName }}</p>
-          <p class="text-sm text-ink-soft">{{ DEVICE_TEXT[r.deviceType] }} · {{ [r.brand, r.model].filter(Boolean).join(" ") }} · {{ PROBLEM_TEXT[r.problem] }}</p>
+          <p class="text-sm text-ink-soft">{{ [DEVICE_TEXT[r.deviceType], [r.brand, r.model].filter(Boolean).join(" "), PROBLEM_TEXT[r.problem]].filter(Boolean).join(" · ") }}</p>
           <div class="mt-2 flex items-center justify-between gap-2 text-sm">
             <span class="font-bold text-night">
               <template v-if="r.finalPriceCents !== null">{{ formatKes(r.finalPriceCents) }}</template>

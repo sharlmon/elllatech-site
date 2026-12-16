@@ -140,7 +140,7 @@ const field = 'mt-1 block w-full rounded-xl border border-field bg-white px-3 py
           <div class="rounded-2xl border border-line bg-white p-5">
             <h2 class="text-lg">Device</h2>
             <dl class="mt-3 grid gap-3 sm:grid-cols-2">
-              <div><dt class="text-sm text-ink-soft">Device</dt><dd class="font-semibold">{{ DEVICE_TEXT[r.deviceType] }}, {{ [r.brand, r.model].filter(Boolean).join(" ") }}</dd></div>
+              <div><dt class="text-sm text-ink-soft">Device</dt><dd class="font-semibold">{{ [DEVICE_TEXT[r.deviceType], [r.brand, r.model].filter(Boolean).join(" ")].filter(Boolean).join(", ") }}</dd></div>
               <div><dt class="text-sm text-ink-soft">Problem</dt><dd class="font-semibold">{{ PROBLEM_TEXT[r.problem] }}</dd></div>
               <div class="sm:col-span-2"><dt class="text-sm text-ink-soft">Bringing it in</dt><dd class="font-semibold">{{ formatDate(r.preferredDate) }}, {{ SLOT_TEXT[r.preferredSlot] }}</dd></div>
               <div v-if="r.description" class="sm:col-span-2"><dt class="text-sm text-ink-soft">Customer's words</dt><dd class="whitespace-pre-line">{{ r.description }}</dd></div>
