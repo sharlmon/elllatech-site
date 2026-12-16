@@ -70,7 +70,14 @@ export function customerFromGoogle(db: DatabaseSync, g: { sub: string; email: st
   if (!row) {
     const existing = byEmail(db, g.email)
     if (existing) {
-      // Google has verified this address, so whoever holds the Google account holds the email.
+      // Google has verified this address, so whoever holds the Google account holds the email. If nobody
+      // had confirmed it before, the password may be a stranger's who signed up with this address first:
+      // drop it, their sessions, their emailed links and the phone number they typed.
+      if (existing.email_verified_at === null) {
+        db.prepare('UPDATE customers SET google_sub = ?, password_hash = NULL, name = ?, phone = NULL WHERE id = ?').run(g.sub, g.name, existing.id)
+        db.prepare('DELETE FROM customer_sessions WHERE customer_id = ?').run(existing.id)
+        db.prepare('DELETE FROM customer_tokens WHERE customer_id = ?').run(existing.id)
+      }
       db.prepare('UPDATE customers SET google_sub = ?, email_verified_at = COALESCE(email_verified_at, ?) WHERE id = ?').run(g.sub, now, existing.id)
     } else {
       db.prepare('INSERT INTO customers (email, name, google_sub, email_verified_at, created_at, last_login_at) VALUES (?, ?, ?, ?, ?, ?)').run(normaliseEmail(g.email), g.name, g.sub, now, now, now)

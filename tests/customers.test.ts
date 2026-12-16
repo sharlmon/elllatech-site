@@ -96,8 +96,27 @@ describe('customer accounts', () => {
     expect(customerFromGoogle(db, { sub: 'g1', email: 'amina@example.com', name: 'Amina' })?.id).toBe(fresh!.id)
     await registerCustomer(db, input)
     const linked = customerFromGoogle(db, { sub: 'g2', email: 'WANJIRU@example.com', name: 'Wanjiru' })
-    expect(linked).toMatchObject({ google: true, hasPassword: true, verified: true })
+    expect(linked).toMatchObject({ google: true, hasPassword: false, verified: true })
     expect(db.prepare('SELECT COUNT(*) AS n FROM customers').get()).toEqual({ n: 2 })
+  })
+
+  it('keeps the password of a confirmed account when Google is linked', async () => {
+    const db = openDb(':memory:')
+    const made = await registerCustomer(db, input)
+    markVerified(db, made!.id)
+    expect(customerFromGoogle(db, { sub: 'g3', email: input.email, name: 'W' })).toMatchObject({ hasPassword: true, google: true })
+    expect(await checkCustomerCredentials(db, input.email, PASS)).not.toBeNull()
+  })
+
+  it('shuts out whoever signed up first with an address they never confirmed', async () => {
+    const db = openDb(':memory:')
+    const squatter = await registerCustomer(db, { ...input, phone: '0700000000' })
+    createEmailToken(db, squatter!.id, 'verify')
+    db.prepare("INSERT INTO customer_sessions (id_hash, customer_id, csrf_token, created_at, last_seen_at, expires_at) VALUES ('h', ?, 'c', 0, 0, 9e15)").run(squatter!.id)
+    const owner = customerFromGoogle(db, { sub: 'g4', email: input.email, name: 'Owner' })
+    expect(owner).toMatchObject({ id: squatter!.id, name: 'Owner', phone: null, hasPassword: false })
+    expect(await checkCustomerCredentials(db, input.email, PASS)).toBeNull()
+    for (const table of ['customer_sessions', 'customer_tokens']) expect(db.prepare(`SELECT COUNT(*) AS n FROM ${table}`).get()).toEqual({ n: 0 })
   })
 })
 
