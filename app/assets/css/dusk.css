@@ -1,7 +1,10 @@
 /* Estate by Day (light blue): the home page and the QR landing page. One typeface (Outfit), flat colour, one drawing. */
 .sunwash.dusk { background:#f4faff }
 .dusk .lagoon-header { background:#cfeaff; border-bottom:0; color:#0b2545 }
-.dusk .lagoon-brand { border-radius:.9rem; margin-block:.5rem }
+/* The logo file has a white square behind it. Multiplying it into the header makes the white take the header's
+   sky blue, so the mark sits straight on the page instead of in a white box. */
+.dusk .lagoon-brand { background:transparent; margin-block:.35rem }
+.dusk .lagoon-brand img { mix-blend-mode:multiply }
 .dusk .lagoon-header :is(a,button):hover { color:#0d4fae }
 .dusk .lagoon-actions > a:first-child { color:#0d4fae }
 .dusk .lagoon-actions button,.dusk .lagoon-account { background:#ffffffb3; border:1px solid #9cc8ee; color:#0b2545 }
