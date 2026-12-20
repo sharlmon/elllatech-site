@@ -12,13 +12,28 @@ const links = [
   { to: '/how-it-works/', label: 'How it works' },
   { to: '/contact/', label: 'Contact' }
 ]
-const more = [
-  { to: '/book/', label: 'Carpet wash' },
-  { to: '/book/repair/', label: 'Device repair' },
-  ...links,
-  { to: '/for-business/', label: 'For business' },
-  { to: '/quote/', label: 'Get a quote' },
-  { to: '/pricing/', label: 'Pricing' },
+// The menu is grouped by what someone came to do: the four actions first, as large tiles.
+const actions = [
+  { to: '/book/', icon: 'rug', label: 'Carpet wash' },
+  { to: '/book/repair/', icon: 'wrench', label: 'Device repair' },
+  { to: '/shop/', icon: 'bag', label: 'Shop' },
+  { to: '/track/', icon: 'box', label: 'Track a job' }
+]
+const groups = [
+  { title: 'Services', links: [
+    { to: '/services/laundry/', label: 'Laundry' },
+    { to: '/services/fintech/', label: 'M-Pesa & banking' },
+    { to: '/services/ict/', label: 'Phones & computers' },
+    { to: '/for-business/', label: 'For business' }
+  ] },
+  { title: 'Help', links: [
+    { to: '/how-it-works/', label: 'How it works' },
+    { to: '/pricing/', label: 'Prices' },
+    { to: '/quote/', label: 'Get a quote' },
+    { to: '/contact/', label: 'Contact' }
+  ] }
+]
+const small = [
   { to: '/guides/', label: 'Guides' },
   { to: '/about/', label: 'About' },
   { to: '/search/', label: 'Search' }
@@ -66,7 +81,22 @@ onBeforeUnmount(() => {
       </div>
     </div>
     <nav v-show="open" id="service-menu" aria-label="All services and pages" @click="open = false">
-      <NuxtLink no-prefetch v-for="link in more" :key="link.to" :to="link.to">{{ link.label }} <Icon name="arrow-right" :size="18" /></NuxtLink>
+      <ul class="menu-actions">
+        <li v-for="a in actions" :key="a.to">
+          <NuxtLink no-prefetch :to="a.to"><Icon :name="a.icon" :size="24" />{{ a.label }}</NuxtLink>
+        </li>
+      </ul>
+      <div class="menu-groups">
+        <div v-for="g in groups" :key="g.title">
+          <p :id="`menu-${g.title}`">{{ g.title }}</p>
+          <ul :aria-labelledby="`menu-${g.title}`">
+            <li v-for="link in g.links" :key="link.to"><NuxtLink no-prefetch :to="link.to">{{ link.label }}</NuxtLink></li>
+          </ul>
+        </div>
+      </div>
+      <ul class="menu-small">
+        <li v-for="link in small" :key="link.to"><NuxtLink no-prefetch :to="link.to">{{ link.label }}</NuxtLink></li>
+      </ul>
     </nav>
   </header>
 </template>
