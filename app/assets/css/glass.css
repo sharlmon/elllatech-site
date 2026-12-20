@@ -44,3 +44,22 @@
   .sunwash:not(.workspace)::before { background:#f4faff }
   .sunwash .lagoon-header,.sunwash .lagoon-footer,.dusk-hero { background:white; backdrop-filter:none }
 }
+
+/* Home page: each service is its own glass card */
+.dusk-services nav { display:grid; gap:.9rem; margin-top:1rem }
+.dusk-service {
+  padding:1.1rem 1.25rem; border:1px solid #ffffffd9; border-radius:1.4rem;
+  background:#ffffffb8; -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px);
+  box-shadow:0 10px 30px -18px #0b254566; transition:transform .16s ease, box-shadow .16s ease, background .16s ease;
+}
+.dusk-service:hover { background:#ffffffd9; transform:translateY(-2px); box-shadow:0 16px 34px -18px #0b254588 }
+.dusk-service:hover strong { text-decoration:none }
+.dusk-service > svg { color:#0d4fae }
+@media (min-width:840px) {
+  .dusk-services nav { column-gap:1.25rem; row-gap:1.25rem }
+  .dusk-service { padding:1.35rem 1.5rem }
+}
+@media (prefers-reduced-motion:reduce) { .dusk-service:hover { transform:none } }
+@media (prefers-reduced-transparency:reduce) { .dusk-service { background:white; backdrop-filter:none } }
+/* the QR landing page on a phone keeps its compact rows */
+@media (max-width:839px) { .dusk-qr .dusk-service { padding:.55rem .8rem; border-radius:1.1rem } .dusk-qr .dusk-services nav { gap:.6rem } }
