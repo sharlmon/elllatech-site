@@ -9,7 +9,6 @@ if (!service) throw createError({ statusCode: 404, statusMessage: 'Page not foun
 const contact = useContact()
 const others = SERVICES.filter(s => s.slug !== service.slug)
 const offerings = offeringsFor(service.slug)
-const accent = service.tile === 'tr' ? 'bg-sun' : service.tile === 'bl' ? 'bg-deep' : 'bg-soft'
 
 usePageSeo(service.name, `${service.summary} ${service.intro}`)
 useJsonLd('faq', faqData(service.faq))
@@ -27,7 +26,7 @@ useJsonLd('service', {
   <div v-if="service" :data-service="service.slug">
     <!-- Hero -->
     <section class="hero">
-      <div class="wrap grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1fr_1fr]">
+      <div class="wrap py-12 sm:py-16">
         <div>
           <Breadcrumbs :items="[{ label: 'Services', to: '/services/' }, { label: service.short }]" />
           <h1 class="mt-5 text-4xl sm:text-5xl">{{ service.name }}</h1>
@@ -42,12 +41,6 @@ useJsonLd('service', {
               <Icon name="whatsapp" :size="20" /> Ask on WhatsApp
             </a>
             <a v-else-if="contact.hasPhone" :href="contact.phoneHref" class="btn btn-outline"><Icon name="phone" :size="20" /> Call us</a>
-          </div>
-        </div>
-        <div class="relative">
-          <span class="absolute -right-3 -top-3 h-24 w-24 rounded-full sm:-right-5 sm:-top-5 sm:h-32 sm:w-32" :class="accent" aria-hidden="true" />
-          <div class="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-xl shadow-deep/15">
-            <Photo :name="service.photo" priority sizes="(min-width: 1024px) 50vw, 100vw" />
           </div>
         </div>
       </div>
