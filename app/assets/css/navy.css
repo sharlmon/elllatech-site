@@ -10,7 +10,7 @@
   color:#fff;
 }
 .sunwash:not(.workspace)::before {
-  background:linear-gradient(rgba(14,42,128,.52),rgba(10,29,92,.62)), url('/carpet/rug.webp') center / cover var(--deep-2);
+  background:linear-gradient(rgba(37,84,190,.34),rgba(24,62,160,.46)), url('/carpet/rug.webp') center / cover var(--deep-2);
 }
 .sunwash:not(.workspace) :is(h1,h2,h3,h4) { color:#fff; letter-spacing:-.035em }
 
@@ -33,7 +33,7 @@
 .lagoon-actions > a:first-child { color:#4f46e5 }
 
 /* footer: navy glass */
-.sunwash .lagoon-footer,.dusk .lagoon-footer { background:rgba(10,29,92,.7); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border-color:rgba(255,255,255,.2); color:#fff }
+.sunwash .lagoon-footer,.dusk .lagoon-footer { background:rgba(24,62,160,.72); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border-color:rgba(255,255,255,.25); color:#fff }
 .sunwash .lagoon-footer a { color:#fff }
 
 /* hero blocks: frosted glass on the navy */
@@ -89,9 +89,10 @@
 .task .lagoon-progress button:is(:enabled,[aria-current])::before { background:linear-gradient(90deg,#4f46e5,#b9b4fb) }
 
 /* words that sit straight on the rug get a soft shadow so they stay readable */
-.sunwash:not(.workspace) :is(h1,h2,.eyebrow,.task .lagoon-back,.task .lagoon-caption,.task .lagoon-intro p,.dusk-hero h1) { text-shadow:0 2px 14px rgba(5,15,51,.55) }
+.sunwash:not(.workspace) :is(h1,h2,.eyebrow,.task .lagoon-back,.task .lagoon-caption,.task .lagoon-intro p,.dusk-hero h1) { text-shadow:0 2px 14px rgba(10,32,110,.6) }
 .sunwash:not(.workspace) :is(.card,.lagoon-panel,.dusk-service,.lagoon-header,.lagoon-footer) :is(h1,h2,h3,h4,p,span) { text-shadow:none }
 .dusk-hero h1 span { color:#fff }
 .dusk-hero { background:none; -webkit-backdrop-filter:none; backdrop-filter:none; border-bottom:none }
 .task .lagoon-back,.task .lagoon-caption { color:#fff }
 .lagoon-actions > a:first-child { color:#3f38c9 }
+.task .lagoon-caption,.task .lagoon-back { font-weight:700; text-shadow:0 1px 10px rgba(10,32,110,.8) }
