@@ -1,0 +1,89 @@
+/* Navy look: the KURA / asudi.tech theme, with a carpet instead of the server-rack photo.
+   Same palette (navy, indigo, lilac), same navy veil over a fixed photo, frosted white bars and white cards.
+   Public pages only; the staff workspace keeps its plain surfaces. Loaded after glass.css, so it wins. */
+.sunwash:not(.workspace) {
+  --deep:#050f33; --deep-2:#0a1d5c; --accent:#4f46e5; --accent-300:#b9b4fb; --lilac:#ece9fb;
+  --veil:rgba(5,15,51,.58); --veil-strong:rgba(5,15,51,.9);
+  --frost:rgba(255,255,255,.98); --card-ink:#0a1233; --card-mute:#46547a; --card-line:#e6e8f3;
+  /* on the carpet: white text, lilac accents */
+  --ink:#ffffff; --color-night:#ffffff; --color-ink-soft:#c3cdee; --action:#b9b4fb; --tint:#1c2d6e; --glow:#4f46e5; --tone:#b9b4fb;
+  color:#fff;
+}
+.sunwash:not(.workspace)::before {
+  background:linear-gradient(180deg,var(--veil-strong) 0,var(--veil) 38%,var(--veil-strong)), url('/carpet/navy.webp') center / cover var(--deep);
+}
+.sunwash:not(.workspace) :is(h1,h2,h3,h4) { color:#fff; letter-spacing:-.035em }
+
+/* the same words on a light surface go back to the dark ink */
+.sunwash:not(.workspace) :is(.lagoon-panel,.dusk-ask,.booking-context,.stock-tip,.job-progress,.lagoon-choice,.card,details.bg-white,.bg-white.shadow-sm,.lagoon-header,.sun-directory a,.sun-directory,.snap-row a,[class*="bg-white"]),
+.lagoon-header .lagoon-actions {
+  --ink:#0a1233; --color-night:#0a1233; --color-ink-soft:#46547a; --action:#4f46e5; --tone:#4f46e5; --tint:#ece9fb; --glow:#b9b4fb;
+  color:var(--card-ink);
+}
+.sunwash:not(.workspace) :is(.lagoon-panel,.dusk-ask,.booking-context,.stock-tip,.job-progress,.lagoon-choice,.card,details.bg-white,.bg-white.shadow-sm) :is(h1,h2,h3,h4) { color:var(--card-ink) }
+
+/* the home headline: white, with the second line in lilac */
+.dusk-hero h1 { color:#fff }
+.dusk-hero h1 span { color:#b9b4fb }
+
+/* header: frosted white bar, as the KURA ribbon */
+.sunwash .lagoon-header,.dusk .lagoon-header { background:var(--frost); border-color:#fff; box-shadow:0 10px 30px -22px #050f33 }
+.sunwash .lagoon-header a,.sunwash .lagoon-header button { color:var(--card-ink) }
+.lagoon-actions button,.lagoon-account,.dusk .lagoon-actions button,.dusk .lagoon-account { background:var(--lilac); border:1px solid #fff }
+.lagoon-actions > a:first-child { color:#4f46e5 }
+
+/* footer: navy glass */
+.sunwash .lagoon-footer,.dusk .lagoon-footer { background:rgba(5,15,51,.72); border-color:rgba(255,255,255,.18); color:#dbe3f8 }
+.sunwash .lagoon-footer a { color:#fff }
+
+/* hero blocks: frosted glass on the navy */
+.dusk-hero { background:rgba(255,255,255,.08); border-bottom:1px solid rgba(255,255,255,.2) }
+.sunwash .hero,.sun-hero { background:none; border:none; color:#fff; box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none }
+.sunwash .hero :is(.text-ink-soft,.text-purple,.eyebrow) { color:#dbe3f8 }
+.sunwash .hero .btn-outline { background:rgba(255,255,255,.12); color:#fff; border-color:rgba(255,255,255,.5) }
+.sunwash .section-title,.sunwash .eyebrow { color:#fff }
+.sunwash .eyebrow,.dusk-services h2 { color:#b9b4fb }
+.text-deep,.sunwash a.text-deep { color:#b9b4fb }
+
+/* cards: white with lilac chips, as the KURA cards */
+.sunwash:not(.workspace) :is(.lagoon-panel,.dusk-ask,.booking-context,.stock-tip,.job-progress,.lagoon-choice),
+.sunwash:not(.workspace) .bg-white.shadow-sm,
+.sunwash:not(.workspace) :is(.card,details.bg-white) {
+  background:#fff; border:1px solid #e6e8f3; box-shadow:0 18px 40px -26px #000; -webkit-backdrop-filter:none; backdrop-filter:none;
+}
+.sunwash:not(.workspace) :is(input,select,textarea) { background-color:#fff; color:#0a1233; border-color:#cfd3e8 }
+.task .lagoon-choice:has(:checked) { background:#ece9fb }
+@media(min-width:1080px) {
+  .sun-directory a,.sun-directory a+a { background:#fff; -webkit-backdrop-filter:none; backdrop-filter:none; border:1px solid #e6e8f3 }
+}
+.dusk-service { border-bottom-color:rgba(255,255,255,.2) }
+.dusk-services h2::after { background:rgba(255,255,255,.2) }
+.sun-directory a+a { border-top-color:#e6e8f3 }
+
+/* buttons: indigo and navy, white text */
+.sunwash .btn-primary { background:#4f46e5; color:#fff }
+.sunwash .btn-primary:hover { background:#3f38c9 }
+.sunwash :is(a,button,select,input,textarea):focus-visible { outline:3px solid #b9b4fb; box-shadow:0 0 0 3px #050f33 }
+.lagoon-header :is(a,button):focus-visible,.sunwash:not(.workspace) :is(.card,.lagoon-panel) :is(a,button,input,select,textarea):focus-visible { outline-color:#4f46e5; box-shadow:0 0 0 3px #fff }
+.task .lagoon-back,.task .lagoon-caption,.task .lagoon-progress { color:#b9b4fb }
+.task .lagoon-intro p { color:#c3cdee }
+.task { background:transparent }
+
+/* home service rows: white cards */
+.dusk-service { background:#fff; color:#0a1233; border:1px solid #e6e8f3; box-shadow:0 18px 40px -26px #000; -webkit-backdrop-filter:none; backdrop-filter:none }
+.dusk-service:hover { background:#f5f6fc; box-shadow:0 22px 44px -24px #000 }
+.dusk-service > svg { color:#4f46e5 }
+.dusk-copy span { color:#46547a }
+/* lilac links belong on the carpet; on a white surface they go back to indigo */
+.sunwash:not(.workspace) :is(.card,.lagoon-panel,.dusk-service,.lagoon-header,details.bg-white,.bg-white.shadow-sm) :is(.text-deep,a.text-deep) { color:#4f46e5 }
+
+/* booking and other task pages: the form sits on a white, rounded card over the carpet */
+.task { --pool:#4f46e5; --pool-deep:#3f38c9; --pool-paper:#fff }
+.lagoon :is(.btn-primary,.btn.bg-sun) { background:#4f46e5; color:#fff }
+.lagoon :is(.btn-primary,.btn.bg-sun):hover { background:#3f38c9 }
+.task .lagoon-panel { padding:clamp(1.1rem,3vw,1.9rem); border:1px solid #e6e8f3; border-radius:1.4rem; box-shadow:0 18px 40px -26px #000; background:#fff }
+.task .lagoon-panel .bg-white.shadow-sm { border-color:#e6e8f3 }
+.task .lagoon-panel :is(h2,legend) { color:#0a1233 }
+.task .lagoon-panel .lagoon-choice { background:#f5f6fc; border:1px solid #e6e8f3; box-shadow:none }
+.task .lagoon-progress button::before { background:#e6e8f3 }
+.task .lagoon-progress button:is(:enabled,[aria-current])::before { background:linear-gradient(90deg,#4f46e5,#b9b4fb) }
