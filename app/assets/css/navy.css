@@ -3,14 +3,14 @@
    Public pages only; the staff workspace keeps its plain surfaces. Loaded after glass.css, so it wins. */
 .sunwash:not(.workspace) {
   --deep:#050f33; --deep-2:#0a1d5c; --accent:#4f46e5; --accent-300:#b9b4fb; --lilac:#ece9fb;
-  --veil:rgba(5,15,51,.58); --veil-strong:rgba(5,15,51,.9);
+  --veil:rgba(14,42,128,.5); --veil-strong:rgba(10,29,92,.66);
   --frost:rgba(255,255,255,.98); --card-ink:#0a1233; --card-mute:#46547a; --card-line:#e6e8f3;
   /* on the carpet: white text, lilac accents */
   --ink:#ffffff; --color-night:#ffffff; --color-ink-soft:#c3cdee; --action:#b9b4fb; --tint:#1c2d6e; --glow:#4f46e5; --tone:#b9b4fb;
   color:#fff;
 }
 .sunwash:not(.workspace)::before {
-  background:linear-gradient(180deg,var(--veil-strong) 0,var(--veil) 38%,var(--veil-strong)), url('/carpet/navy.webp') center / cover var(--deep);
+  background:linear-gradient(rgba(14,42,128,.52),rgba(10,29,92,.62)), url('/carpet/rug.webp') center / cover var(--deep-2);
 }
 .sunwash:not(.workspace) :is(h1,h2,h3,h4) { color:#fff; letter-spacing:-.035em }
 
@@ -27,13 +27,13 @@
 .dusk-hero h1 span { color:#b9b4fb }
 
 /* header: frosted white bar, as the KURA ribbon */
-.sunwash .lagoon-header,.dusk .lagoon-header { background:var(--frost); border-color:#fff; box-shadow:0 10px 30px -22px #050f33 }
+.sunwash .lagoon-header,.dusk .lagoon-header { background:rgba(255,255,255,.88); -webkit-backdrop-filter:blur(16px) saturate(1.3); backdrop-filter:blur(16px) saturate(1.3); border-color:#fff; box-shadow:0 10px 30px -22px #050f33 }
 .sunwash .lagoon-header a,.sunwash .lagoon-header button { color:var(--card-ink) }
 .lagoon-actions button,.lagoon-account,.dusk .lagoon-actions button,.dusk .lagoon-account { background:var(--lilac); border:1px solid #fff }
 .lagoon-actions > a:first-child { color:#4f46e5 }
 
 /* footer: navy glass */
-.sunwash .lagoon-footer,.dusk .lagoon-footer { background:rgba(5,15,51,.72); border-color:rgba(255,255,255,.18); color:#dbe3f8 }
+.sunwash .lagoon-footer,.dusk .lagoon-footer { background:rgba(10,29,92,.7); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border-color:rgba(255,255,255,.2); color:#fff }
 .sunwash .lagoon-footer a { color:#fff }
 
 /* hero blocks: frosted glass on the navy */
@@ -49,12 +49,12 @@
 .sunwash:not(.workspace) :is(.lagoon-panel,.dusk-ask,.booking-context,.stock-tip,.job-progress,.lagoon-choice),
 .sunwash:not(.workspace) .bg-white.shadow-sm,
 .sunwash:not(.workspace) :is(.card,details.bg-white) {
-  background:#fff; border:1px solid #e6e8f3; box-shadow:0 18px 40px -26px #000; -webkit-backdrop-filter:none; backdrop-filter:none;
+  background:rgba(255,255,255,.9); border:1px solid rgba(255,255,255,.7); box-shadow:0 14px 34px -20px #050f33; -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
 }
 .sunwash:not(.workspace) :is(input,select,textarea) { background-color:#fff; color:#0a1233; border-color:#cfd3e8 }
 .task .lagoon-choice:has(:checked) { background:#ece9fb }
 @media(min-width:1080px) {
-  .sun-directory a,.sun-directory a+a { background:#fff; -webkit-backdrop-filter:none; backdrop-filter:none; border:1px solid #e6e8f3 }
+  .sun-directory a,.sun-directory a+a { background:rgba(255,255,255,.9); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border:1px solid #e6e8f3 }
 }
 .dusk-service { border-bottom-color:rgba(255,255,255,.2) }
 .dusk-services h2::after { background:rgba(255,255,255,.2) }
@@ -70,8 +70,8 @@
 .task { background:transparent }
 
 /* home service rows: white cards */
-.dusk-service { background:#fff; color:#0a1233; border:1px solid #e6e8f3; box-shadow:0 18px 40px -26px #000; -webkit-backdrop-filter:none; backdrop-filter:none }
-.dusk-service:hover { background:#f5f6fc; box-shadow:0 22px 44px -24px #000 }
+.dusk-service { background:rgba(255,255,255,.9); color:#0a1233; border:1px solid rgba(255,255,255,.7); box-shadow:0 14px 34px -20px #050f33; -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px) }
+.dusk-service:hover { background:rgba(255,255,255,.97); box-shadow:0 22px 44px -24px #000 }
 .dusk-service > svg { color:#4f46e5 }
 .dusk-copy span { color:#46547a }
 /* lilac links belong on the carpet; on a white surface they go back to indigo */
@@ -81,9 +81,17 @@
 .task { --pool:#4f46e5; --pool-deep:#3f38c9; --pool-paper:#fff }
 .lagoon :is(.btn-primary,.btn.bg-sun) { background:#4f46e5; color:#fff }
 .lagoon :is(.btn-primary,.btn.bg-sun):hover { background:#3f38c9 }
-.task .lagoon-panel { padding:clamp(1.1rem,3vw,1.9rem); border:1px solid #e6e8f3; border-radius:1.4rem; box-shadow:0 18px 40px -26px #000; background:#fff }
+.task .lagoon-panel { padding:clamp(1.1rem,3vw,1.9rem); border:1px solid #e6e8f3; border-radius:1.4rem; box-shadow:0 14px 34px -20px #050f33; background:rgba(255,255,255,.92); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px) }
 .task .lagoon-panel .bg-white.shadow-sm { border-color:#e6e8f3 }
 .task .lagoon-panel :is(h2,legend) { color:#0a1233 }
 .task .lagoon-panel .lagoon-choice { background:#f5f6fc; border:1px solid #e6e8f3; box-shadow:none }
 .task .lagoon-progress button::before { background:#e6e8f3 }
 .task .lagoon-progress button:is(:enabled,[aria-current])::before { background:linear-gradient(90deg,#4f46e5,#b9b4fb) }
+
+/* words that sit straight on the rug get a soft shadow so they stay readable */
+.sunwash:not(.workspace) :is(h1,h2,.eyebrow,.task .lagoon-back,.task .lagoon-caption,.task .lagoon-intro p,.dusk-hero h1) { text-shadow:0 2px 14px rgba(5,15,51,.55) }
+.sunwash:not(.workspace) :is(.card,.lagoon-panel,.dusk-service,.lagoon-header,.lagoon-footer) :is(h1,h2,h3,h4,p,span) { text-shadow:none }
+.dusk-hero h1 span { color:#fff }
+.dusk-hero { background:none; -webkit-backdrop-filter:none; backdrop-filter:none; border-bottom:none }
+.task .lagoon-back,.task .lagoon-caption { color:#fff }
+.lagoon-actions > a:first-child { color:#3f38c9 }
